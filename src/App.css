@@ -605,3 +605,47 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .foxorox-featured .foxorox-featured-article { animation: none; }
 }
+
+.foxorox-outlook h1 {
+  margin: 32px 0 8px;
+  color: var(--fox-accent);
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+}
+
+.foxorox-outlook-list {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0 0 40px;
+  list-style: none;
+}
+
+.foxorox-outlook-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-outlook-list img {
+  width: min(28%, 150px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.foxorox-outlook-list li > div { min-width: 0; }
+.foxorox-outlook-list h2 { margin: 6px 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.foxorox-outlook-list p { margin: 0; color: var(--fox-muted); }
+.foxorox-outlook-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; }
+.foxorox-outlook-meta span { padding: 2px 8px; border: 1px solid; border-radius: 6px; color: var(--fox-muted); }
+.foxorox-outlook-meta [data-sentiment="Bullish"] { color: #81dfa1; }
+.foxorox-outlook-meta [data-sentiment="Bearish"] { color: #ff9a94; }
+
+@media (max-width: 460px) {
+  .foxorox-outlook-list li { align-items: flex-start; gap: 10px; }
+}
