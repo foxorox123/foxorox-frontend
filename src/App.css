@@ -527,3 +527,81 @@ button {
   .foxorox-hero .foxorox-actions { align-items: stretch; flex-direction: column; }
   .foxorox-hero .foxorox-actions > a:last-child { padding-block: 8px; }
 }
+
+.foxorox-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.foxorox-featured {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  background: var(--fox-surface);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-featured-header,
+.foxorox-featured-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+}
+
+.foxorox-featured-header { justify-content: space-between; }
+.foxorox-featured-header h2 { margin: 0; font-size: 0.95rem; }
+.foxorox-featured-header span { color: var(--fox-muted); font-variant-numeric: tabular-nums; }
+
+.foxorox-featured .foxorox-featured-article {
+  display: grid;
+  color: var(--fox-text);
+  text-decoration: none;
+  animation: foxorox-report-in 420ms ease-out both;
+}
+
+.foxorox-featured-article:focus-visible { outline-offset: -3px; }
+
+.foxorox-featured-article img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #21170f;
+}
+
+.foxorox-featured-copy { min-height: 108px; padding: 12px 14px 0; }
+.foxorox-featured-copy h3 { margin: 0; color: var(--fox-accent); font-size: 1.15rem; }
+.foxorox-featured-copy p { margin: 4px 0 0; font-size: 0.92rem; }
+.foxorox-featured-controls { justify-content: center; }
+
+.foxorox-featured-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--fox-text);
+  background: var(--fox-background);
+  border: 1px solid #444;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.foxorox-featured-controls button:hover { border-color: var(--fox-accent); }
+.foxorox-featured-controls .foxorox-featured-toggle { min-width: 64px; font-size: 0.85rem; }
+
+@keyframes foxorox-report-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 800px) {
+  .foxorox-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foxorox-featured .foxorox-featured-article { animation: none; }
+}
