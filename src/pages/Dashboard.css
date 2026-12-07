@@ -79,3 +79,38 @@ h2 {
   transform: scale(1.05);
 }
 
+
+.dashboard-container.foxorox-page { padding: clamp(12px, 3vw, 32px); }
+.foxorox-page .dashboard-header { flex-wrap: wrap; gap: 16px; }
+.foxorox-page .dashboard-header h1 { font-size: clamp(1.35rem, 4vw, 2rem); margin: 0; }
+.foxorox-page .dashboard-header .right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.foxorox-account { overflow-wrap: anywhere; min-width: 0; }
+.foxorox-account [role="status"] { color: var(--fox-muted); }
+.foxorox-page .dashboard-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 16px; }
+.foxorox-dashboard-markets { min-width: 0; }
+.foxorox-page .dashboard-content section,
+.foxorox-page .dashboard-content .chat-panel,
+.foxorox-page .download-section {
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  box-shadow: var(--fox-shadow);
+}
+.foxorox-page .dashboard-content section { padding: clamp(12px, 2vw, 20px); margin-bottom: 16px; min-width: 0; }
+.foxorox-page .dashboard-content .chat-panel { width: 100%; min-width: 0; color: var(--fox-text); }
+.foxorox-page .ai-tips-wrapper { gap: 16px; margin-top: 16px; }
+.foxorox-page .ai-tips { flex-basis: min(100%, 240px); }
+.foxorox-page iframe { max-width: 100%; }
+.foxorox-page .download-section { margin: 0 0 16px; padding: 16px; overflow-wrap: anywhere; }
+.foxorox-page .download-btn { max-width: 100%; color: #000; background: var(--fox-accent); }
+.foxorox-page .download-btn:hover { transform: none; }
+.foxorox-page .download-section .foxorox-device { margin-top: 15px; color: var(--fox-text); background: #333; cursor: default; }
+.foxorox-page .download-section .foxorox-copy { margin-top: 10px; color: var(--fox-text); background: #555; cursor: pointer; }
+
+@media (max-width: 820px) {
+  .foxorox-page .dashboard-content { grid-template-columns: minmax(0, 1fr); }
+}
+
+.foxorox-page .chat-input input { font-size: 16px; }
+.foxorox-page .emoji-picker.left { left: 0; right: 0; }
+.foxorox-page .emoji-picker.left aside { max-width: 100%; }
