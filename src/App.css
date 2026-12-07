@@ -374,3 +374,156 @@ button {
   box-shadow: 0 10px 22px rgba(204, 0, 0, 0.35);
 }
 
+
+/* Application layout using the shared Foxorox blog theme. */
+.foxorox-page {
+  min-height: 100vh;
+  background: var(--fox-background);
+  color: var(--fox-text);
+  font-family: var(--fox-font);
+  line-height: 1.55;
+}
+
+.foxorox-page *, .foxorox-page *::before, .foxorox-page *::after {
+  box-sizing: border-box;
+}
+
+.foxorox-shell {
+  width: min(100% - 32px, 1180px);
+  margin-inline: auto;
+}
+
+.foxorox-page a { color: var(--fox-accent); }
+
+.foxorox-page :is(a, button, input):focus-visible {
+  outline: 2px solid var(--fox-accent);
+  outline-offset: 4px;
+}
+
+.foxorox-nav, .foxorox-actions, .foxorox-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foxorox-nav {
+  justify-content: space-between;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--fox-border);
+}
+
+.foxorox-page .foxorox-brand {
+  color: var(--fox-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.foxorox-brand img { width: 48px; height: 48px; object-fit: contain; }
+
+.foxorox-hero {
+  padding: clamp(32px, 8vw, 100px) clamp(16px, 6vw, 70px);
+  margin-block: 24px 44px;
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  background: radial-gradient(ellipse at top right, #2e190d, var(--fox-surface) 62%);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-hero h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.15rem, 6vw, 4.8rem);
+  line-height: 1.05;
+  color: var(--fox-accent);
+}
+
+.foxorox-hero p { max-width: 56ch; color: var(--fox-muted); margin: 20px 0; }
+
+.foxorox-page .foxorox-button,
+.foxorox-actions button,
+.foxorox-plans .plan-card button,
+.foxorox-login .login-container button,
+.foxorox-page .logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: var(--fox-accent);
+  color: var(--fox-background);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.foxorox-actions .foxorox-secondary, .foxorox-login .login-container .google-btn {
+  background: var(--fox-surface);
+  color: var(--fox-text);
+  border-color: #666;
+}
+
+.foxorox-plan-grid, .foxorox-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+.foxorox-plans .plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 24px);
+  text-align: left;
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  background: var(--fox-surface);
+  box-shadow: var(--fox-shadow);
+  transform: none;
+}
+
+.foxorox-plans .plan-card h2 { color: var(--fox-accent); text-align: left; }
+.foxorox-plans .plan-card ul { flex: 1; padding-inline-start: 20px; color: var(--fox-muted); }
+.foxorox-plans .plan-card li + li { margin-top: 6px; }
+.foxorox-market, .foxorox-screenshots { margin-block: 40px; }
+.foxorox-market iframe, .foxorox-gallery img { width: 100%; max-width: 100%; }
+.foxorox-gallery img { display: block; height: auto; border-radius: 8px; }
+
+.foxorox-login { display: grid; align-items: start; padding: clamp(16px, 6vw, 64px) 16px; }
+.foxorox-login .login-container {
+  width: min(100%, 450px);
+  margin: 0 auto;
+  padding: clamp(16px, 5vw, 32px);
+  text-align: left;
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-login .login-container form { display: grid; gap: 8px; }
+.foxorox-login .login-container input {
+  width: 100%;
+  margin: 0 0 8px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.foxorox-login .login-container button { max-width: 100%; }
+.foxorox-login .login-container .foxorox-text-button {
+  background: transparent;
+  color: var(--fox-accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 540px) {
+  .foxorox-hero .foxorox-actions { align-items: stretch; flex-direction: column; }
+  .foxorox-hero .foxorox-actions > a:last-child { padding-block: 8px; }
+}
