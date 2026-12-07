@@ -1,0 +1,82 @@
+.foxorox-screenshot-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fox-surface);
+  cursor: zoom-in;
+}
+
+.foxorox-screenshot-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.foxorox-screenshot-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--fox-accent);
+  border-radius: 8px;
+  background: var(--fox-surface);
+  color: var(--fox-accent);
+  font-size: 1.3rem;
+}
+
+.foxorox-screenshot-dialog {
+  box-sizing: border-box;
+  width: 50vw;
+  max-width: calc(100vw - 24px);
+  max-height: 90dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  background: var(--fox-surface);
+  color: var(--fox-text);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-screenshot-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.foxorox-screenshot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+}
+
+.foxorox-screenshot-header h2 { margin: 0; font-size: 1rem; }
+.foxorox-screenshot-header form { margin: 0; }
+.foxorox-screenshot-header button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fox-background);
+  color: var(--fox-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.foxorox-screenshot-dialog img {
+  display: block;
+  width: 100%;
+  max-height: calc(90dvh - 60px);
+  object-fit: contain;
+}
+
+@media (max-width: 800px) {
+  .foxorox-screenshot-dialog { width: calc(100vw - 24px); }
+}
