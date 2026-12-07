@@ -1,4 +1,5 @@
 import React from "react";
+import ScreenshotPreview from "../components/ScreenshotPreview";
 import "./ExploreFeatures.css";
 
 const features = [
@@ -53,9 +54,13 @@ export default function ExploreFeatures() {
             <a href="#analysis-tools">Explore the analysis tools ↓</a>
           </div>
           <figure>
-            <a href="/screen1.png" aria-label="View full-size Foxorox desktop screenshot">
-              <img src="/screen1.png" alt="Foxorox desktop app with stock controls, market tables, and price and volume charts" width="1920" height="966" />
-            </a>
+            <ScreenshotPreview
+              src="/screen1.png"
+              alt="Foxorox desktop app with stock controls, market tables, and price and volume charts"
+              label="Foxorox desktop workspace"
+              width={1920}
+              height={966}
+            />
             <figcaption>Foxorox desktop workspace</figcaption>
           </figure>
         </header>
