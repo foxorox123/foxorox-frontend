@@ -182,7 +182,7 @@ function PlansPage({ user, logout, subscribe }) {
             <div className="foxorox-actions">
               <a className="foxorox-button" href="#plans">Compare plans</a>
               <button className="foxorox-secondary" onClick={() => navigate("/features")}>Explore features</button>
-              <a href="/tips-next-month">Tips for next month</a>
+              <a href="/tips-next-month">Latest market outlook</a>
             </div>
           </div>
           <FeaturedReports />
