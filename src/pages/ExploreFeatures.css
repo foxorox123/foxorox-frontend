@@ -1,0 +1,74 @@
+.foxorox-features {
+  padding-bottom: 48px;
+}
+
+.foxorox-features-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 56px);
+  margin: 24px 0 40px;
+  padding: clamp(16px, 4vw, 44px);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  background: radial-gradient(ellipse at top right, #2e190d, var(--fox-surface) 65%);
+}
+
+.foxorox-features-intro h1 {
+  margin: 0;
+  color: var(--fox-accent);
+  font-size: clamp(2rem, 5.2vw, 4rem);
+  line-height: 1.08;
+}
+
+.foxorox-features-intro p,
+.foxorox-feature-card p,
+.foxorox-features-workflow li {
+  color: var(--fox-muted);
+}
+
+.foxorox-features-intro figure { min-width: 0; margin: 0; }
+.foxorox-features-intro figure a { display: block; }
+.foxorox-features-intro img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.foxorox-features-intro figcaption { margin-top: 6px; color: var(--fox-muted); font-size: 0.85rem; }
+
+.foxorox-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+}
+
+.foxorox-feature-card,
+.foxorox-features-workflow {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  background: var(--fox-surface);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-feature-icon {
+  display: grid;
+  width: 46px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #77431e;
+  border-radius: 10px;
+  background: #2a1a0e;
+  color: var(--fox-accent);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.foxorox-feature-card h3 { margin: 12px 0 6px; }
+.foxorox-feature-card p { margin: 0; }
+.foxorox-features-workflow { margin-top: 24px; }
+.foxorox-features-workflow h2 { margin-top: 0; }
+.foxorox-features-workflow ol { padding-inline-start: 22px; }
+.foxorox-features-workflow li + li { margin-top: 8px; }
+.foxorox-features-workflow strong { color: var(--fox-text); }
+.foxorox-features-workflow .foxorox-actions { margin-top: 20px; }
+
+@media (max-width: 760px) {
+  .foxorox-features-intro { grid-template-columns: minmax(0, 1fr); }
+}
