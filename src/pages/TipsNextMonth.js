@@ -1,47 +1,122 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 
-const TipsNextMonth = () => {
-  const navigate = useNavigate();
-
-  return (
-    <div style={{ padding: 40, color: "#fff", fontFamily: "Segoe UI" }}>
-      <h1 style={{ color: "#f58220" }}>📈 AI Tips for Next Month</h1>
-      <p style={{ maxWidth: 800 }}>
-        Based on Foxorox AI models, here are the market insights for the upcoming month:
-      </p>
-     
-
-      <div style={{ marginTop: 50, display: "flex", flexDirection: "column", gap: "15px" }}>
-        {/* 🏠 Powrót do planów */}
-        <button
-          className="google-btn"
-          onClick={() => navigate("/")}
-          style={{ maxWidth: 250, alignSelf: "center" }}
-        >
-          ⬅ Back to Plans
-        </button>
-
-        {/* 📰 Link do bloga HTML */}
-        <a
-          href="/blog/index.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="google-btn"
-          style={{
-            display: "inline-block",
-            textAlign: "center",
-            maxWidth: 250,
-            alignSelf: "center",
-            textDecoration: "none",
-          }}
-        >
-          📰 Visit Foxorox AI Blog
-        </a>
-      </div>
-    </div>
-  );
+const reviewedOutlooks = {
+  "2026-12-06": {
+    title: "Quantum Computing vs. Bitcoin",
+    sentiment: "No directional call",
+    summary: "The report assesses long-term cryptographic risk. It gives no near-term Bitcoin price forecast.",
+  },
+  "2026-12-05": {
+    title: "Tesla–SpaceX Merger",
+    sentiment: "Conditional",
+    summary: "The outlook for Tesla shareholders depends on the exchange ratio and the relative value of the two companies.",
+  },
+  "2026-12-04": {
+    title: "HCA Healthcare",
+    sentiment: "Bullish",
+    summary: "Foxorox reports a 70.47% probability of a bullish candle. The signal is short-term.",
+  },
+  "2026-11-23": {
+    title: "ExxonMobil",
+    sentiment: "Bullish",
+    summary: "Foxorox reports a 75.35% probability of a bullish candle. The longer-term outlook still depends on the oil cycle.",
+  },
+  "2026-11-18": {
+    title: "KGHM vs. Cyfrowy Polsat",
+    sentiment: "Conditional",
+    summary: "The report looks for stronger free cash flow at KGHM and clearer progress on debt reduction at Cyfrowy Polsat.",
+  },
 };
 
-export default TipsNextMonth;
+function readLatestReports(html) {
+  const blog = new DOMParser().parseFromString(html, "text/html");
+  const reports = new Map();
 
+  blog.querySelectorAll(".card").forEach((card) => {
+    const link = card.querySelector('.info a[href]');
+    const path = link?.getAttribute("href") || "";
+    const date = path.match(/^\/blog\/ai-report-(\d{4}-\d{2}-\d{2})\.html$/)?.[1];
+    if (!date || reports.has(date)) return;
+
+    const summary = card.querySelector(".info p")?.textContent.trim() || "";
+    const directions = [...summary.matchAll(/\b(?:shows?|signals?|remains?|is)\s+(bullish|bearish)\b/gi)];
+    const distinct = new Set(directions.map((match) => match[1].toLowerCase()));
+    const sentiment = distinct.size > 1 ? "Mixed"
+      : distinct.has("bullish") ? "Bullish"
+      : distinct.has("bearish") ? "Bearish"
+      : "No directional call";
+    const source = card.querySelector("img")?.getAttribute("src") || "";
+    const image = /^images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? `/blog/${source}` : null;
+
+    reports.set(date, {
+      date,
+      path,
+      image,
+      title: link.textContent.trim(),
+      summary,
+      sentiment,
+      ...reviewedOutlooks[date],
+    });
+  });
+
+  return [...reports.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+}
+
+export default function TipsNextMonth() {
+  const [reports, setReports] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/blog/index.html", { signal: controller.signal, cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Blog index is unavailable");
+        return response.text();
+      })
+      .then((html) => {
+        const latest = readLatestReports(html);
+        if (!latest.length) throw new Error("No reports in the blog index");
+        if (!controller.signal.aborted) setReports(latest);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <main className="foxorox-page foxorox-outlook">
+      <div className="foxorox-shell">
+        <nav className="foxorox-nav" aria-label="Page navigation">
+          <a href="/">← Foxorox home</a>
+          <a href="/blog/">Open the blog</a>
+        </nav>
+
+        <h1>Latest Foxorox Market Outlook</h1>
+        <p>Five recent reports and the market view expressed in each one.</p>
+
+        {failed && <p role="status">Could not load the latest reports. <a href="/blog/">Open the blog</a>.</p>}
+        {!failed && !reports && <p role="status">Loading the latest reports…</p>}
+
+        {reports && (
+          <ul className="foxorox-outlook-list">
+            {reports.map(({ date, path, image, title, summary, sentiment }) => (
+              <li key={date}>
+                {image && <img src={image} alt="" loading="lazy" decoding="async" />}
+                <div>
+                  <div className="foxorox-outlook-meta">
+                    <time dateTime={date}>{date}</time>
+                    <span data-sentiment={sentiment}>{sentiment}</span>
+                  </div>
+                  <h2><a href={path}>{title}</a></h2>
+                  <p>{summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </main>
+  );
+}
