@@ -112,7 +112,7 @@ export default function Terms() {
           <strong>Distributor of the program and owner of the site:</strong><br />
           Aerga Sp. z o.o.<br />
           Mieruniszki 44, 16-424 Filipów, Poland<br />
-          Email: <a href="mailto:noreply.foxorox@gmail.com">noreply.foxorox@gmail.com</a>
+          Email: <a href="mailto:support.foxorox@gmail.com">support.foxorox@gmail.com</a>
         </p>
 
         <hr />
