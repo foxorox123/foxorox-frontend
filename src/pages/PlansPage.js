@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import ScreenshotPreview from "../components/ScreenshotPreview";
 import TradingViewTicker from "../components/TradingViewTicker";
 
 // ⤵️ Direct-download link for the 7-day trial (your file ID)
@@ -314,19 +315,22 @@ function PlansPage({ user, logout, subscribe }) {
         <section className="foxorox-screenshots">
           <h2>Foxorox AI Screenshots</h2>
           <div className="foxorox-gallery">
-            <img
+            <ScreenshotPreview
               src="/screen1.png"
-              alt="Screenshot 1"
+              alt="Foxorox desktop application, screenshot 1"
+              label="Foxorox screenshot 1"
               loading="lazy"
             />
-            <img
+            <ScreenshotPreview
               src="/screen2.png"
-              alt="Screenshot 2"
+              alt="Foxorox desktop application, screenshot 2"
+              label="Foxorox screenshot 2"
               loading="lazy"
             />
-            <img
+            <ScreenshotPreview
               src="/screen3.png"
-              alt="Screenshot 3"
+              alt="Foxorox desktop application, screenshot 3"
+              label="Foxorox screenshot 3"
               loading="lazy"
             />
           </div>
