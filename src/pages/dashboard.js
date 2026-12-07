@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import ChatPanelFirebase from "./ChatPanelFirebase";
 import "./Dashboard.css";
 
 function Dashboard({ user, logout }) {
-  const navigate = useNavigate();
   const [subscriptionType, setSubscriptionType] = useState("");
+  const [subscriptionStatus, setSubscriptionStatus] = useState("Checking subscription…");
 
   const bullTips = [
     "📈 AI suggests upward momentum in S&P 500.",
@@ -115,6 +114,16 @@ function Dashboard({ user, logout }) {
   }, []);
 
   useEffect(() => {
+    if (!user?.emailVerified) {
+      setSubscriptionType("");
+      setSubscriptionStatus("Verify your email to check your subscription.");
+      return;
+    }
+
+    const controller = new AbortController();
+    setSubscriptionType("");
+    setSubscriptionStatus("Checking subscription…");
+
     const checkSubscription = async () => {
       try {
         const deviceId = getDeviceId();
@@ -122,12 +131,20 @@ function Dashboard({ user, logout }) {
           "https://foxorox-backend.onrender.com/check-subscription",
           {
             method: "POST",
+            signal: controller.signal,
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: user.email, device_id: deviceId }),
           }
         );
 
+        if (res.status === 403) {
+          setSubscriptionStatus("This browser is not the device registered to your plan.");
+          return;
+        }
+        if (!res.ok) throw new Error(`Subscription check returned ${res.status}`);
+
         const data = await res.json();
+        if (controller.signal.aborted) return;
         if (data.active && data.plan) {
           const planMap = {
             basic_monthly: "Basic Monthly",
@@ -136,23 +153,25 @@ function Dashboard({ user, logout }) {
             global_yearly: "Global Yearly",
             forex_monthly: "Forex Monthly",
           };
-          setSubscriptionType(planMap[data.plan] || "Active");
+          const plan = planMap[data.plan];
+          setSubscriptionType(plan || "");
+          setSubscriptionStatus(plan || "Active subscription. Contact support to identify your plan.");
         } else {
-          navigate("/");
+          setSubscriptionStatus("No active subscription found.");
         }
       } catch (err) {
+        if (controller.signal.aborted) return;
         console.error("Subscription check failed:", err);
-        navigate("/");
+        setSubscriptionStatus("Could not check your subscription. Refresh the page to try again.");
       }
     };
 
-    if (user && user.emailVerified) {
-      checkSubscription();
-    }
-  }, [user, navigate]);
+    checkSubscription();
+    return () => controller.abort();
+  }, [user]);
 
   return (
-    <div className="dashboard-container">
+    <div className="dashboard-container foxorox-page">
       <div id="ticker-tape" style={{ marginBottom: "20px" }}></div>
 
       <header className="dashboard-header">
@@ -167,10 +186,10 @@ function Dashboard({ user, logout }) {
           </h1>
         </div>
         <div className="right">
-          <div style={{ textAlign: "right" }}>
+          <div className="foxorox-account">
             <strong>{user.email}</strong>
-            <div style={{ fontSize: "0.9em", color: "#ccc" }}>
-              Subscription: {subscriptionType}
+            <div role="status">
+              Subscription: {subscriptionStatus}
             </div>
           </div>
           <button onClick={logout} className="logout-btn">
@@ -179,38 +198,6 @@ function Dashboard({ user, logout }) {
         </div>
       </header>
 
-      <main className="dashboard-content" style={{ display: "flex" }}>
-        <div style={{ flex: 1 }}>
-          <section className="market-overview">
-            <h2>🌍 Market Overview – Global Indexes</h2>
-            <div id="tradingview-widget" />
-          </section>
-
-          <div className="ai-tips-wrapper">
-            <section className="ai-tips">
-              <h2>📗 AI Tips for Bulls</h2>
-              <ul>
-                {bullTips.map((tip, index) => (
-                  <li key={index}>{tip}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="ai-tips">
-              <h2>📕 AI Tips for Bears</h2>
-              <ul>
-                {bearTips.map((tip, index) => (
-                  <li key={index}>{tip}</li>
-                ))}
-              </ul>
-            </section>
-          </div>
-        </div>
-
-        <ChatPanelFirebase user={user} />
-      </main>
-
-      {/* ▶ Download Section at Bottom */}
       {subscriptionType && (
         <div className="download-section">
           <p
@@ -265,26 +252,50 @@ function Dashboard({ user, logout }) {
 
           {/* ▶ DEVICE ID & Copy Button */}
           <div
-            className="download-btn"
-            style={{
-              marginTop: "15px",
-              textAlign: "center",
-              backgroundColor: "#444",
-              cursor: "default",
-            }}
+            className="download-btn foxorox-device"
           >
             DEVICE ID: {getDeviceId()}
           </div>
 
           <button
             onClick={handleCopy}
-            className="download-btn"
-            style={{ marginTop: "10px", backgroundColor: "#666" }}
+            className="download-btn foxorox-copy"
           >
             📋 Copy DEVICE ID
           </button>
         </div>
       )}
+      <main className="dashboard-content">
+        <div className="foxorox-dashboard-markets">
+          <section className="market-overview">
+            <h2>🌍 Market Overview – Global Indexes</h2>
+            <div id="tradingview-widget" />
+          </section>
+
+          <div className="ai-tips-wrapper">
+            <section className="ai-tips">
+              <h2>📗 AI Tips for Bulls</h2>
+              <ul>
+                {bullTips.map((tip, index) => (
+                  <li key={index}>{tip}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="ai-tips">
+              <h2>📕 AI Tips for Bears</h2>
+              <ul>
+                {bearTips.map((tip, index) => (
+                  <li key={index}>{tip}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <ChatPanelFirebase user={user} />
+      </main>
+
     </div>
   );
 }

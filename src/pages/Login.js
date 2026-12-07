@@ -96,77 +96,95 @@ function Login() {
   };
 
   return (
-    <div className="login-container">
-      <h2>{isRegistering ? "Register" : "Login"} to Foxorox</h2>
+    <main className="foxorox-page foxorox-login">
+      <div className="login-container">
+        <a className="foxorox-brand" href="/">
+          <img src="/logo-foxorox.png" alt="" />
+          Foxorox
+        </a>
+        <h2>{isRegistering ? "Register" : "Login"} to Foxorox</h2>
 
-      <input
-        type="email"
-        placeholder="Email address"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      /><br />
-
-      <input
-        type="password"
-        placeholder="Password (min. 6 chars)"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      /><br />
-
-      {isRegistering && (
-        <>
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          handleAuth();
+        }}>
+          <label htmlFor="foxorox-email">Email address</label>
           <input
+            id="foxorox-email"
+            autoComplete="email"
+            required
+            type="email"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <label htmlFor="foxorox-password">Password</label>
+          <input
+            id="foxorox-password"
+            autoComplete={isRegistering ? "new-password" : "current-password"}
+            required
             type="password"
-            placeholder="Repeat password"
-            value={repeatPassword}
-            onChange={(e) => setRepeatPassword(e.target.value)}
-          /><br />
-        </>
-      )}
+            placeholder="Password (min. 6 chars)"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-      <button onClick={handleAuth}>
-        {isRegistering ? "📝 Register" : "🔓 Login"}
-      </button>
+          {isRegistering && (
+            <>
+              <label htmlFor="foxorox-repeat-password">Repeat password</label>
+              <input
+                id="foxorox-repeat-password"
+                autoComplete="new-password"
+                required
+                type="password"
+                placeholder="Repeat password"
+                value={repeatPassword}
+                onChange={(e) => setRepeatPassword(e.target.value)}
+              />
+            </>
+          )}
 
-      {resendAvailable && !isRegistering && (
-        <div style={{ marginTop: "10px" }}>
-          <button onClick={handleResendEmail}>
-            📩 Resend verification email
+          <button type="submit">
+            {isRegistering ? "📝 Register" : "🔓 Login"}
+          </button>
+
+        </form>
+
+        {resendAvailable && !isRegistering && (
+          <div style={{ marginTop: "10px" }}>
+            <button onClick={handleResendEmail}>
+              📩 Resend verification email
+            </button>
+          </div>
+        )}
+
+        <div style={{ margin: "15px 0" }}>
+          <button className="google-btn" onClick={handleGoogleLogin}>
+            🔐 Sign in with Google
           </button>
         </div>
-      )}
 
-      <div style={{ margin: "15px 0" }}>
-        <button className="google-btn" onClick={handleGoogleLogin}>
-          🔐 Sign in with Google
-        </button>
-      </div>
+        <div style={{ margin: "15px 0" }}>
+          <button className="google-btn" onClick={handleFacebookLogin}>
+            🔵 Sign in with Facebook
+          </button>
+        </div>
 
-      <div style={{ margin: "15px 0" }}>
-        <button className="google-btn" onClick={handleFacebookLogin}>
-          🔵 Sign in with Facebook
-        </button>
+        <div style={{ color: "#aaa", fontSize: "0.9em" }}>
+          {isRegistering ? "Already have an account?" : "Don't have an account?"}{" "}
+          <button
+            onClick={() => {
+              setIsRegistering(!isRegistering);
+              setResendAvailable(false);
+            }}
+            className="foxorox-text-button"
+          >
+            {isRegistering ? "Login here" : "Register here"}
+          </button>
+        </div>
       </div>
-
-      <div style={{ color: "#aaa", fontSize: "0.9em" }}>
-        {isRegistering ? "Already have an account?" : "Don't have an account?"}{" "}
-        <button
-          onClick={() => {
-            setIsRegistering(!isRegistering);
-            setResendAvailable(false);
-          }}
-          style={{
-            background: "none",
-            border: "none",
-            color: "#f58220",
-            textDecoration: "underline",
-            cursor: "pointer",
-          }}
-        >
-          {isRegistering ? "Login here" : "Register here"}
-        </button>
-      </div>
-    </div>
+    </main>
   );
 }
 
