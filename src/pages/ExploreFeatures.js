@@ -1,33 +1,91 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import "./ExploreFeatures.css";
 
-const ExploreFeatures = () => {
-  const navigate = useNavigate();
+const features = [
+  {
+    icon: "◎",
+    title: "Global market modeling",
+    description: "Choose an index, then analyze one stock or scan all stocks in the index. Foxorox uses historical market data to estimate the likelihood of an opening gap above your chosen threshold.",
+  },
+  {
+    icon: "↗",
+    title: "Next-candle forecasts",
+    description: "Foxorox estimates whether the next candle is more likely to close above or below its opening price. Compare that probability with the opening-gap estimate to see what each signal measures.",
+  },
+  {
+    icon: "⌁",
+    title: "Interactive historical charts",
+    description: "Switch between line, candlestick and bar charts. Adjust the number of sessions and use the moving averages to see how recent prices compare with the broader trend.",
+  },
+  {
+    icon: "▦",
+    title: "Market heatmaps and movers",
+    description: "Scan color-coded market moves to spot gainers and losers. Then open an individual instrument to examine its chart and put the move in context.",
+  },
+  {
+    icon: "☷",
+    title: "Analysis workspace",
+    description: "Pick a market, choose a company and set the opening-gap threshold in one place. The desktop workspace puts the resulting probabilities, comparison table and chart alongside each other.",
+  },
+  {
+    icon: "◷",
+    title: "Monthly and yearly plans",
+    description: "Basic focuses on the Nasdaq-100 and S&P 500. Global adds international markets and Markov modeling. Forex is a separate monthly plan focused on currency pairs and 60-minute forecasts.",
+  },
+];
 
+export default function ExploreFeatures() {
   return (
-    <div style={{ padding: 40, color: "#fff", fontFamily: "Segoe UI" }}>
-      <h1 style={{ color: "#f58220" }}>🌟 Explore Foxorox Features</h1>
-      <p style={{ maxWidth: 800 }}>
-        Foxorox offers powerful tools for AI-powered market analysis. Here are the key features:
-      </p>
-      <ul style={{ marginTop: 20, lineHeight: "1.8" }}>
-        <li>✅ Predictive modeling for global markets</li>
-        <li>✅ AI-powered candle forecasts</li>
-        <li>✅ Interactive historical charts</li>
-        <li>✅ Heatmaps for top gainers/losers</li>
-        <li>✅ User-friendly interface for traders</li>
-        <li>✅ Monthly & yearly plans with flexibility</li>
-      </ul>
+    <main className="foxorox-page foxorox-features">
+      <div className="foxorox-shell">
+        <nav className="foxorox-nav" aria-label="Page navigation">
+          <a className="foxorox-brand" href="/">
+            <img src="/logo-foxorox.png" alt="" />
+            Foxorox
+          </a>
+          <a className="foxorox-button" href="/#plans">Compare plans</a>
+        </nav>
 
-      <button
-        className="google-btn"
-        style={{ marginTop: 40 }}
-        onClick={() => navigate("/")}
-      >
-        ⬅ Back to Plans
-      </button>
-    </div>
+        <header className="foxorox-features-intro">
+          <div>
+            <h1>Explore Foxorox Features</h1>
+            <p>Scan a market, read the probability signals and check them against the price chart.</p>
+            <a href="#analysis-tools">Explore the analysis tools ↓</a>
+          </div>
+          <figure>
+            <a href="/screen1.png" aria-label="View full-size Foxorox desktop screenshot">
+              <img src="/screen1.png" alt="Foxorox desktop app with stock controls, market tables, and price and volume charts" width="1920" height="966" />
+            </a>
+            <figcaption>Foxorox desktop workspace</figcaption>
+          </figure>
+        </header>
+
+        <section id="analysis-tools" aria-labelledby="analysis-tools-heading">
+          <h2 id="analysis-tools-heading">How each feature works</h2>
+          <div className="foxorox-feature-grid">
+            {features.map(({ icon, title, description }) => (
+              <article className="foxorox-feature-card" key={title}>
+                <span className="foxorox-feature-icon" aria-hidden="true">{icon}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="foxorox-features-workflow" aria-labelledby="analysis-workflow-heading">
+          <h2 id="analysis-workflow-heading">From market scan to chart</h2>
+          <ol>
+            <li><strong>Choose a market.</strong> Pick one instrument or scan an index.</li>
+            <li><strong>Read both probabilities.</strong> Check the chance of an opening gap and the estimated direction of the next candle.</li>
+            <li><strong>Check the chart.</strong> Review where the latest price sits relative to recent sessions and moving averages.</li>
+          </ol>
+          <div className="foxorox-actions">
+            <a className="foxorox-button" href="/#plans">Compare plans</a>
+            <a href="/tips-next-month">See recent Foxorox reports</a>
+          </div>
+        </section>
+      </div>
+    </main>
   );
-};
-
-export default ExploreFeatures;
+}
