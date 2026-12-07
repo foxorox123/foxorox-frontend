@@ -1,0 +1,65 @@
+:root {
+  --fox-background: #000;
+  --fox-surface: #111;
+  --fox-border: #222;
+  --fox-text: #fff;
+  --fox-muted: #ccc;
+  --fox-accent: #f58220;
+  --fox-radius: 12px;
+  --fox-shadow: 0 0 10px rgba(245, 130, 32, 0.2);
+  --fox-font: 'Segoe UI', sans-serif;
+}
+
+body.foxorox-blog {
+  background: var(--fox-background);
+  color: var(--fox-text);
+  font-family: var(--fox-font);
+  margin: 0;
+  padding: 40px;
+}
+.foxorox-blog h1 {
+  text-align: center;
+  color: var(--fox-accent);
+  margin-bottom: 40px;
+}
+.foxorox-blog .card {
+  display: flex;
+  align-items: center;
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  margin: 20px auto;
+  padding: 15px;
+  max-width: 900px;
+  box-shadow: var(--fox-shadow);
+}
+.foxorox-blog .thumb {
+  width: 180px;
+  height: auto;
+  border-radius: 8px;
+  margin-right: 20px;
+}
+.foxorox-blog .info h3 {
+  margin: 0;
+  color: var(--fox-accent);
+}
+.foxorox-blog .info p {
+  color: var(--fox-muted);
+  margin-top: 8px;
+  font-size: 0.95em;
+}
+.foxorox-blog .footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #777;
+  font-size: 0.9em;
+}
+
+/* Automatic pagination */
+.foxorox-blog .pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:34px auto;max-width:900px}
+.foxorox-blog .pagination a,.foxorox-blog .pagination span{display:inline-block;padding:10px 14px;border:1px solid #333;border-radius:8px;color:var(--fox-accent);text-decoration:none;background:var(--fox-surface)}
+.foxorox-blog .pagination a:hover{border-color:var(--fox-accent);background:#21170f}
+.foxorox-blog .pagination .active{background:var(--fox-accent);color:var(--fox-background);font-weight:700;border-color:var(--fox-accent)}
+.foxorox-blog .pagination .disabled{color:#666;cursor:default}
+.foxorox-blog .page-status{text-align:center;color:#aaa;margin:24px auto 0}
+@media(max-width:650px){body.foxorox-blog{padding:16px}.foxorox-blog .card{align-items:flex-start}.foxorox-blog .thumb{width:110px;margin-right:12px}.foxorox-blog .info h3{font-size:1em}}
