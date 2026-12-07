@@ -73,6 +73,67 @@ function CurrencyBox({ heightPx = 360 }) {
   );
 }
 
+const featuredReports = [
+  ["2026-12-06", "Quantum Computing vs. Bitcoin", "When could quantum computing threaten Bitcoin’s cryptography?"],
+  ["2026-12-05", "Tesla–SpaceX Merger", "Why Elon Musk could favor SpaceX shareholders in a merger."],
+  ["2026-12-04", "Healthcare Outlook", "Foxorox examines the bullish signal and the fundamentals behind it."],
+  ["2026-11-23", "ExxonMobil Outlook", "What Foxorox’s bullish signal says about ExxonMobil at its current valuation."],
+];
+
+function FeaturedReports() {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const [hovered, setHovered] = useState(false);
+  const count = featuredReports.length;
+  const [date, title, description] = featuredReports[index];
+
+  useEffect(() => {
+    if (!playing || hovered) return;
+    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % count), 5500);
+    return () => window.clearTimeout(timer);
+  }, [count, hovered, index, playing]);
+
+  const move = (offset) => {
+    setPlaying(false);
+    setIndex((current) => (current + offset + count) % count);
+  };
+
+  return (
+    <section
+      className="foxorox-featured"
+      aria-label="Featured blog reports"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) setPlaying(false);
+      }}
+    >
+      <div className="foxorox-featured-header">
+        <h2>From the Foxorox blog</h2>
+        <span aria-hidden="true">{index + 1} / {count}</span>
+      </div>
+      <div className="foxorox-featured-slide" aria-live={playing ? "off" : "polite"}>
+        <a key={date} href={`/blog/ai-report-${date}.html`} className="foxorox-featured-article">
+          <img src={`/blog/images/${date}_1.png`} alt="" decoding="async" />
+          <div className="foxorox-featured-copy">
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+        </a>
+      </div>
+      <div className="foxorox-featured-controls">
+        <button type="button" aria-label="Previous report" onClick={() => move(-1)}>‹</button>
+        <button type="button" className="foxorox-featured-toggle" onClick={() => setPlaying((current) => !current)}>
+          {playing ? "Pause" : "Play"}
+        </button>
+        <button type="button" aria-label="Next report" onClick={() => move(1)}>›</button>
+      </div>
+    </section>
+  );
+}
+
 function PlansPage({ user, logout, subscribe }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -115,13 +176,16 @@ function PlansPage({ user, logout, subscribe }) {
         </nav>
 
         <header className="foxorox-hero">
-          <h1>AI Powered Market Intelligence</h1>
-          <p>Explore market forecasts, next-candle predictions and gap probabilities for stocks, indices and forex.</p>
-          <div className="foxorox-actions">
-            <a className="foxorox-button" href="#plans">Compare plans</a>
-            <button className="foxorox-secondary" onClick={() => navigate("/features")}>Explore features</button>
-            <a href="/tips-next-month">Tips for next month</a>
+          <div className="foxorox-hero-copy">
+            <h1>AI Powered Market Intelligence</h1>
+            <p>Explore market forecasts, next-candle predictions and gap probabilities for stocks, indices and forex.</p>
+            <div className="foxorox-actions">
+              <a className="foxorox-button" href="#plans">Compare plans</a>
+              <button className="foxorox-secondary" onClick={() => navigate("/features")}>Explore features</button>
+              <a href="/tips-next-month">Tips for next month</a>
+            </div>
           </div>
+          <FeaturedReports />
         </header>
 
         <h2 id="plans" className="foxorox-section-title">Choose your plan</h2>
