@@ -319,18 +319,24 @@ function PlansPage({ user, logout, subscribe }) {
               src="/screen1.png"
               alt="Foxorox desktop application, screenshot 1"
               label="Foxorox screenshot 1"
+              width={1920}
+              height={966}
               loading="lazy"
             />
             <ScreenshotPreview
               src="/screen2.png"
               alt="Foxorox desktop application, screenshot 2"
               label="Foxorox screenshot 2"
+              width={1920}
+              height={966}
               loading="lazy"
             />
             <ScreenshotPreview
               src="/screen3.png"
               alt="Foxorox desktop application, screenshot 3"
               label="Foxorox screenshot 3"
+              width={1920}
+              height={966}
               loading="lazy"
             />
           </div>
