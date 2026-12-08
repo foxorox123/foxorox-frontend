@@ -118,7 +118,7 @@ function CandleChart({ points }) {
   );
 }
 
-export default function BrowserAnalyzer({ user, focusOnOpen }) {
+export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium }) {
   const section = useRef(null);
   const [rows, setRows] = useState([]);
   const [candleSort, setCandleSort] = useState("none");
@@ -257,7 +257,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
   return (
     <section ref={section} id="analyze" tabIndex={-1} className="foxorox-analyzer" aria-labelledby="analyzer-heading">
       <h2 id="analyzer-heading">Foxorox Analyzer</h2>
-      {process.env.REACT_APP_ENABLE_PREMIUM_UPGRADE === "true" && (
+      {canUpgradeToPremium && process.env.REACT_APP_ENABLE_PREMIUM_UPGRADE === "true" && (
         <div>
           <button type="button" className="logout-btn" disabled={upgrading} onClick={upgradePlan}>
             {upgrading ? "Opening Stripe…" : "Upgrade to Premium 3-Day"}
