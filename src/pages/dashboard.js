@@ -1,3 +1,4 @@
+import sandboxBackend from "../sandboxBackend";
 import React, { useEffect, useState } from "react";
 import ChatPanelFirebase from "./ChatPanelFirebase";
 import "./Dashboard.css";
@@ -136,7 +137,7 @@ function Dashboard({ user, logout }) {
       try {
         const deviceId = getDeviceId();
         const res = await fetch(
-          "https://foxorox-backend.onrender.com/check-subscription",
+          `${sandboxBackend}/check-subscription`,
           {
             method: "POST",
             signal: controller.signal,
@@ -241,7 +242,7 @@ function Dashboard({ user, logout }) {
 
           {subscriptionType.includes("Basic") ? (
             <a
-              href={`https://foxorox-backend.onrender.com/download/basic?email=${encodeURIComponent(
+              href={`${sandboxBackend}/download/basic?email=${encodeURIComponent(
                 user.email
               )}`}
               target="_blank"
@@ -252,7 +253,7 @@ function Dashboard({ user, logout }) {
             </a>
           ) : subscriptionType.includes("Global") ? (
             <a
-              href={`https://foxorox-backend.onrender.com/download/premium?email=${encodeURIComponent(
+              href={`${sandboxBackend}/download/premium?email=${encodeURIComponent(
                 user.email
               )}`}
               target="_blank"
@@ -264,7 +265,7 @@ function Dashboard({ user, logout }) {
           ) : subscriptionType.includes("Forex") ? (
             // ➕ Forex download
             <a
-              href={`https://foxorox-backend.onrender.com/download/forex?email=${encodeURIComponent(
+              href={`${sandboxBackend}/download/forex?email=${encodeURIComponent(
                 user.email
               )}`}
               target="_blank"
