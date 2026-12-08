@@ -219,7 +219,7 @@ function PlansPage({ user, logout, subscribe }) {
               <li>Predicts next candle based on AI prediction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Shows stock highest probability to move up or down</li>
-              <li>Iterations up to 300 trading sessions</li>
+              <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
               <li>Charged monthly</li>
@@ -236,13 +236,13 @@ function PlansPage({ user, logout, subscribe }) {
               <li>Predicts next candle based on AI prediction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Shows stock highest probability to move up or down</li>
-              <li>Iterations up to 300 trading sessions</li>
+              <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
               <li>Charged once per year</li>
             </ul>
             <button onClick={() => handleSubscribe("basic_yearly")}>
-              Subscribe to Basic Yearly – $790.00
+              Subscribe to Basic Yearly – $799.00
             </button>
           </div>
 
@@ -261,36 +261,36 @@ function PlansPage({ user, logout, subscribe }) {
           <div className="plan-card">
             <h2>🟠 Global Monthly</h2>
             <ul>
-              <li>Global markets + Markov modeling</li>
+              <li>Global index scans in your browser</li>
               <li>
-                Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTS100, WIG20
+                Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
               </li>
-              <li>Includes advanced AI algorithms based on Markov modeling</li>
+              <li>Daily candlestick charts with SMA 5 and SMA 21</li>
               <li>Predicts next candle based on AI prediction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Shows stock highest probability to move up or down</li>
-              <li>Iterations up to 300 trading sessions</li>
+              <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
               <li>Charged monthly</li>
             </ul>
             <button onClick={() => handleSubscribe("global_monthly")}>
-              Subscribe to Global Monthly – $129.99
+              Subscribe to Global Monthly – $129.00
             </button>
           </div>
 
           <div className="plan-card">
             <h2>🔴 Global Yearly</h2>
             <ul>
-              <li>Global markets + Markov modeling</li>
+              <li>Global index scans in your browser</li>
               <li>
-                Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTS100, WIG20
+                Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
               </li>
-              <li>Includes advanced AI algorithms based on Markov modeling</li>
+              <li>Daily candlestick charts with SMA 5 and SMA 21</li>
               <li>Predicts next candle based on AI prediction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Shows stock highest probability to move up or down</li>
-              <li>Iterations up to 300 trading sessions</li>
+              <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
               <li>Charged yearly</li>
