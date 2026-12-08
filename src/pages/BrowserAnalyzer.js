@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./BrowserAnalyzer.css";
 
 export const analyzerUrl = process.env.REACT_APP_ANALYZER_URL?.replace(/\/$/, "");
-const newThreeDayPrices = process.env.REACT_APP_ENABLE_NEW_THREE_DAY_PRICES === "true";
 const indexNames = {
   sp500: "S&P 500",
   nasdaq100: "Nasdaq 100",
@@ -261,7 +260,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
       {process.env.REACT_APP_ENABLE_PREMIUM_UPGRADE === "true" && (
         <div>
           <button type="button" className="logout-btn" disabled={upgrading} onClick={upgradePlan}>
-            {upgrading ? "Opening Stripe…" : `Upgrade to Premium 3-Day · $${newThreeDayPrices ? 13 : 10} every 3 days`}
+            {upgrading ? "Opening Stripe…" : "Upgrade to Premium 3-Day"}
           </button>
           {upgradeError && <p role="alert">{upgradeError}</p>}
         </div>
