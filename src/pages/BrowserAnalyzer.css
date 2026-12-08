@@ -1,0 +1,40 @@
+.foxorox-analyzer {
+  margin-bottom: 20px;
+  padding: clamp(14px, 3vw, 24px);
+  background: var(--fox-surface);
+  border: 1px solid var(--fox-border);
+  border-radius: var(--fox-radius);
+  box-shadow: var(--fox-shadow);
+}
+
+.foxorox-analyzer h2 { margin-top: 0; color: var(--fox-accent); }
+
+.foxorox-analyzer form,
+.foxorox-analyzer-options,
+.foxorox-analyzer dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.foxorox-analyzer label { display: grid; gap: 5px; }
+.foxorox-analyzer details { grid-column: 1 / -1; }
+.foxorox-analyzer-options { margin-top: 10px; }
+.foxorox-analyzer select,
+.foxorox-analyzer input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  background: var(--fox-background);
+  color: var(--fox-text);
+  border: 1px solid #666;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.foxorox-analyzer dt { color: var(--fox-muted); }
+.foxorox-analyzer dd { margin: 0; font-size: 1.4rem; }
+.foxorox-analyzer figure { margin: 16px 0 0; }
+.foxorox-analyzer canvas { width: 100%; height: auto; background: var(--fox-background); }
+.foxorox-analyzer figcaption { color: var(--fox-muted); font-size: 0.9rem; }
