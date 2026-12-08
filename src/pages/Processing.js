@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { analyzerUrl } from "./BrowserAnalyzer";
 
 const Processing = () => {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const Processing = () => {
         if (data.status === "paid" || data.status === "no_payment_required") {
           clearCheckoutStorage();
           setStatus("success");
-          navigate("/dashboard#download", { replace: true });
+          navigate(analyzerUrl ? "/dashboard#analyze" : "/dashboard#download", { replace: true });
         } else if (data.status === "unpaid" || data.status === "open") {
           setStatus("failed");
           clearStorageAndRedirect();
