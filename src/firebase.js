@@ -20,6 +20,10 @@ const firebaseConfig = {
   measurementId: process.env.REACT_APP_FIREBASE_MEASUREMENT_ID,
 };
 
+if (!firebaseConfig.projectId || firebaseConfig.projectId === "foxorox-firebase" ||
+    firebaseConfig.authDomain?.startsWith("foxorox-firebase.")) {
+  throw new Error("A separate Firebase sandbox project is required");
+}
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
