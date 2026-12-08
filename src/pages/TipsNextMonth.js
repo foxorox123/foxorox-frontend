@@ -39,8 +39,8 @@ function readLatestReports(html) {
     if (!date || reports.has(date)) return;
 
     const summary = card.querySelector(".info p")?.textContent.trim() || "";
-    const directions = [...summary.matchAll(/\b(?:shows?|signals?|remains?|is)\s+(bullish|bearish)\b/gi)];
-    const distinct = new Set(directions.map((match) => match[1].toLowerCase()));
+    const directions = [...summary.matchAll(/\b(?:shows?|signals?|remains?)\s+(bullish|bearish)\b|\b(bullish|bearish)\s+\d+(?:[.,]\d+)?%/gi)];
+    const distinct = new Set(directions.map((match) => (match[1] || match[2]).toLowerCase()));
     const sentiment = distinct.size > 1 ? "Mixed"
       : distinct.has("bullish") ? "Bullish"
       : distinct.has("bearish") ? "Bearish"
@@ -59,10 +59,10 @@ function readLatestReports(html) {
     });
   });
 
-  return [...reports.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  return [...reports.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export default function TipsNextMonth() {
+export function useBlogReports() {
   const [reports, setReports] = useState(null);
   const [failed, setFailed] = useState(false);
 
@@ -85,6 +85,12 @@ export default function TipsNextMonth() {
     return () => controller.abort();
   }, []);
 
+  return { reports, failed };
+}
+
+export default function TipsNextMonth() {
+  const { reports, failed } = useBlogReports();
+
   return (
     <main className="foxorox-page foxorox-outlook">
       <div className="foxorox-shell">
@@ -101,7 +107,7 @@ export default function TipsNextMonth() {
 
         {reports && (
           <ul className="foxorox-outlook-list">
-            {reports.map(({ date, path, image, title, summary, sentiment }) => (
+            {reports.slice(0, 5).map(({ date, path, image, title, summary, sentiment }) => (
               <li key={date}>
                 {image && <img src={image} alt="" loading="lazy" decoding="async" />}
                 <div>
