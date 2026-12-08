@@ -4,9 +4,10 @@ import Footer from "../components/Footer";
 import ScreenshotPreview from "../components/ScreenshotPreview";
 import TradingViewTicker from "../components/TradingViewTicker";
 
-// ⤵️ Direct-download link for the 7-day trial (your file ID)
-const TRIAL_URL =
-  "https://drive.google.com/uc?export=download&id=1j0pbE44xMXp-ZKJ9_7NxZbQwOPbRIhYb";
+const newThreeDayPrices = process.env.REACT_APP_ENABLE_NEW_THREE_DAY_PRICES === "true";
+const basicThreeDayAmount = newThreeDayPrices ? 8 : 3;
+const trialUrl = "https://drive.google.com/uc?export=download&id=1j0pbE44xMXp-ZKJ9_7NxZbQwOPbRIhYb";
+
 
 /** =========================
  *  Box z walutami (TradingView) — dopasowanie wysokości do planów
@@ -203,11 +204,11 @@ function PlansPage({ user, logout, subscribe }) {
               <ul>
                 <li>Nasdaq-100 and S&amp;P 500 access</li>
                 <li>Next-candle forecasts and opening-gap probabilities</li>
-                <li>Download the Basic desktop app</li>
-                <li>Renews automatically every 3 days for $3 USD until canceled</li>
+                <li>Daily candlestick charts with SMA 5 and SMA 21 in your browser</li>
+                <li>Renews automatically every 3 days for ${basicThreeDayAmount} USD until canceled</li>
               </ul>
               <button onClick={() => handleSubscribe("basic_three_day")}>
-                Subscribe — $3 USD every 3 days
+                Subscribe — ${basicThreeDayAmount} USD every 3 days
               </button>
             </div>
 
@@ -244,6 +245,18 @@ function PlansPage({ user, logout, subscribe }) {
               Subscribe to Basic Yearly – $790.00
             </button>
           </div>
+
+          {newThreeDayPrices && <div className="plan-card">
+            <h2>Premium 3-Day</h2>
+            <ul>
+              <li>Nasdaq-100, S&amp;P 500, DAX 40, WIG20, CAC 40, FTSE 100 and Nikkei 225</li>
+              <li>Next-candle forecasts and opening-gap probabilities in your browser</li>
+              <li>Renews automatically every 3 days for $13 USD until canceled</li>
+            </ul>
+            <button onClick={() => handleSubscribe("premium_three_day")}>
+              Subscribe — $13 USD every 3 days
+            </button>
+          </div>}
 
           <div className="plan-card">
             <h2>🟠 Global Monthly</h2>
@@ -295,28 +308,17 @@ function PlansPage({ user, logout, subscribe }) {
               <li>AI next-candle prediction</li>
               <li>Gap probability insights</li>
               <li>Interactive charts</li>
-              <li>60 minutes interval</li>
+              <li>{newThreeDayPrices ? "Daily forecasts for seven major currency pairs in your browser" : "60 minutes interval"}</li>
               <li>Cancel anytime</li>
               <li>Charged monthly</li>
             </ul>
             <button onClick={() => handleSubscribe("forex_monthly")}>
               Subscribe to Foxorox Forex Monthly – $8.99
             </button>
+            {!newThreeDayPrices && <button className="google-btn" onClick={() => window.open(trialUrl, "_blank", "noopener,noreferrer")}>
+              Try Foxorox Forex – 7 days (FREE)
+            </button>}
 
-            <button
-              className="google-btn"
-              onClick={() => window.open(TRIAL_URL, "_blank")}
-              style={{
-                marginTop: 10,
-                backgroundColor: "#cc1f1f",
-                color: "#fff"
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a11616")}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#cc1f1f")}
-              title="7-day Trial – no payment"
-            >
-              ⏳ Try Foxorox Forex – 7 days (FREE)
-            </button>
           </div>
         </div>
 
