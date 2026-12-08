@@ -2,6 +2,16 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./BrowserAnalyzer.css";
 
 export const analyzerUrl = process.env.REACT_APP_ANALYZER_URL?.replace(/\/$/, "");
+const indexNames = {
+  sp500: "S&P 500",
+  nasdaq100: "Nasdaq 100",
+  dax40: "DAX 40",
+  wig20: "WIG20",
+  cac40: "CAC 40",
+  ftse100: "FTSE 100",
+  nikkei225: "Nikkei 225",
+};
+
 function CloseChart({ points }) {
   const canvas = useRef(null);
 
@@ -72,7 +82,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
     request.current = controller;
     setRows([]);
     setTotal(0);
-    setScannedIndex(fields.get("index") === "sp500" ? "S&P 500" : "Nasdaq 100");
+    setScannedIndex(indexNames[fields.get("index")]);
     setSelectedSymbol(null);
     setError("");
     setBusy(true);
@@ -152,9 +162,21 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
 
   return (
     <section ref={section} id="analyze" tabIndex={-1} className="foxorox-analyzer" aria-labelledby="analyzer-heading">
-      <h2 id="analyzer-heading">Foxorox Basic Analyzer</h2>
+      <h2 id="analyzer-heading">Foxorox Analyzer</h2>
       <form onSubmit={runAnalysis}>
-        <label>Index<select name="index" disabled={busy}><option value="sp500">S&amp;P 500</option><option value="nasdaq100">Nasdaq 100</option></select></label>
+        <label>Index
+          <select name="index" disabled={busy}>
+            <optgroup label="Basic &amp; Premium">
+              <option value="sp500">{indexNames.sp500}</option>
+              <option value="nasdaq100">{indexNames.nasdaq100}</option>
+            </optgroup>
+            <optgroup label="Premium">
+              {["dax40", "wig20", "cac40", "ftse100", "nikkei225"].map((index) => (
+                <option key={index} value={index}>{indexNames[index]}</option>
+              ))}
+            </optgroup>
+          </select>
+        </label>
         <label>Candle direction<select name="direction"><option value="bullish">Bullish</option><option value="bearish">Bearish</option></select></label>
         <label>Opening gap threshold (%)<input name="threshold" type="number" min="0.01" max="30" step="0.01" defaultValue="1" required /></label>
         <details>
