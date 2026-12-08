@@ -5,6 +5,8 @@ import "./Dashboard.css";
 function Dashboard({ user, logout }) {
   const [subscriptionType, setSubscriptionType] = useState("");
   const [subscriptionStatus, setSubscriptionStatus] = useState("Checking subscription…");
+  const [canRetrySubscription, setCanRetrySubscription] = useState(false);
+  const [subscriptionAttempt, setSubscriptionAttempt] = useState(0);
 
   const bullTips = [
     "📈 AI suggests upward momentum in S&P 500.",
@@ -114,6 +116,7 @@ function Dashboard({ user, logout }) {
   }, []);
 
   useEffect(() => {
+    setCanRetrySubscription(false);
     if (!user?.emailVerified) {
       setSubscriptionType("");
       setSubscriptionStatus("Verify your email to check your subscription.");
@@ -121,6 +124,11 @@ function Dashboard({ user, logout }) {
     }
 
     const controller = new AbortController();
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setSubscriptionStatus("Subscription check timed out.");
+      setCanRetrySubscription(true);
+    }, 25000);
     setSubscriptionType("");
     setSubscriptionStatus("Checking subscription…");
 
@@ -137,6 +145,7 @@ function Dashboard({ user, logout }) {
           }
         );
 
+        if (controller.signal.aborted) return;
         if (res.status === 403) {
           setSubscriptionStatus("This browser is not the device registered to your plan.");
           return;
@@ -145,7 +154,8 @@ function Dashboard({ user, logout }) {
 
         const data = await res.json();
         if (controller.signal.aborted) return;
-        if (data.active && data.plan) {
+        if (typeof data?.active !== "boolean") throw new Error("Missing subscription status");
+        if (data.active) {
           const planMap = {
             basic_monthly: "Basic Monthly",
             basic_yearly: "Basic Yearly",
@@ -162,13 +172,19 @@ function Dashboard({ user, logout }) {
       } catch (err) {
         if (controller.signal.aborted) return;
         console.error("Subscription check failed:", err);
-        setSubscriptionStatus("Could not check your subscription. Refresh the page to try again.");
+        setSubscriptionStatus("Could not connect to the subscription service.");
+        setCanRetrySubscription(true);
+      } finally {
+        window.clearTimeout(timeout);
       }
     };
 
     checkSubscription();
-    return () => controller.abort();
-  }, [user]);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [user, subscriptionAttempt]);
 
   return (
     <div className="dashboard-container foxorox-page">
@@ -191,6 +207,15 @@ function Dashboard({ user, logout }) {
             <div role="status">
               Subscription: {subscriptionStatus}
             </div>
+            {canRetrySubscription && (
+              <button
+                type="button"
+                className="logout-btn"
+                onClick={() => setSubscriptionAttempt((attempt) => attempt + 1)}
+              >
+                Try again
+              </button>
+            )}
           </div>
           <button onClick={logout} className="logout-btn">
             Sign out
