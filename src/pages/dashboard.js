@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import BrowserAnalyzer, { analyzerUrl } from "./BrowserAnalyzer";
 import ChatPanelFirebase from "./ChatPanelFirebase";
+import XSignIn, { xSignInEnabled } from "./XSignIn";
 import { useBlogReports } from "./TipsNextMonth";
 import "./Dashboard.css";
 
@@ -245,6 +246,7 @@ function Dashboard({ user, logout }) {
         <div className="right">
           <div className="foxorox-account">
             <strong>{user.email}</strong>
+            {xSignInEnabled && <XSignIn user={user} />}
             <div role="status">{analyzerUrl ? `Active plans: ${activePlansText}` : `Subscription: ${subscriptionStatus}`}</div>
             {analyzerUrl && activePlansText === "Could not check active plans." && (
               <button type="button" className="logout-btn" onClick={() => setSubscriptionAttempt((attempt) => attempt + 1)}>
