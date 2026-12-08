@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import {
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   sendEmailVerification,
   signInWithPopup,
   GoogleAuthProvider,
   FacebookAuthProvider,
+  TwitterAuthProvider,
 } from "firebase/auth";
 import { auth } from "../firebase";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -13,85 +13,45 @@ import { useNavigate, useLocation } from "react-router-dom";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [repeatPassword, setRepeatPassword] = useState("");
-  const [isRegistering, setIsRegistering] = useState(false);
+  const [showEmail, setShowEmail] = useState(false);
   const [resendAvailable, setResendAvailable] = useState(false);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from || "/";
 
-  const isValidEmail = (email) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-
-  const handleAuth = async () => {
-    if (!isValidEmail(email)) return alert("Enter a valid email.");
-    if (password.length < 6)
-      return alert("Password must be at least 6 characters.");
-
-    if (isRegistering) {
-      if (password !== repeatPassword)
-        return alert("Passwords do not match.");
-      try {
-        const userCredential = await createUserWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
-        await sendEmailVerification(userCredential.user);
-        alert("Account created. Verify your email.");
+  const signIn = async (authenticate, verifyEmail = false) => {
+    setBusy(true);
+    setMessage("");
+    setResendAvailable(false);
+    try {
+      const { user } = await authenticate();
+      if (verifyEmail && !user.emailVerified) {
+        setMessage("Verify your email address to continue.");
         setResendAvailable(true);
-      } catch (err) {
-        alert("Registration error: " + err.message);
+        return;
       }
-    } else {
-      try {
-        const userCredential = await signInWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
-        if (!userCredential.user.emailVerified) {
-          alert("Verify your email.");
-          setResendAvailable(true);
-          return;
-        }
-        alert("Login successful");
-        navigate(from);
-      } catch (err) {
-        alert("Login error: " + err.message);
+      navigate(from);
+    } catch (error) {
+      if (error.code === "auth/invalid-credential") {
+        setMessage("We could not verify those login details. If you originally used Google or Facebook, choose the same sign-in method.");
+      } else if (error.code === "auth/account-exists-with-different-credential") {
+        setMessage("This email is already linked to a different sign-in method. Use the method you originally chose.");
+      } else if (error.code !== "auth/popup-closed-by-user") {
+        setMessage("We could not sign you in. Please try again.");
       }
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleGoogleLogin = async () => {
+  const resendVerification = async () => {
     try {
-      const result = await signInWithPopup(auth, new GoogleAuthProvider());
-      const user = result.user;
-      alert("Google login successful");
-      navigate(from);
-    } catch (err) {
-      alert("Google login failed: " + err.message);
-    }
-  };
-
-  const handleFacebookLogin = async () => {
-    try {
-      const result = await signInWithPopup(auth, new FacebookAuthProvider());
-      const user = result.user;
-      alert("Facebook login successful");
-      navigate(from);
-    } catch (err) {
-      alert("Facebook login failed: " + err.message);
-    }
-  };
-
-  const handleResendEmail = async () => {
-    const user = auth.currentUser;
-    if (user && !user.emailVerified) {
-      await sendEmailVerification(user);
-      alert("Verification email resent.");
-    } else {
-      alert("You're already verified or not logged in.");
+      await sendEmailVerification(auth.currentUser);
+      setMessage("Verification email resent.");
+    } catch {
+      setMessage("Could not send the verification email. Please try again.");
     }
   };
 
@@ -102,87 +62,48 @@ function Login() {
           <img src="/logo-foxorox.png" alt="" />
           Foxorox
         </a>
-        <h2>{isRegistering ? "Register" : "Login"} to Foxorox</h2>
+        <h2>Login to Foxorox</h2>
 
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          handleAuth();
-        }}>
-          <label htmlFor="foxorox-email">Email address</label>
-          <input
-            id="foxorox-email"
-            autoComplete="email"
-            required
-            type="email"
-            placeholder="Email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-          <label htmlFor="foxorox-password">Password</label>
-          <input
-            id="foxorox-password"
-            autoComplete={isRegistering ? "new-password" : "current-password"}
-            required
-            type="password"
-            placeholder="Password (min. 6 chars)"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          {isRegistering && (
-            <>
-              <label htmlFor="foxorox-repeat-password">Repeat password</label>
-              <input
-                id="foxorox-repeat-password"
-                autoComplete="new-password"
-                required
-                type="password"
-                placeholder="Repeat password"
-                value={repeatPassword}
-                onChange={(e) => setRepeatPassword(e.target.value)}
-              />
-            </>
-          )}
-
-          <button type="submit">
-            {isRegistering ? "📝 Register" : "🔓 Login"}
+        <div style={{ margin: "15px 0" }}>
+          <button type="button" className="google-btn" disabled={busy} onClick={() => signIn(() => signInWithPopup(auth, new GoogleAuthProvider()))}>
+            Sign in with Google
           </button>
-
-        </form>
-
-        {resendAvailable && !isRegistering && (
-          <div style={{ marginTop: "10px" }}>
-            <button onClick={handleResendEmail}>
-              📩 Resend verification email
+        </div>
+        <div style={{ margin: "15px 0" }}>
+          <button type="button" className="google-btn" disabled={busy} onClick={() => signIn(() => signInWithPopup(auth, new FacebookAuthProvider()))}>
+            Sign in with Facebook
+          </button>
+        </div>
+        {process.env.REACT_APP_ENABLE_X_LOGIN === "true" && (
+          <div style={{ margin: "15px 0" }}>
+            <button type="button" className="google-btn" disabled={busy} onClick={() => signIn(() => signInWithPopup(auth, new TwitterAuthProvider()))}>
+              Sign in with X
             </button>
           </div>
         )}
 
-        <div style={{ margin: "15px 0" }}>
-          <button className="google-btn" onClick={handleGoogleLogin}>
-            🔐 Sign in with Google
-          </button>
-        </div>
+        <button type="button" className="foxorox-text-button" aria-expanded={showEmail} aria-controls="existing-email-login" onClick={() => {
+          setShowEmail(!showEmail);
+          setMessage("");
+          setResendAvailable(false);
+        }}>
+          {showEmail ? "Hide email sign-in" : "Existing account? Sign in with email"}
+        </button>
 
-        <div style={{ margin: "15px 0" }}>
-          <button className="google-btn" onClick={handleFacebookLogin}>
-            🔵 Sign in with Facebook
-          </button>
-        </div>
-
-        <div style={{ color: "#aaa", fontSize: "0.9em" }}>
-          {isRegistering ? "Already have an account?" : "Don't have an account?"}{" "}
-          <button
-            onClick={() => {
-              setIsRegistering(!isRegistering);
-              setResendAvailable(false);
-            }}
-            className="foxorox-text-button"
-          >
-            {isRegistering ? "Login here" : "Register here"}
-          </button>
-        </div>
+        {showEmail && (
+          <form id="existing-email-login" onSubmit={(event) => {
+            event.preventDefault();
+            void signIn(() => signInWithEmailAndPassword(auth, email.trim(), password), true);
+          }}>
+            <label htmlFor="foxorox-email">Email address</label>
+            <input id="foxorox-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
+            <label htmlFor="foxorox-password">Password</label>
+            <input id="foxorox-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+            <button type="submit" disabled={busy}>Sign in with email</button>
+            {resendAvailable && <button type="button" onClick={resendVerification}>Resend verification email</button>}
+          </form>
+        )}
+        {message && <p role="status">{message}</p>}
       </div>
     </main>
   );
