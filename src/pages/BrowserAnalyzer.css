@@ -38,3 +38,12 @@
 .foxorox-analyzer figure { margin: 16px 0 0; }
 .foxorox-analyzer canvas { width: 100%; height: auto; background: var(--fox-background); }
 .foxorox-analyzer figcaption { color: var(--fox-muted); font-size: 0.9rem; }
+
+.foxorox-analyzer-table { overflow: auto; max-height: 32rem; margin-top: 12px; }
+.foxorox-analyzer-table table { width: 100%; min-width: 580px; border-collapse: collapse; }
+.foxorox-analyzer-table caption { text-align: left; font-weight: 700; padding: 8px; }
+.foxorox-analyzer-table th,
+.foxorox-analyzer-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--fox-border); }
+.foxorox-analyzer-table thead th { position: sticky; top: 0; background: var(--fox-surface); }
+.foxorox-analyzer-table button { font: inherit; color: var(--fox-accent); background: transparent; border: 0; cursor: pointer; text-align: left; padding: 4px; }
+.foxorox-analyzer-table button[aria-pressed="true"] { text-decoration: underline; }
