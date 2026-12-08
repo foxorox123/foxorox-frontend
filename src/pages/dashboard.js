@@ -11,6 +11,37 @@ function Dashboard({ user, logout }) {
   const [subscriptionStatus, setSubscriptionStatus] = useState("Checking subscription…");
   const [canRetrySubscription, setCanRetrySubscription] = useState(false);
   const [subscriptionAttempt, setSubscriptionAttempt] = useState(0);
+  const [activePlansText, setActivePlansText] = useState("Checking active plans…");
+
+  useEffect(() => {
+    if (!analyzerUrl) return;
+    if (!user?.emailVerified) {
+      setActivePlansText("Verify your email to see your plans.");
+      return;
+    }
+
+    const controller = new AbortController();
+    setActivePlansText("Checking active plans…");
+    const loadActivePlans = async () => {
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch(`${analyzerUrl}/my-plans`, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Plan lookup failed.");
+        const { plans } = await response.json();
+        if (!controller.signal.aborted) {
+          setActivePlansText(plans.length ? plans.join(", ") : "No active plans");
+        }
+      } catch {
+        if (!controller.signal.aborted) setActivePlansText("Could not check active plans.");
+      }
+    };
+    void loadActivePlans();
+    return () => controller.abort();
+  }, [user, subscriptionAttempt]);
 
   const bullTips = [
     "📈 AI suggests upward momentum in S&P 500.",
@@ -217,7 +248,12 @@ function Dashboard({ user, logout }) {
         <div className="right">
           <div className="foxorox-account">
             <strong>{user.email}</strong>
-            {!analyzerUrl && <div role="status">Subscription: {subscriptionStatus}</div>}
+            <div role="status">{analyzerUrl ? `Active plans: ${activePlansText}` : `Subscription: ${subscriptionStatus}`}</div>
+            {analyzerUrl && activePlansText === "Could not check active plans." && (
+              <button type="button" className="logout-btn" onClick={() => setSubscriptionAttempt((attempt) => attempt + 1)}>
+                Retry plan check
+              </button>
+            )}
             {canRetrySubscription && (
               <button
                 type="button"
