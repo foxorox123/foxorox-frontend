@@ -5,9 +5,9 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   FacebookAuthProvider,
-  TwitterAuthProvider,
 } from "firebase/auth";
 import { auth } from "../firebase";
+import XSignIn, { xSignInEnabled } from "./XSignIn";
 import { useNavigate, useLocation } from "react-router-dom";
 
 function Login() {
@@ -74,13 +74,7 @@ function Login() {
             Sign in with Facebook
           </button>
         </div>
-        {process.env.REACT_APP_ENABLE_X_LOGIN === "true" && (
-          <div style={{ margin: "15px 0" }}>
-            <button type="button" className="google-btn" disabled={busy} onClick={() => signIn(() => signInWithPopup(auth, new TwitterAuthProvider()))}>
-              Sign in with X
-            </button>
-          </div>
-        )}
+        {xSignInEnabled && <XSignIn returnTo={from} />}
 
         <button type="button" className="foxorox-text-button" aria-expanded={showEmail} aria-controls="existing-email-login" onClick={() => {
           setShowEmail(!showEmail);
