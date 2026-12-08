@@ -1,3 +1,4 @@
+import sandboxBackend from "../sandboxBackend";
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
@@ -12,7 +13,7 @@ function DownloadsBasic({ user }) {
           localStorage.getItem("deviceId") || crypto.randomUUID();
         localStorage.setItem("deviceId", deviceId);
 
-        const res = await fetch("https://foxorox-backend.onrender.com/check-subscription", {
+        const res = await fetch(`${sandboxBackend}/check-subscription`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -24,7 +25,7 @@ function DownloadsBasic({ user }) {
         const data = await res.json();
 
         if (data.active) {
-          const downloadUrl = `https://foxorox-backend.onrender.com/download/basic?email=${encodeURIComponent(user.email)}`;
+          const downloadUrl = `${sandboxBackend}/download/basic?email=${encodeURIComponent(user.email)}`;
           const response = await fetch(downloadUrl);
 
           if (response.ok && response.headers.get("content-disposition")) {
@@ -65,7 +66,7 @@ function DownloadsBasic({ user }) {
         </p>
 
         <a
-          href={`https://foxorox-backend.onrender.com/download/basic?email=${encodeURIComponent(user?.email)}`}
+          href={`${sandboxBackend}/download/basic?email=${encodeURIComponent(user?.email)}`}
           className="google-btn"
         >
           ⬇️ Pobierz Foxorox Basic (.exe)
