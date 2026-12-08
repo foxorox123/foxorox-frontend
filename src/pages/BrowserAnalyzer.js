@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./BrowserAnalyzer.css";
 
 export const analyzerUrl = process.env.REACT_APP_ANALYZER_URL?.replace(/\/$/, "");
+const newThreeDayPrices = process.env.REACT_APP_ENABLE_NEW_THREE_DAY_PRICES === "true";
 const indexNames = {
   sp500: "S&P 500",
   nasdaq100: "Nasdaq 100",
@@ -10,6 +11,7 @@ const indexNames = {
   cac40: "CAC 40",
   ftse100: "FTSE 100",
   nikkei225: "Nikkei 225",
+  forex: "Forex Majors",
 };
 
 const movingAverages = [
@@ -259,7 +261,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
       {process.env.REACT_APP_ENABLE_PREMIUM_UPGRADE === "true" && (
         <div>
           <button type="button" className="logout-btn" disabled={upgrading} onClick={upgradePlan}>
-            {upgrading ? "Opening Stripe…" : "Upgrade to Premium 3-Day · $10 every 3 days"}
+            {upgrading ? "Opening Stripe…" : `Upgrade to Premium 3-Day · $${newThreeDayPrices ? 13 : 10} every 3 days`}
           </button>
           {upgradeError && <p role="alert">{upgradeError}</p>}
         </div>
@@ -275,6 +277,9 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
               {["dax40", "wig20", "cac40", "ftse100", "nikkei225"].map((index) => (
                 <option key={index} value={index}>{indexNames[index]}</option>
               ))}
+            </optgroup>
+            <optgroup label="Forex Monthly">
+              <option value="forex">{indexNames.forex}</option>
             </optgroup>
           </select>
         </label>
@@ -293,7 +298,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
       </form>
       {error && <p role="alert">{error}</p>}
       {(busy || total > 0) && (
-        <p role="status">{total ? `${scannedIndex} · ${rows.length} of ${total} stocks processed` : "Loading index constituents…"}</p>
+        <p role="status">{total ? `${scannedIndex} · ${rows.length} of ${total} ${scannedIndex === indexNames.forex ? "pairs" : "stocks"} processed` : "Loading index constituents…"}</p>
       )}
       {rows.length > 0 && (
         <>
@@ -303,7 +308,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
               <caption>{scannedIndex} results</caption>
               <thead>
                 <tr>
-                  <th scope="col">Company</th>
+                  <th scope="col">{scannedIndex === indexNames.forex ? "Currency pair" : "Company"}</th>
                   <th scope="col">Ticker</th>
                   <th scope="col">Gap probability</th>
                   <th scope="col">Candle direction</th>
