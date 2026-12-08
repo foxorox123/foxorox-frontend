@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import BrowserAnalyzer, { analyzerUrl } from "./BrowserAnalyzer";
 import ChatPanelFirebase from "./ChatPanelFirebase";
+import { useBlogReports } from "./TipsNextMonth";
 import "./Dashboard.css";
 
 function Dashboard({ user, logout }) {
@@ -49,17 +50,7 @@ function Dashboard({ user, logout }) {
     return () => controller.abort();
   }, [user, subscriptionAttempt]);
 
-  const bullTips = [
-    "📈 AI suggests upward momentum in S&P 500.",
-    "🚀 Bullish breakout possible on WIG20.",
-    "📊 DAX 40 holding above support zone.",
-  ];
-
-  const bearTips = [
-    "📉 NASDAQ shows topping pattern.",
-    "⚠️ CAC 40 resistance at 7,800 – watch closely.",
-    "🔻 Bear divergence on FTSE 100 hourly chart.",
-  ];
+  const { reports: blogReports, failed: blogFailed } = useBlogReports();
 
   const getDeviceId = () => {
     let id = localStorage.getItem("device_id");
@@ -362,23 +353,30 @@ function Dashboard({ user, logout }) {
           </section>
 
           <div className="ai-tips-wrapper">
-            <section className="ai-tips">
-              <h2>📗 AI Tips for Bulls</h2>
-              <ul>
-                {bullTips.map((tip, index) => (
-                  <li key={index}>{tip}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="ai-tips">
-              <h2>📕 AI Tips for Bears</h2>
-              <ul>
-                {bearTips.map((tip, index) => (
-                  <li key={index}>{tip}</li>
-                ))}
-              </ul>
-            </section>
+            {[
+              { sentiment: "Bullish", heading: "📗 AI Tips for Bulls" },
+              { sentiment: "Bearish", heading: "📕 AI Tips for Bears" },
+            ].map(({ sentiment, heading }) => {
+              const reports = blogReports?.filter((report) => report.sentiment === sentiment).slice(0, 3);
+              return (
+                <section key={sentiment} className="ai-tips">
+                  <h2>{heading}</h2>
+                  {blogFailed && <p role="status">Could not load reports. <a href="/blog/">Open the Foxorox blog</a>.</p>}
+                  {!blogFailed && !reports && <p role="status">Loading the latest blog reports…</p>}
+                  {reports?.length === 0 && <p>No recent reports with a clear {sentiment.toLowerCase()} outlook.</p>}
+                  {!!reports?.length && (
+                    <ul>
+                      {reports.map(({ date, path, title, summary }) => (
+                        <li key={path}>
+                          <a href={path}>{title}</a>
+                          {summary && <p>{summary}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </div>
 
