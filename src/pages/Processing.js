@@ -21,7 +21,7 @@ const Processing = () => {
         if (data.status === "paid" || data.status === "no_payment_required") {
           clearCheckoutStorage();
           setStatus("success");
-          navigate("/dashboard");
+          navigate("/dashboard#download", { replace: true });
         } else if (data.status === "unpaid" || data.status === "open") {
           setStatus("failed");
           clearStorageAndRedirect();
