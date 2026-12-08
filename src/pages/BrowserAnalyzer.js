@@ -101,6 +101,8 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
           const received = [];
           for (const line of lines) {
             const item = JSON.parse(line);
+            if (item.scanError) throw new Error(item.scanError);
+            if (item.heartbeat) continue;
             if (item.complete) complete = true;
             else if (item.total) setTotal(item.total);
             else received.push(item);
