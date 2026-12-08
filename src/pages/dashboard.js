@@ -1,8 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import ChatPanelFirebase from "./ChatPanelFirebase";
 import "./Dashboard.css";
 
 function Dashboard({ user, logout }) {
+  const { hash } = useLocation();
+  const downloadSection = useRef(null);
   const [subscriptionType, setSubscriptionType] = useState("");
   const [subscriptionStatus, setSubscriptionStatus] = useState("Checking subscription…");
   const [canRetrySubscription, setCanRetrySubscription] = useState(false);
@@ -187,6 +190,13 @@ function Dashboard({ user, logout }) {
     };
   }, [user, subscriptionAttempt]);
 
+  useEffect(() => {
+    if (hash === "#download" && subscriptionType && downloadSection.current) {
+      downloadSection.current.scrollIntoView({ block: "start" });
+      downloadSection.current.focus({ preventScroll: true });
+    }
+  }, [hash, subscriptionType]);
+
   return (
     <div className="dashboard-container foxorox-page">
       <div id="ticker-tape" style={{ marginBottom: "20px" }}></div>
@@ -225,7 +235,14 @@ function Dashboard({ user, logout }) {
       </header>
 
       {subscriptionType && (
-        <div className="download-section">
+        <section
+          id="download"
+          className="download-section"
+          ref={downloadSection}
+          tabIndex={-1}
+          aria-labelledby="download-heading"
+        >
+          <h2 id="download-heading">Download Foxorox</h2>
           <p
             style={{
               textAlign: "center",
@@ -289,7 +306,7 @@ function Dashboard({ user, logout }) {
           >
             📋 Copy DEVICE ID
           </button>
-        </div>
+        </section>
       )}
       <main className="dashboard-content">
         <div className="foxorox-dashboard-markets">
