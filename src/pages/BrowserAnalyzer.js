@@ -12,34 +12,107 @@ const indexNames = {
   nikkei225: "Nikkei 225",
 };
 
-function CloseChart({ points }) {
+const movingAverages = [
+  { key: "sma5", label: "SMA 5", color: "#e9972e" },
+  { key: "sma21", label: "SMA 21", color: "#619cf7" },
+];
+
+function CandleChart({ points }) {
   const canvas = useRef(null);
+  const hasCandles = points.every((point) => [point.open, point.high, point.low, point.close].every(Number.isFinite));
 
   useEffect(() => {
+    if (!hasCandles) return;
     const element = canvas.current;
     const context = element.getContext("2d");
-    const values = points.map((point) => point.close);
-    const low = Math.min(...values);
-    const range = Math.max(...values) - low || 1;
-    const width = element.width;
-    const height = element.height;
-    context.clearRect(0, 0, width, height);
-    context.strokeStyle = "#f58220";
-    context.lineWidth = 3;
-    context.beginPath();
-    values.forEach((value, index) => {
-      const x = 8 + (width - 16) * index / Math.max(1, values.length - 1);
-      const y = height - 8 - (height - 16) * (value - low) / range;
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    });
-    context.stroke();
-  }, [points]);
+    if (!context) return;
+
+    const draw = () => {
+      const width = Math.max(1, element.clientWidth);
+      const height = 260;
+      const pixelRatio = window.devicePixelRatio || 1;
+      element.width = Math.round(width * pixelRatio);
+      element.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const values = points.flatMap((point) => [point.low, point.high, point.sma5, point.sma21]).filter(Number.isFinite);
+      const low = Math.min(...values);
+      const high = Math.max(...values);
+      const padding = (high - low || Math.abs(high) || 1) * 0.06;
+      const bottom = height - 14;
+      const labelWidth = Math.min(66, width / 4);
+      const plotWidth = Math.max(1, width - labelWidth - 8);
+      const spacing = plotWidth / points.length;
+      const x = (index) => 4 + spacing * (index + 0.5);
+      const y = (price) => bottom - (bottom - 14) * (price - low + padding) / (high - low + 2 * padding);
+      const priceLabel = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+
+      context.font = "11px sans-serif";
+      context.textBaseline = "middle";
+      const style = window.getComputedStyle(element);
+      for (let tick = 0; tick <= 4; tick += 1) {
+        const value = low - padding + (high - low + 2 * padding) * tick / 4;
+        const level = y(value);
+        context.strokeStyle = style.getPropertyValue("--fox-border").trim() || "#696969";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(4, level);
+        context.lineTo(4 + plotWidth, level);
+        context.stroke();
+        context.fillStyle = style.getPropertyValue("--fox-text").trim() || "#cccccc";
+        context.fillText(priceLabel.format(value), plotWidth + 8, level, labelWidth - 4);
+      }
+
+      const bodyWidth = Math.min(10, Math.max(0.75, spacing * 0.68));
+      points.forEach((point, index) => {
+        context.fillStyle = point.close >= point.open ? "#199a70" : "#df525b";
+        context.strokeStyle = context.fillStyle;
+        context.lineWidth = Math.min(1, bodyWidth);
+        context.beginPath();
+        context.moveTo(x(index), y(point.high));
+        context.lineTo(x(index), y(point.low));
+        context.stroke();
+        const open = y(point.open);
+        const close = y(point.close);
+        context.fillRect(x(index) - bodyWidth / 2, Math.min(open, close), bodyWidth, Math.max(1, Math.abs(open - close)));
+      });
+
+      for (const { key, color } of movingAverages) {
+        context.strokeStyle = color;
+        context.lineWidth = 1.6;
+        context.beginPath();
+        let drawing = false;
+        points.forEach((point, index) => {
+          if (!Number.isFinite(point[key])) {
+            drawing = false;
+            return;
+          }
+          if (drawing) context.lineTo(x(index), y(point[key]));
+          else context.moveTo(x(index), y(point[key]));
+          drawing = true;
+        });
+        context.stroke();
+      }
+    };
+
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [hasCandles, points]);
+
+  if (!hasCandles) return <p>Run the scan again to load daily candlestick data.</p>;
 
   return (
     <figure>
-      <canvas ref={canvas} width={760} height={240} role="img" aria-label="Daily closing-price chart" />
-      <figcaption>Daily closes · {points[0].date} to {points[points.length - 1].date}</figcaption>
+      <canvas className="foxorox-candle-chart" ref={canvas} role="img" aria-label="Daily candlesticks with 5- and 21-session moving averages" />
+      <figcaption>
+        Daily candlesticks · {points[0].date} to {points[points.length - 1].date}
+        <span className="foxorox-chart-legend">
+          {movingAverages.map(({ key, label, color }) => (
+            <span key={key}><i aria-hidden="true" style={{ backgroundColor: color }} />{label}</span>
+          ))}
+        </span>
+      </figcaption>
     </figure>
   );
 }
@@ -265,7 +338,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
           </div>
           {selected?.chart?.length > 0 && <>
             <h3>{selected.company} ({selected.symbol}) · {selected.asOf}</h3>
-            <CloseChart points={selected.chart} />
+            <CandleChart points={selected.chart} />
           </>}
         </>
       )}
