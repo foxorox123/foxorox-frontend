@@ -63,6 +63,26 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
   const [selectedSymbol, setSelectedSymbol] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [upgradeError, setUpgradeError] = useState("");
+  const [upgrading, setUpgrading] = useState(false);
+
+  const upgradePlan = async () => {
+    setUpgrading(true);
+    setUpgradeError("");
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch(`${analyzerUrl}/upgrade-plan`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Could not open Stripe.");
+      window.location.assign(result.url);
+    } catch (failure) {
+      setUpgradeError(failure.message);
+      setUpgrading(false);
+    }
+  };
   const request = useRef(null);
 
   useEffect(() => () => request.current?.abort(), []);
@@ -163,6 +183,14 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
   return (
     <section ref={section} id="analyze" tabIndex={-1} className="foxorox-analyzer" aria-labelledby="analyzer-heading">
       <h2 id="analyzer-heading">Foxorox Analyzer</h2>
+      {process.env.REACT_APP_ENABLE_PREMIUM_UPGRADE === "true" && (
+        <div>
+          <button type="button" className="logout-btn" disabled={upgrading} onClick={upgradePlan}>
+            {upgrading ? "Opening Stripe…" : "Upgrade to Premium 3-Day · $10 every 3 days"}
+          </button>
+          {upgradeError && <p role="alert">{upgradeError}</p>}
+        </div>
+      )}
       <form onSubmit={runAnalysis}>
         <label>Index
           <select name="index" disabled={busy}>
