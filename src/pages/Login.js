@@ -74,7 +74,7 @@ function Login() {
             Sign in with Facebook
           </button>
         </div>
-        {xSignInEnabled && <XSignIn returnTo={from} />}
+        {xSignInEnabled && <XSignIn returnTo={location.state?.from || "/dashboard"} />}
 
         <button type="button" className="foxorox-text-button" aria-expanded={showEmail} aria-controls="existing-email-login" onClick={() => {
           setShowEmail(!showEmail);
