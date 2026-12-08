@@ -21,7 +21,7 @@ async function request(path, body, user) {
   return result;
 }
 
-export default function XSignIn({ user, returnTo = "/" }) {
+export default function XSignIn({ user, returnTo = "/dashboard" }) {
   const mode = user ? "link" : "login";
   const location = useLocation();
   const navigate = useNavigate();
@@ -32,7 +32,7 @@ export default function XSignIn({ user, returnTo = "/" }) {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const state = params.get("x_flow");
-    const error = params.has("x_error");
+    const error = params.get("x_error");
     if (!state && !error) return;
     if (state && completedState.current === state) return;
     completedState.current = state;
@@ -42,11 +42,13 @@ export default function XSignIn({ user, returnTo = "/" }) {
       try {
         const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
         sessionStorage.removeItem(storageKey);
-        if (error || !saved || saved.mode !== mode) throw new Error("X sign-in was canceled or could not be completed.");
+        if (error === "denied") throw new Error("X authorization was canceled. Please try again.");
+        if (error) throw new Error("X could not complete authorization. Please try again.");
+        if (!saved || saved.mode !== mode) throw new Error("Open X sign-in again and complete it in the same browser tab.");
         const result = await request("finish", { state, verifier: saved.verifier }, user);
         if (mode === "login") {
           await signInWithCustomToken(auth, result.token);
-          navigate(saved.returnTo || "/", { replace: true });
+          navigate(saved.returnTo || "/dashboard", { replace: true });
         } else {
           setMessage("X is linked. You can now sign in with X.");
           navigate("/dashboard", { replace: true });
@@ -83,6 +85,7 @@ export default function XSignIn({ user, returnTo = "/" }) {
       <button type="button" className={user ? "logout-btn" : "google-btn"} disabled={busy} onClick={start}>
         {busy ? "Connecting to X…" : user ? "Link X account" : "Sign in with X"}
       </button>
+      {!user && <p>First time with X? Sign in as usual, then choose Link X account in your dashboard.</p>}
       {message && <p role="status">{message}</p>}
     </div>
   );
