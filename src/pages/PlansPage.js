@@ -198,6 +198,19 @@ function PlansPage({ user, logout, subscribe }) {
         )}
 
         <div className="foxorox-plan-grid">
+            <div className="plan-card">
+              <h2>Basic 3-Day</h2>
+              <ul>
+                <li>Nasdaq-100 and S&amp;P 500 access</li>
+                <li>Next-candle forecasts and opening-gap probabilities</li>
+                <li>Download the Basic desktop app</li>
+                <li>Renews automatically every 3 days for $3 USD until canceled</li>
+              </ul>
+              <button onClick={() => handleSubscribe("basic_three_day")}>
+                Subscribe — $3 USD every 3 days
+              </button>
+            </div>
+
           <div className="plan-card">
             <h2>🟢 Basic Monthly</h2>
             <ul>

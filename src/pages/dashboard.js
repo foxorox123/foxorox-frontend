@@ -157,6 +157,7 @@ function Dashboard({ user, logout }) {
         if (typeof data?.active !== "boolean") throw new Error("Missing subscription status");
         if (data.active) {
           const planMap = {
+            basic_three_day: "Basic 3-Day",
             basic_monthly: "Basic Monthly",
             basic_yearly: "Basic Yearly",
             global_monthly: "Global Monthly",

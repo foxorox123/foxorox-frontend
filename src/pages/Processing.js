@@ -19,6 +19,7 @@ const Processing = () => {
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "paid" || data.status === "no_payment_required") {
+          clearCheckoutStorage();
           setStatus("success");
           navigate("/dashboard");
         } else if (data.status === "unpaid" || data.status === "open") {
@@ -36,13 +37,17 @@ const Processing = () => {
       });
   }, [navigate, location]);
 
-  const clearStorageAndRedirect = () => {
+  const clearCheckoutStorage = () => {
     localStorage.removeItem("postPaymentPlan");
     localStorage.removeItem("postPaymentEmail");
     localStorage.removeItem("session_id");
     sessionStorage.removeItem("postPaymentPlan");
     sessionStorage.removeItem("postPaymentEmail");
     sessionStorage.removeItem("session_id");
+  };
+
+  const clearStorageAndRedirect = () => {
+    clearCheckoutStorage();
     setTimeout(() => navigate("/"), 3000);
   };
 
