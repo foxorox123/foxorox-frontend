@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import BrowserAnalyzer, { analyzerUrl } from "./BrowserAnalyzer";
 import ChatPanelFirebase from "./ChatPanelFirebase";
 import "./Dashboard.css";
 
@@ -119,6 +120,7 @@ function Dashboard({ user, logout }) {
   }, []);
 
   useEffect(() => {
+    if (analyzerUrl) return;
     setCanRetrySubscription(false);
     if (!user?.emailVerified) {
       setSubscriptionType("");
@@ -215,9 +217,7 @@ function Dashboard({ user, logout }) {
         <div className="right">
           <div className="foxorox-account">
             <strong>{user.email}</strong>
-            <div role="status">
-              Subscription: {subscriptionStatus}
-            </div>
+            {!analyzerUrl && <div role="status">Subscription: {subscriptionStatus}</div>}
             {canRetrySubscription && (
               <button
                 type="button"
@@ -234,7 +234,9 @@ function Dashboard({ user, logout }) {
         </div>
       </header>
 
-      {subscriptionType && (
+      {analyzerUrl && <BrowserAnalyzer user={user} focusOnOpen={hash === "#analyze"} />}
+
+      {!analyzerUrl && subscriptionType && (
         <section
           id="download"
           className="download-section"
