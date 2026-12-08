@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import "./BrowserAnalyzer.css";
 
 export const analyzerUrl = process.env.REACT_APP_ANALYZER_URL?.replace(/\/$/, "");
-const symbols = ["AAPL", "ADBE", "AMD", "AMZN", "AVGO", "COST", "GOOGL", "HCA", "JPM", "META", "MSFT", "NFLX", "NVDA", "TSLA", "XOM"];
-
 function CloseChart({ points }) {
   const canvas = useRef(null);
 
@@ -20,7 +18,7 @@ function CloseChart({ points }) {
     context.lineWidth = 3;
     context.beginPath();
     values.forEach((value, index) => {
-      const x = 8 + (width - 16) * index / (values.length - 1);
+      const x = 8 + (width - 16) * index / Math.max(1, values.length - 1);
       const y = height - 8 - (height - 16) * (value - low) / range;
       if (index === 0) context.moveTo(x, y);
       else context.lineTo(x, y);
@@ -38,7 +36,10 @@ function CloseChart({ points }) {
 
 export default function BrowserAnalyzer({ user, focusOnOpen }) {
   const section = useRef(null);
-  const [results, setResults] = useState(null);
+  const [rows, setRows] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [scannedIndex, setScannedIndex] = useState("");
+  const [selectedSymbol, setSelectedSymbol] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const request = useRef(null);
@@ -58,19 +59,22 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
     const fields = new FormData(event.currentTarget);
     const controller = new AbortController();
     request.current = controller;
-    setResults(null);
+    setRows([]);
+    setTotal(0);
+    setScannedIndex(fields.get("index") === "sp500" ? "S&P 500" : "Nasdaq 100");
+    setSelectedSymbol(null);
     setError("");
     setBusy(true);
-    const timeout = window.setTimeout(() => controller.abort(), 90000);
+
 
     try {
       const token = await user.getIdToken();
-      const response = await fetch(`${analyzerUrl}/analyze`, {
+      const response = await fetch(`${analyzerUrl}/analyze-index`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         signal: controller.signal,
         body: JSON.stringify({
-          symbol: fields.get("symbol"),
+          index: fields.get("index"),
           direction: fields.get("direction"),
           threshold: Number(fields.get("threshold")),
           iterations: Number(fields.get("iterations")),
@@ -78,25 +82,66 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
           learning_rate: Number(fields.get("learning_rate")),
         }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "Analysis unavailable. Try again.");
-      setResults(result);
+      if (!response.ok) {
+        const { detail } = await response.json();
+        throw new Error(typeof detail === "string" ? detail : "Index scan unavailable. Try again.");
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let pending = "";
+      let complete = false;
+      try {
+        while (!complete) {
+          const { value, done } = await reader.read();
+          if (done) throw new Error("The scan was interrupted. Results received so far are shown below.");
+          pending += decoder.decode(value, { stream: true });
+          const lines = pending.split("\n");
+          pending = lines.pop();
+          const received = [];
+          for (const line of lines) {
+            const item = JSON.parse(line);
+            if (item.complete) complete = true;
+            else if (item.total) setTotal(item.total);
+            else received.push(item);
+          }
+          if (received.length) setRows((previous) => [...previous, ...received]);
+        }
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
+      }
     } catch (failure) {
-      setError(controller.signal.aborted ? "Analysis timed out. Try again." : failure.message);
+      setError(controller.signal.aborted ? "Scan stopped. Results received so far are shown below." : failure.message);
     } finally {
-      window.clearTimeout(timeout);
       request.current = null;
       setBusy(false);
     }
   };
 
-  const probability = (value) => value == null ? "Insufficient examples" : `${value.toFixed(2)}%`;
+  const probability = (value) => value == null ? "—" : `${value.toFixed(2)}%`;
+  const selected = rows.find((row) => row.symbol === selectedSymbol) ?? rows.find((row) => row.chart?.length);
+
+  const downloadCsv = () => {
+    const cells = [["Company", "Symbol", "Gap %", "Candle direction", "Candle %", "Status"]];
+    for (const row of rows) {
+      cells.push([row.company, row.symbol, row.gapProbability ?? "", row.direction ?? "",
+        row.candleProbability ?? "", row.error ?? ""]);
+    }
+    const csv = cells.map((row) => row.map((field) => `"${String(field).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `foxorox-${scannedIndex.toLowerCase().replaceAll(" ", "-")}.csv`;
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   return (
     <section ref={section} id="analyze" tabIndex={-1} className="foxorox-analyzer" aria-labelledby="analyzer-heading">
       <h2 id="analyzer-heading">Foxorox Basic Analyzer</h2>
       <form onSubmit={runAnalysis}>
-        <label>Stock<select name="symbol">{symbols.map((symbol) => <option key={symbol}>{symbol}</option>)}</select></label>
+        <label>Index<select name="index" disabled={busy}><option value="sp500">S&amp;P 500</option><option value="nasdaq100">Nasdaq 100</option></select></label>
         <label>Candle direction<select name="direction"><option value="bullish">Bullish</option><option value="bearish">Bearish</option></select></label>
         <label>Opening gap threshold (%)<input name="threshold" type="number" min="0.01" max="30" step="0.01" defaultValue="1" required /></label>
         <details>
@@ -107,19 +152,44 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
             <label>Learning rate<input name="learning_rate" type="number" min="0.001" max="0.5" step="0.001" defaultValue="0.08" required /></label>
           </div>
         </details>
-        <button className="logout-btn" disabled={busy}>{busy ? "Running analysis…" : "Run analysis"}</button>
+        <button className="logout-btn" disabled={busy}>{busy ? "Scanning index…" : "Analyze all from index"}</button>
+        {busy && <button className="logout-btn" type="button" onClick={() => request.current?.abort()}>Stop scan</button>}
       </form>
       {error && <p role="alert">{error}</p>}
-      {results && (
-        <div role="status">
-          <h3>{results.symbol} · {results.asOf}</h3>
-          <dl>
-            <div><dt>Last close</dt><dd>${results.lastClose.toFixed(2)}</dd></div>
-            <div><dt>Opening gap above {results.threshold}%</dt><dd>{probability(results.gapProbability)}</dd></div>
-            <div><dt>Next candle: {results.direction}</dt><dd>{probability(results.candleProbability)}</dd></div>
-          </dl>
-          <CloseChart points={results.chart} />
-        </div>
+      {(busy || total > 0) && (
+        <p role="status">{total ? `${scannedIndex} · ${rows.length} of ${total} stocks processed` : "Loading index constituents…"}</p>
+      )}
+      {rows.length > 0 && (
+        <>
+          <button type="button" className="logout-btn" onClick={downloadCsv}>Download CSV</button>
+          <div className="foxorox-analyzer-table">
+            <table>
+              <caption>{scannedIndex} results</caption>
+              <thead><tr><th>Company</th><th>Ticker</th><th>Gap probability</th><th>Candle direction</th><th>Candle probability</th></tr></thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.symbol}>
+                    <th scope="row">{row.chart?.length
+                      ? <button type="button" aria-pressed={selected?.symbol === row.symbol} onClick={() => setSelectedSymbol(row.symbol)}>{row.company}</button>
+                      : row.company}
+                    </th>
+                    <td>{row.symbol}</td>
+                    {row.error ? <td colSpan={3}>{row.error}</td> : <>
+                      <td>{probability(row.gapProbability)}</td>
+                      <td>{row.candleProbability == null ? "—" : row.candleProbability > 50
+                        ? row.direction : row.candleProbability < 50 ? `Unlikely ${row.direction}` : "Even odds"}</td>
+                      <td>{probability(row.candleProbability)}</td>
+                    </>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {selected?.chart?.length > 0 && <>
+            <h3>{selected.company} ({selected.symbol}) · {selected.asOf}</h3>
+            <CloseChart points={selected.chart} />
+          </>}
+        </>
       )}
     </section>
   );
