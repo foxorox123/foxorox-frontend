@@ -47,3 +47,8 @@
 .foxorox-analyzer-table thead th { position: sticky; top: 0; background: var(--fox-surface); }
 .foxorox-analyzer-table button { font: inherit; color: var(--fox-accent); background: transparent; border: 0; cursor: pointer; text-align: left; padding: 4px; }
 .foxorox-analyzer-table button[aria-pressed="true"] { text-decoration: underline; }
+
+.foxorox-analyzer .foxorox-candle-chart { display: block; height: 260px; }
+.foxorox-chart-legend { display: inline-flex; gap: 12px; margin-inline-start: 12px; }
+.foxorox-chart-legend > span { display: inline-flex; gap: 5px; align-items: center; }
+.foxorox-chart-legend i { width: 14px; height: 2px; }
