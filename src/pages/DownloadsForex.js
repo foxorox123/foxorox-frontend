@@ -1,3 +1,4 @@
+import sandboxBackend from "../sandboxBackend";
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
@@ -17,7 +18,7 @@ export default function DownloadsForex({ user }) {
         localStorage.setItem("device_id", deviceId);
         localStorage.setItem("deviceId", deviceId); // backward-compat
 
-        const res = await fetch("https://foxorox-backend.onrender.com/check-subscription", {
+        const res = await fetch(`${sandboxBackend}/check-subscription`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -28,7 +29,7 @@ export default function DownloadsForex({ user }) {
 
         const data = await res.json();
         if (data.active) {
-          const url = `https://foxorox-backend.onrender.com/download/forex?email=${encodeURIComponent(
+          const url = `${sandboxBackend}/download/forex?email=${encodeURIComponent(
             user.email
           )}`;
           // start pobierania
@@ -67,7 +68,7 @@ export default function DownloadsForex({ user }) {
         </p>
 
         <a
-          href={`https://foxorox-backend.onrender.com/download/forex?email=${encodeURIComponent(
+          href={`${sandboxBackend}/download/forex?email=${encodeURIComponent(
             user?.email || ""
           )}`}
           className="google-btn"
