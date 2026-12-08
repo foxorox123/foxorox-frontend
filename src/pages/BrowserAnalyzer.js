@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./BrowserAnalyzer.css";
 
 export const analyzerUrl = process.env.REACT_APP_ANALYZER_URL?.replace(/\/$/, "");
@@ -37,6 +37,17 @@ function CloseChart({ points }) {
 export default function BrowserAnalyzer({ user, focusOnOpen }) {
   const section = useRef(null);
   const [rows, setRows] = useState([]);
+  const [candleSort, setCandleSort] = useState("none");
+  const sortedRows = useMemo(() => {
+    if (candleSort === "none") return rows;
+    return [...rows].sort((first, second) => {
+      const a = first.candleProbability;
+      const b = second.candleProbability;
+      if (!Number.isFinite(a)) return Number.isFinite(b) ? 1 : 0;
+      if (!Number.isFinite(b)) return -1;
+      return candleSort === "descending" ? b - a : a - b;
+    });
+  }, [rows, candleSort]);
   const [total, setTotal] = useState(0);
   const [scannedIndex, setScannedIndex] = useState("");
   const [selectedSymbol, setSelectedSymbol] = useState(null);
@@ -126,7 +137,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
 
   const downloadCsv = () => {
     const cells = [["Company", "Symbol", "Gap %", "Candle direction", "Candle %", "Status"]];
-    for (const row of rows) {
+    for (const row of sortedRows) {
       cells.push([row.company, row.symbol, row.gapProbability ?? "", row.direction ?? "",
         row.candleProbability ?? "", row.error ?? ""]);
     }
@@ -167,9 +178,24 @@ export default function BrowserAnalyzer({ user, focusOnOpen }) {
           <div className="foxorox-analyzer-table">
             <table>
               <caption>{scannedIndex} results</caption>
-              <thead><tr><th>Company</th><th>Ticker</th><th>Gap probability</th><th>Candle direction</th><th>Candle probability</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Company</th>
+                  <th scope="col">Ticker</th>
+                  <th scope="col">Gap probability</th>
+                  <th scope="col">Candle direction</th>
+                  <th scope="col" aria-sort={candleSort}>
+                    <button
+                      type="button"
+                      onClick={() => setCandleSort((order) => order === "descending" ? "ascending" : "descending")}
+                    >
+                      Candle probability <span aria-hidden="true">{candleSort === "ascending" ? "↑" : candleSort === "descending" ? "↓" : "↕"}</span>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
               <tbody>
-                {rows.map((row) => (
+                {sortedRows.map((row) => (
                   <tr key={row.symbol}>
                     <th scope="row">{row.chart?.length
                       ? <button type="button" aria-pressed={selected?.symbol === row.symbol} onClick={() => setSelectedSymbol(row.symbol)}>{row.company}</button>
