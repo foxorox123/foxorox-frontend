@@ -75,7 +75,11 @@ function App() {
     fetch("https://foxorox-backend.onrender.com/create-checkout-session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan, email }),
+      body: JSON.stringify({
+        plan,
+        email,
+        pricingVersion: process.env.REACT_APP_ENABLE_NEW_THREE_DAY_PRICES === "true" ? "three-day-v2" : undefined,
+      }),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -89,7 +93,7 @@ function App() {
 
           window.location.href = data.url;
         } else {
-          alert("Error: No Stripe URL returned.");
+          alert(data.error || "Could not open Stripe Checkout.");
         }
       })
       .catch((err) => {
