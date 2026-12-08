@@ -1,3 +1,4 @@
+import sandboxBackend from "../sandboxBackend";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -10,15 +11,19 @@ const Processing = () => {
     const searchParams = new URLSearchParams(location.search);
     const sessionId = searchParams.get("session_id");
 
-    if (!sessionId) {
+    if (!sessionId?.startsWith("cs_test_")) {
       clearStorageAndRedirect();
       return;
     }
 
-    fetch(`https://foxorox-backend.onrender.com/payment-status?session_id=${sessionId}`)
+    fetch(`${sandboxBackend}/payment-status?session_id=${sessionId}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "paid" || data.status === "no_payment_required") {
+          ["postPaymentPlan", "postPaymentEmail", "session_id"].forEach((key) => {
+            localStorage.removeItem(key);
+            sessionStorage.removeItem(key);
+          });
           setStatus("success");
           navigate("/dashboard");
         } else if (data.status === "unpaid" || data.status === "open") {
