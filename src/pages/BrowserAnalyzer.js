@@ -237,6 +237,10 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
   };
 
   const probability = (value) => value == null ? "—" : `${value.toFixed(2)}%`;
+  const ftseScan = scannedIndex === indexNames.ftse100;
+  const analyzed = ftseScan ? rows.filter((row) => !row.error).length : 0;
+  const missing = ftseScan ? rows.filter((row) => row.missingData).length : 0;
+  const failed = rows.length - analyzed - missing;
   const selected = rows.find((row) => row.symbol === selectedSymbol) ?? rows.find((row) => row.chart?.length);
 
   const downloadCsv = () => {
@@ -297,7 +301,12 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
       </form>
       {error && <p role="alert">{error}</p>}
       {(busy || total > 0) && (
-        <p role="status">{total ? `${scannedIndex} · ${rows.length} of ${total} ${scannedIndex === indexNames.forex ? "pairs" : "stocks"} processed` : "Loading index constituents…"}</p>
+        <p role="status">{total && ftseScan ? (
+          <>{scannedIndex} · {total} constituents · {analyzed} analyzed · {missing} missing data
+            {failed > 0 && ` · ${failed} failed`}
+            {rows.length < total && ` · ${total - rows.length} remaining`}
+          </>
+        ) : total ? `${scannedIndex} · ${rows.length} of ${total} ${scannedIndex === indexNames.forex ? "pairs" : "stocks"} processed` : "Loading index constituents…"}</p>
       )}
       {rows.length > 0 && (
         <>
