@@ -114,3 +114,12 @@ h2 {
 .foxorox-page .chat-input input { font-size: 16px; }
 .foxorox-page .emoji-picker.left { left: 0; right: 0; }
 .foxorox-page .emoji-picker.left aside { max-width: 100%; }
+
+.foxorox-profile { position: relative; }
+.foxorox-profile summary { display: grid; place-items: center; cursor: pointer; list-style: none; width: 44px; height: 44px; font-size: 1.3rem; border: 1px solid var(--fox-border); border-radius: 50%; }
+.foxorox-profile summary::-webkit-details-marker { display: none; }
+.foxorox-profile-panel { position: absolute; z-index: 20; inset-inline-end: 0; top: calc(100% + 8px); width: min(320px, 85vw); max-height: 65vh; overflow: auto; padding: 16px; background: var(--fox-surface, #202020); border: 1px solid var(--fox-border); border-radius: var(--fox-radius); box-shadow: var(--fox-shadow); overflow-wrap: anywhere; }
+.foxorox-profile-panel h2 { margin-top: 0; }
+.foxorox-profile-panel dt { font-weight: 700; }
+.foxorox-profile-panel dd { margin: 0 0 8px; }
+.foxorox-profile-subscription { display: grid; gap: 6px; margin-bottom: 12px; }
