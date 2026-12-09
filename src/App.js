@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
-import { signOut, onAuthStateChanged } from "firebase/auth";
+import { signOut, onIdTokenChanged } from "firebase/auth";
 import { auth } from "./firebase";
 import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
 
@@ -26,7 +26,7 @@ function App() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (usr) => {
+    const unsubscribe = onIdTokenChanged(auth, (usr) => {
       setUser(usr);
 
       const postPaymentPlan =
@@ -119,10 +119,10 @@ function App() {
         path="/"
         element={
           <PlansPage
-            user={user}
+            user={user?.emailVerified ? user : null}
             logout={logout}
             subscribe={(plan) => {
-              if (!user) {
+              if (!user?.emailVerified) {
                 localStorage.setItem("selectedPlan", plan);
                 navigate("/login");
               } else {
@@ -136,7 +136,7 @@ function App() {
       <Route
         path="/dashboard"
         element={
-          user ? (
+          user?.emailVerified ? (
             <Dashboard user={user} logout={logout} />
           ) : (
             <Navigate to="/login" state={{ from: "/dashboard" }} />
@@ -146,7 +146,7 @@ function App() {
       <Route
         path="/downloads/basic"
         element={
-          user && !localStorage.getItem("postPaymentPlan") ? (
+          user?.emailVerified && !localStorage.getItem("postPaymentPlan") ? (
             <DownloadsBasic user={user} />
           ) : (
             <Navigate to="/processing" />
@@ -156,7 +156,7 @@ function App() {
       <Route
         path="/downloads/premium"
         element={
-          user && !localStorage.getItem("postPaymentPlan") ? (
+          user?.emailVerified && !localStorage.getItem("postPaymentPlan") ? (
             <DownloadsPremium user={user} />
           ) : (
             <Navigate to="/processing" />
@@ -166,7 +166,7 @@ function App() {
       <Route
         path="/downloads/forex"
         element={
-          user && !localStorage.getItem("postPaymentPlan") ? (
+          user?.emailVerified && !localStorage.getItem("postPaymentPlan") ? (
             <DownloadsForex user={user} />
           ) : (
             <Navigate to="/processing" />
