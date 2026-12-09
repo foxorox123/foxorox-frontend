@@ -18,7 +18,7 @@ const movingAverages = [
   { key: "sma21", label: "SMA 21", color: "#619cf7" },
 ];
 
-function CandleChart({ points }) {
+export function CandleChart({ points }) {
   const canvas = useRef(null);
   const hasCandles = points.every((point) => [point.open, point.high, point.low, point.close].every(Number.isFinite));
 
@@ -323,17 +323,17 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
               </thead>
               <tbody>
                 {sortedRows.map((row) => (
-                  <tr key={row.symbol}>
+                  <tr key={row.symbol} className={row.chart?.length ? "scan-selectable" : undefined} onClick={() => { if (row.chart?.length) setSelectedSymbol(row.symbol); }}>
                     <th scope="row">{row.chart?.length
                       ? <button type="button" aria-pressed={selected?.symbol === row.symbol} onClick={() => setSelectedSymbol(row.symbol)}>{row.company}</button>
                       : row.company}
                     </th>
                     <td>{row.symbol}</td>
                     {row.error ? <td colSpan={3}>{row.error}</td> : <>
-                      <td>{probability(row.gapProbability)}</td>
+                      <td data-label="Gap">{probability(row.gapProbability)}</td>
                       <td>{row.candleProbability == null ? "—" : row.candleProbability > 50
                         ? row.direction : row.candleProbability < 50 ? `Unlikely ${row.direction}` : "Even odds"}</td>
-                      <td>{probability(row.candleProbability)}</td>
+                      <td data-label="Candle">{probability(row.candleProbability)}</td>
                     </>}
                   </tr>
                 ))}
@@ -349,3 +349,4 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
     </section>
   );
 }
+

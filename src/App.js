@@ -6,6 +6,7 @@ import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
 
 import Tips from "./pages/Tips";
 import Login from "./pages/Login";
+import MarketWorkspace from "./pages/MarketWorkspace";
 import PlansPage from "./pages/PlansPage";
 import Dashboard from "./pages/dashboard"; // upewnij się, że plik ma dokładnie taką nazwę
 import DownloadsBasic from "./pages/DownloadsBasic";
@@ -118,6 +119,23 @@ function App() {
       <Route
         path="/"
         element={
+          <MarketWorkspace
+            user={user?.emailVerified ? user : null}
+            logout={logout}
+            subscribe={(plan) => {
+              if (!user?.emailVerified) {
+                localStorage.setItem("selectedPlan", plan);
+                navigate("/login");
+              } else {
+                subscribeToStripe(plan, user.email);
+              }
+            }}
+          />
+        }
+      />
+      <Route
+        path="/classic"
+        element={
           <PlansPage
             user={user?.emailVerified ? user : null}
             logout={logout}
@@ -188,3 +206,4 @@ function App() {
 }
 
 export default App;
+
