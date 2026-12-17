@@ -11,6 +11,8 @@
     body { margin: 0; }
     main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 4rem; }
     header { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
+    header img { object-fit: contain; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.25rem; }
     h1 { font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1.08; margin: 3rem 0 1rem; letter-spacing: -.045em; }
     h2 { margin: 2.5rem 0 1rem; }
     p { max-width: 72ch; line-height: 1.6; color: #bfc9d9; }
@@ -31,7 +33,11 @@
 </head>
 <body>
   <main>
-    <header><img src="/logo-foxorox.png" width="32" height="32" alt="">Foxorox</header>
+    <header><img src="/logo-foxorox.png" width="56" height="56" alt="">Foxorox</header>
+    <nav aria-label="Foxorox navigation">
+      <a href="/">Back to home page</a>
+      <a href="/#plans">Back to plans</a>
+    </nav>
     <h1>Historical forecast performance</h1>
     <p>Compare the model’s recorded directions with actual price movements after the session closed.</p>
     <section aria-labelledby="session">
