@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare historical Foxorox model forecasts with Warsaw Stock Exchange closing prices.">
+  <link rel="canonical" href="https://foxorox.com/forecast-performance">
+  <title>Historical Forecast Performance | Foxorox</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10141c; color: #eef2f8; }
+    body { margin: 0; }
+    main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 4rem; }
+    header { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1.08; margin: 3rem 0 1rem; letter-spacing: -.045em; }
+    h2 { margin: 2.5rem 0 1rem; }
+    p { max-width: 72ch; line-height: 1.6; color: #bfc9d9; }
+    a { color: #a9cbff; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .8rem; }
+    .metric, .table-frame { background: #171e29; border: 1px solid #334052; border-radius: .75rem; }
+    .metric { padding: 1rem; }
+    .metric strong { display: block; font-size: 1.75rem; color: #fbb779; }
+    .table-frame { overflow-x: auto; margin: 1.25rem 0; }
+    table { width: 100%; min-width: 37rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .8rem; text-align: left; }
+    thead { background: #222c3c; }
+    tbody tr + tr { border-top: 1px solid #334052; }
+    small { display: block; color: #bfc9d9; font-weight: 400; }
+    .up { color: #94e5b7; }
+    .down { color: #ffaba7; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><img src="/logo-foxorox.png" width="32" height="32" alt="">Foxorox</header>
+    <h1>Historical forecast performance</h1>
+    <p>Compare the model’s recorded directions with actual price movements after the session closed.</p>
+    <section aria-labelledby="session">
+      <h2 id="session">Warsaw Stock Exchange · <time datetime="2026-12-17">17 December 2026</time></h2>
+      <div class="summary">
+        <div class="metric"><strong>4 of 7</strong>Directions matched the daily candle</div>
+        <div class="metric"><strong>6 of 7</strong>Stocks closed above the prior close</div>
+        <div class="metric"><strong>+2.03%</strong>Average close-to-close move</div>
+      </div>
+      <div class="table-frame" tabindex="0" role="region" aria-label="Session results">
+        <table aria-labelledby="session">
+          <thead><tr><th scope="col">Ticker</th><th scope="col">Forecast</th><th scope="col">Close vs. prior close</th><th scope="col">Close vs. open</th><th scope="col">Candle result</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><strong>DNP</strong><small>Dino Polska</small></th><td>Up</td><td class="up">+0.64%</td><td class="down">−0.71%</td><td>Miss</td></tr>
+          <tr><th scope="row"><strong>JSW</strong><small>JSW</small></th><td>Up</td><td class="up">+3.44%</td><td class="up">+3.32%</td><td>Match</td></tr>
+          <tr><th scope="row"><strong>PGE</strong><small>PGE</small></th><td>Up</td><td class="down">−0.49%</td><td class="down">−2.22%</td><td>Miss</td></tr>
+          <tr><th scope="row"><strong>PKN</strong><small>Orlen</small></th><td>Up</td><td class="up">+4.89%</td><td class="up">+3.34%</td><td>Match</td></tr>
+          <tr><th scope="row"><strong>KGH</strong><small>KGHM</small></th><td>Up</td><td class="up">+3.09%</td><td class="up">+0.32%</td><td>Match</td></tr>
+          <tr><th scope="row"><strong>PEO</strong><small>Bank Pekao</small></th><td>Up</td><td class="up">+2.23%</td><td class="up">+0.09%</td><td>Match</td></tr>
+          <tr><th scope="row"><strong>CPS</strong><small>Cyfrowy Polsat</small></th><td>Up</td><td class="up">+0.38%</td><td class="down">−0.19%</td><td>Miss</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Method.</strong> Candle match compares the forecast with the direction from the same session’s open to its close. Close-to-close movement compares the current close with the previous session’s close. The average is an equally weighted price change for the seven stocks. This is a one-session snapshot and cannot establish long-run model accuracy or investment performance.</p>
+      <p><strong>Sources.</strong> Foxorox session records and <a href="https://www.bankier.pl/gielda/notowania/akcje?index=WIG20&amp;sort=-chg_perc">Bankier.pl market quotations</a> for WIG20 cross-checks.</p>
+    </section>
+  </main>
+</body>
+</html>
