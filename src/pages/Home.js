@@ -151,6 +151,7 @@ function Home() {
           <Link to="/faq">FAQ</Link>
           <Link to="/terms">Terms</Link>
           <Link to="/privacy">Privacy</Link>
+          <a href="/forecast-performance">Forecast Performance</a>
         </div>
         <p className="footer-text">© {new Date().getFullYear()} Foxorox. All rights reserved.</p>
       </footer>

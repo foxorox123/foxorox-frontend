@@ -27,6 +27,7 @@ function Footer() {
         <Link to="/about" style={{ color: "#f0f0f0", textDecoration: "none" }}>About</Link>
         <Link to="/faq" style={{ color: "#f0f0f0", textDecoration: "none" }}>FAQ</Link>
         <Link to="/privacy" style={{ color: "#f0f0f0", textDecoration: "none" }}>Privacy</Link>
+        <a href="/forecast-performance" style={{ color: "#f0f0f0", textDecoration: "none" }}>Forecast Performance</a>
         <Link to="/terms" style={{ color: "#f0f0f0", textDecoration: "none" }}>Terms</Link>
         <Link to="/contact" style={{ color: "#f0f0f0", textDecoration: "none" }}>Contact</Link>
         <a
