@@ -15,26 +15,92 @@
       "destination": "https://foxorox.com/:path*",
       "permanent": true
     },
-    { "source": "/blog", "destination": "/blog/index.html", "permanent": true },
-    { "source": "/blog/", "destination": "/blog/index.html", "permanent": true }
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-stock-prediction",
+      "destination": "/ai-stock-prediction.html",
+      "permanent": true
+    },
+    {
+      "source": "/investment-profitability-methods",
+      "destination": "/investment-profitability-methods.html",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/login", "destination": "/index.html" },
-    { "source": "/dashboard", "destination": "/index.html" },
-    { "source": "/downloads/basic", "destination": "/index.html" },
-    { "source": "/downloads/premium", "destination": "/index.html" },
-    { "source": "/downloads/forex", "destination": "/index.html" },
-    { "source": "/processing", "destination": "/index.html" },
-    { "source": "/tips", "destination": "/index.html" },
-    { "source": "/tips-next-month", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" },
-    { "source": "/faq", "destination": "/index.html" },
-    { "source": "/terms", "destination": "/index.html" },
-    { "source": "/privacy", "destination": "/index.html" },
-    { "source": "/features", "destination": "/index.html" },
-    { "source": "/forecast-performance", "destination": "/forecast-performance/index.html" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/downloads/basic",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/downloads/premium",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/downloads/forex",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/processing",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tips",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tips-next-month",
+      "destination": "/seo-routes/tips-next-month.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/seo-routes/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/seo-routes/contact.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/seo-routes/faq.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/seo-routes/terms.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/seo-routes/privacy.html"
+    },
+    {
+      "source": "/features",
+      "destination": "/seo-routes/features.html"
+    },
+    {
+      "source": "/forecast-performance",
+      "destination": "/forecast-performance/index.html"
+    }
   ],
   "headers": [
     {
@@ -63,6 +129,69 @@
         {
           "key": "Permissions-Policy",
           "value": "geolocation=(), microphone=(), camera=()"
+        }
+      ]
+    },
+    {
+      "source": "/login",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/processing",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/tips",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/success.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/cancel.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     }
