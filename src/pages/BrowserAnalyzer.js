@@ -138,6 +138,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
   const [selectedSymbol, setSelectedSymbol] = useState(null);
   const [busy, setBusy] = useState(false);
   const [diamondMode, setDiamondMode] = useState(false);
+  const diamondEnabled = canUseDiamond && diamondMode;
   const [error, setError] = useState("");
   const [upgradeError, setUpgradeError] = useState("");
   const [upgrading, setUpgrading] = useState(false);
@@ -275,8 +276,8 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
         <input style={{width:20,height:20}} type="checkbox" checked={diamondMode} disabled={busy} onChange={e=>setDiamondMode(e.target.checked)} />
         Foxorox Diamond — swing strategy
       </label>}
-      {canUseDiamond && diamondMode ? <DiamondAnalyzer user={user} analyzerUrl={analyzerUrl} /> : <>
-      <form onSubmit={runAnalysis}>
+      <form onSubmit={diamondEnabled ? (event) => event.preventDefault() : runAnalysis} className={diamondEnabled ? "foxorox-standard-disabled" : undefined}>
+        <fieldset className="foxorox-standard-fields" disabled={diamondEnabled}>
         <label>Index
           <select name="index" disabled={busy}>
             <optgroup label="Basic &amp; Premium">
@@ -296,7 +297,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
         <label>Candle direction<select name="direction"><option value="bullish">Bullish</option><option value="bearish">Bearish</option></select></label>
         <label>Opening gap threshold (%)<input name="threshold" type="number" min="0.01" max="30" step="0.01" defaultValue="1" required /></label>
         <details>
-          <summary>Model settings</summary>
+          <summary tabIndex={diamondEnabled ? -1 : undefined} aria-disabled={diamondEnabled} onClick={diamondEnabled ? event => event.preventDefault() : undefined}>Model settings</summary>
           <div className="foxorox-analyzer-options">
             <label>Iterations<input name="iterations" type="number" min="10" max="300" defaultValue="100" required /></label>
             <label>Depth<input name="depth" type="number" min="2" max="8" defaultValue="6" required /></label>
@@ -305,7 +306,9 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
         </details>
         <button className="logout-btn" disabled={busy}>{busy ? "Scanning index…" : "Analyze all from index"}</button>
         {busy && <button className="logout-btn" type="button" onClick={() => request.current?.abort()}>Stop scan</button>}
+        </fieldset>
       </form>
+      {diamondEnabled ? <DiamondAnalyzer user={user} analyzerUrl={analyzerUrl} Chart={CandleChart} /> : <>
       {error && <p role="alert">{error}</p>}
       {(busy || total > 0) && (
         <p role="status">{total && ftseScan ? (

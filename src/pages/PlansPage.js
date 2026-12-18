@@ -208,7 +208,7 @@ function PlansPage({ user, logout, subscribe }) {
               <li>63-session index trend with logarithmic recency weighting, emphasizing the last 10 sessions</li>
               <li>21-session stock trend confirmed by Theil–Sen and Mann–Kendall</li>
               <li>CatBoost six-session directional forecast, with up to six qualifying stocks ranked by model score</li>
-              <li>Long or short direction selected by the market trend; monitor strength with repeat scans</li>
+              <li>Bullish or bearish forecast direction selected by the market trend; monitor strength with repeat scans</li>
               <li>Includes Global browser analysis; no automated trading or guaranteed returns</li>
               <li>Renews monthly until canceled</li>
             </ul>
