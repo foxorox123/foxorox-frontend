@@ -350,7 +350,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
             </table>
           </div>
           {selected?.chart?.length > 0 && <>
-            <h3>{selected.company} ({selected.symbol}) · {selected.asOf}</h3>
+            <h3>{selected.company} ({selected.symbol}) · {selected.asOf}{selected.isPartial ? " · Session in progress" : ""}</h3>
             <CandleChart points={selected.chart} />
           </>}
         </>
