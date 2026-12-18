@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./BrowserAnalyzer.css";
+import DiamondAnalyzer from "./DiamondAnalyzer";
 
 export const analyzerUrl = process.env.REACT_APP_ANALYZER_URL?.replace(/\/$/, "");
 const indexNames = {
@@ -118,7 +119,7 @@ function CandleChart({ points }) {
   );
 }
 
-export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium }) {
+export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium, canUseDiamond }) {
   const section = useRef(null);
   const [rows, setRows] = useState([]);
   const [candleSort, setCandleSort] = useState("none");
@@ -136,6 +137,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
   const [scannedIndex, setScannedIndex] = useState("");
   const [selectedSymbol, setSelectedSymbol] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [diamondMode, setDiamondMode] = useState(false);
   const [error, setError] = useState("");
   const [upgradeError, setUpgradeError] = useState("");
   const [upgrading, setUpgrading] = useState(false);
@@ -269,6 +271,11 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
           {upgradeError && <p role="alert">{upgradeError}</p>}
         </div>
       )}
+      {canUseDiamond && <label style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,color:"#a7e5ef"}}>
+        <input style={{width:20,height:20}} type="checkbox" checked={diamondMode} disabled={busy} onChange={e=>setDiamondMode(e.target.checked)} />
+        Foxorox Diamond — swing strategy
+      </label>}
+      {canUseDiamond && diamondMode ? <DiamondAnalyzer user={user} analyzerUrl={analyzerUrl} /> : <>
       <form onSubmit={runAnalysis}>
         <label>Index
           <select name="index" disabled={busy}>
@@ -355,6 +362,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
           </>}
         </>
       )}
+      </>}
     </section>
   );
 }

@@ -165,6 +165,7 @@ function PlansPage({ user, logout, subscribe }) {
             Foxorox
           </a>
           <div className="foxorox-actions">
+            <a href="#diamond">Diamond</a>
             <a href="/blog/index.html">Blog</a>
             {user ? (
               <>
@@ -199,6 +200,20 @@ function PlansPage({ user, logout, subscribe }) {
         )}
 
         <div className="foxorox-plan-grid">
+          <div className="plan-card" id="diamond" style={{border:"2px solid #a7e5ef",scrollMarginTop:20}}>
+            <h2 style={{color:"#a7e5ef"}}>💎 Foxorox Diamond</h2>
+            <p><strong>$1,000 USD / month</strong></p>
+            <p>AI-assisted swing strategy for the S&amp;P 500, designed to identify multi-session directional moves rather than single-day candles.</p>
+            <ul>
+              <li>63-session index trend with logarithmic recency weighting, emphasizing the last 10 sessions</li>
+              <li>21-session stock trend confirmed by Theil–Sen and Mann–Kendall</li>
+              <li>CatBoost six-session directional forecast, with up to six qualifying stocks ranked by model score</li>
+              <li>Long or short direction selected by the market trend; monitor strength with repeat scans</li>
+              <li>Includes Global browser analysis; no automated trading or guaranteed returns</li>
+              <li>Renews monthly until canceled</li>
+            </ul>
+            <button disabled={loading} onClick={() => handleSubscribe("diamond_monthly")}>Subscribe to Diamond — $1,000/month</button>
+          </div>
             <div className="plan-card">
               <h2>Basic 3-Day</h2>
               <ul>

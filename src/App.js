@@ -86,7 +86,7 @@ function App() {
         !postPaymentPlan &&
         location.pathname === "/"
       ) {
-        const confirmPlan = window.confirm(`Continue with plan: ${selectedPlan}?`);
+        const confirmPlan = window.confirm(selectedPlan === "diamond_monthly" ? "Continue with Foxorox Diamond — USD 1,000 per month?" : `Continue with plan: ${selectedPlan}?`);
         if (confirmPlan) {
           localStorage.removeItem("selectedPlan");
           subscribeToStripe(selectedPlan, usr.email);
@@ -99,10 +99,16 @@ function App() {
     return () => unsubscribe();
   }, [navigate]);
 
-  const subscribeToStripe = (plan, email) => {
-    fetch("https://foxorox-backend.onrender.com/create-checkout-session", {
+  const subscribeToStripe = async (plan, email) => {
+    const diamond = plan === "diamond_monthly";
+    let token;
+    if (diamond) {
+      try { token = await auth.currentUser.getIdToken(); }
+      catch { alert("Please sign in again."); return; }
+    }
+    return fetch("https://foxorox-backend.onrender.com/" + (diamond ? "diamond-checkout" : "create-checkout-session"), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(diamond ? {Authorization: `Bearer ${token}`} : {}) },
       body: JSON.stringify({
         plan,
         email,
@@ -154,7 +160,7 @@ function App() {
                 localStorage.setItem("selectedPlan", plan);
                 navigate("/login");
               } else {
-                subscribeToStripe(plan, user.email);
+                return subscribeToStripe(plan, user.email);
               }
             }}
           />

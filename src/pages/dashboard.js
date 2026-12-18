@@ -14,11 +14,13 @@ function Dashboard({ user, logout }) {
   const [canRetrySubscription, setCanRetrySubscription] = useState(false);
   const [subscriptionAttempt, setSubscriptionAttempt] = useState(0);
   const [activePlansText, setActivePlansText] = useState("Checking active plans…");
+  const [canUseDiamond, setCanUseDiamond] = useState(false);
   const [canUpgradeToPremium, setCanUpgradeToPremium] = useState(false);
 
   useEffect(() => {
     if (!analyzerUrl) return;
     setCanUpgradeToPremium(false);
+    setCanUseDiamond(false);
     if (!user?.emailVerified) {
       setActivePlansText("Verify your email to see your plans.");
       return;
@@ -35,11 +37,12 @@ function Dashboard({ user, logout }) {
           cache: "no-store",
         });
         if (!response.ok) throw new Error("Plan lookup failed.");
-        const { plans } = await response.json();
+        const { plans, diamond } = await response.json();
         if (!controller.signal.aborted) {
+          setCanUseDiamond(diamond === true);
           setActivePlansText(plans.length ? plans.join(", ") : "No active plans");
           setCanUpgradeToPremium(
-            plans.includes("Basic 3-Day") &&
+            plans.includes("Basic 3-Day") && !diamond &&
             !plans.some((plan) => plan.startsWith("Premium ") || plan.startsWith("Global "))
           );
         }
@@ -270,7 +273,7 @@ function Dashboard({ user, logout }) {
       </header>
 
       {analyzerUrl && (
-        <BrowserAnalyzer user={user} focusOnOpen={hash === "#analyze"} canUpgradeToPremium={canUpgradeToPremium} />
+        <BrowserAnalyzer user={user} focusOnOpen={hash === "#analyze"} canUpgradeToPremium={canUpgradeToPremium} canUseDiamond={canUseDiamond} />
       )}
 
       {!analyzerUrl && subscriptionType && (
