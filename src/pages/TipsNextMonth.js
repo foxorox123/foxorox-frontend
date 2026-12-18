@@ -46,7 +46,8 @@ function readLatestReports(html) {
       : distinct.has("bearish") ? "Bearish"
       : "No directional call";
     const source = card.querySelector("img")?.getAttribute("src") || "";
-    const image = /^images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? `/blog/${source}` : null;
+    const image = /^\/blog\/images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? source
+      : /^images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? `/blog/${source}` : null;
 
     reports.set(date, {
       date,
@@ -96,13 +97,13 @@ export default function TipsNextMonth() {
       <div className="foxorox-shell">
         <nav className="foxorox-nav" aria-label="Page navigation">
           <a href="/">← Foxorox home</a>
-          <a href="/blog/">Open the blog</a>
+          <a href="/blog/index.html">Open the blog</a>
         </nav>
 
         <h1>Latest Foxorox Market Outlook</h1>
         <p>Five recent reports and the market view expressed in each one.</p>
 
-        {failed && <p role="status">Could not load the latest reports. <a href="/blog/">Open the blog</a>.</p>}
+        {failed && <p role="status">Could not load the latest reports. <a href="/blog/index.html">Open the blog</a>.</p>}
         {!failed && !reports && <p role="status">Loading the latest reports…</p>}
 
         {reports && (

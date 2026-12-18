@@ -363,7 +363,7 @@ function Dashboard({ user, logout }) {
               return (
                 <section key={sentiment} className="ai-tips">
                   <h2>{heading}</h2>
-                  {blogFailed && <p role="status">Could not load reports. <a href="/blog/">Open the Foxorox blog</a>.</p>}
+                  {blogFailed && <p role="status">Could not load reports. <a href="/blog/index.html">Open the Foxorox blog</a>.</p>}
                   {!blogFailed && !reports && <p role="status">Loading the latest blog reports…</p>}
                   {reports?.length === 0 && <p>No recent reports with a clear {sentiment.toLowerCase()} outlook.</p>}
                   {!!reports?.length && (

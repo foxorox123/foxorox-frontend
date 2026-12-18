@@ -165,7 +165,7 @@ function PlansPage({ user, logout, subscribe }) {
             Foxorox
           </a>
           <div className="foxorox-actions">
-            <a href="/blog">Blog</a>
+            <a href="/blog/index.html">Blog</a>
             {user ? (
               <>
                 <button onClick={() => navigate("/dashboard")}>Dashboard</button>
@@ -403,7 +403,7 @@ function PlansPage({ user, logout, subscribe }) {
             <h4>Our best picks you can find in blog</h4>
             <p style={{ color: "#ccc", lineHeight: 1.7 }}>
               Under the address {" "}
-              <a href="/blog" style={{ color: "#f58220" }}>
+              <a href="/blog/index.html" style={{ color: "#f58220" }}>
               https://foxorox.com/blog/index.html
               </a>{" "} you can find our best picks
               that give extraordinary returns and good accuracy. Our probability model

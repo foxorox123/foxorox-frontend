@@ -14,7 +14,9 @@
       ],
       "destination": "https://foxorox.com/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/blog", "destination": "/blog/index.html", "permanent": true },
+    { "source": "/blog/", "destination": "/blog/index.html", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
@@ -32,8 +34,7 @@
     { "source": "/terms", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/index.html" },
     { "source": "/features", "destination": "/index.html" },
-    { "source": "/forecast-performance", "destination": "/forecast-performance/index.html" },
-    { "source": "/blog", "destination": "/blog/index.html" }
+    { "source": "/forecast-performance", "destination": "/forecast-performance/index.html" }
   ],
   "headers": [
     {

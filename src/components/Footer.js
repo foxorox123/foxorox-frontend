@@ -31,7 +31,7 @@ function Footer() {
         <Link to="/terms" style={{ color: "#f0f0f0", textDecoration: "none" }}>Terms</Link>
         <Link to="/contact" style={{ color: "#f0f0f0", textDecoration: "none" }}>Contact</Link>
         <a
-          href="/blog/"
+          href="/blog/index.html"
           style={{ color: "#f58220", textDecoration: "none", fontWeight: "bold" }}
         >
           Blog
