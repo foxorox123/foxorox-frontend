@@ -28,15 +28,15 @@ const reviewedOutlooks = {
   },
 };
 
-function readLatestReports(html) {
+export function readLatestReports(html) {
   const blog = new DOMParser().parseFromString(html, "text/html");
   const reports = new Map();
 
   blog.querySelectorAll(".card").forEach((card) => {
     const link = card.querySelector('.info a[href]');
     const path = link?.getAttribute("href") || "";
-    const date = path.match(/^\/blog\/ai-report-(\d{4}-\d{2}-\d{2})\.html$/)?.[1];
-    if (!date || reports.has(date)) return;
+    const date = path.match(/^\/blog\/ai-report-(\d{4}-\d{2}-\d{2})(?:-[\w-]+)?\.html$/)?.[1];
+    if (!date || reports.has(path)) return;
 
     const summary = card.querySelector(".info p")?.textContent.trim() || "";
     const directions = [...summary.matchAll(/\b(?:shows?|signals?|remains?)\s+(bullish|bearish)\b|\b(bullish|bearish)\s+\d+(?:[.,]\d+)?%/gi)];
@@ -49,14 +49,14 @@ function readLatestReports(html) {
     const image = /^\/blog\/images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? source
       : /^images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? `/blog/${source}` : null;
 
-    reports.set(date, {
+    reports.set(path, {
       date,
       path,
       image,
       title: link.textContent.trim(),
       summary,
       sentiment,
-      ...reviewedOutlooks[date],
+      ...(path === `/blog/ai-report-${date}.html` ? reviewedOutlooks[date] : undefined),
     });
   });
 
@@ -109,7 +109,7 @@ export default function TipsNextMonth() {
         {reports && (
           <ul className="foxorox-outlook-list">
             {reports.slice(0, 5).map(({ date, path, image, title, summary, sentiment }) => (
-              <li key={date}>
+              <li key={path}>
                 {image && <img src={image} alt="" loading="lazy" decoding="async" />}
                 <div>
                   <div className="foxorox-outlook-meta">

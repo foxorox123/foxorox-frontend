@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
 import ScreenshotPreview from "../components/ScreenshotPreview";
 import TradingViewTicker from "../components/TradingViewTicker";
+import { useBlogReports } from "./TipsNextMonth";
 
 const newThreeDayPrices = process.env.REACT_APP_ENABLE_NEW_THREE_DAY_PRICES === "true";
 const basicThreeDayAmount = newThreeDayPrices ? 8 : 3;
@@ -75,29 +76,26 @@ function CurrencyBox({ heightPx = 360 }) {
   );
 }
 
-const featuredReports = [
-  ["2026-12-06", "Quantum Computing vs. Bitcoin", "When could quantum computing threaten Bitcoin’s cryptography?"],
-  ["2026-12-05", "Tesla–SpaceX Merger", "Why Elon Musk could favor SpaceX shareholders in a merger."],
-  ["2026-12-04", "Healthcare Outlook", "Foxorox examines the bullish signal and the fundamentals behind it."],
-  ["2026-11-23", "ExxonMobil Outlook", "What Foxorox’s bullish signal says about ExxonMobil at its current valuation."],
-];
-
 function FeaturedReports() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
   const [hovered, setHovered] = useState(false);
+  const { reports, failed } = useBlogReports();
+  const featuredReports = reports?.slice(0, 4) || [];
   const count = featuredReports.length;
-  const [date, title, description] = featuredReports[index];
+  const report = featuredReports[index];
+  const genericTitle = report && /AI Report\s*[–—-]\s*\d{4}-\d{2}-\d{2}/i.test(report.title);
 
   useEffect(() => {
-    if (!playing || hovered) return;
+    if (!playing || hovered || count < 2) return;
     const timer = window.setTimeout(() => setIndex((current) => (current + 1) % count), 5500);
     return () => window.clearTimeout(timer);
   }, [count, hovered, index, playing]);
 
   const move = (offset) => {
+    if (count < 2) return;
     setPlaying(false);
     setIndex((current) => (current + offset + count) % count);
   };
@@ -114,24 +112,35 @@ function FeaturedReports() {
     >
       <div className="foxorox-featured-header">
         <h2>From the Foxorox blog</h2>
-        <span aria-hidden="true">{index + 1} / {count}</span>
+        {count > 0 && <span aria-hidden="true">{index + 1} / {count}</span>}
       </div>
-      <div className="foxorox-featured-slide" aria-live={playing ? "off" : "polite"}>
-        <a key={date} href={`/blog/ai-report-${date}.html`} className="foxorox-featured-article">
-          <img src={`/blog/images/${date}_1.png`} alt="" decoding="async" />
-          <div className="foxorox-featured-copy">
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </div>
-        </a>
-      </div>
-      <div className="foxorox-featured-controls">
-        <button type="button" aria-label="Previous report" onClick={() => move(-1)}>‹</button>
-        <button type="button" className="foxorox-featured-toggle" onClick={() => setPlaying((current) => !current)}>
-          {playing ? "Pause" : "Play"}
-        </button>
-        <button type="button" aria-label="Next report" onClick={() => move(1)}>›</button>
-      </div>
+      {report ? (
+        <div className="foxorox-featured-slide" aria-live={playing ? "off" : "polite"}>
+          <a key={report.path} href={report.path} className="foxorox-featured-article">
+            {report.image && <img src={report.image} alt="" decoding="async" />}
+            <div className="foxorox-featured-copy">
+              <h3>{genericTitle && report.summary ? report.summary : report.title}</h3>
+              <p><time dateTime={report.date}>{report.date}</time></p>
+              {!genericTitle && report.summary && <p>{report.summary}</p>}
+            </div>
+          </a>
+        </div>
+      ) : (
+        <div className="foxorox-featured-copy" role="status">
+          {failed
+            ? <>Could not load the latest reports. <a href="/blog/index.html">Open the blog</a>.</>
+            : "Loading the latest blog reports…"}
+        </div>
+      )}
+      {count > 1 && (
+        <div className="foxorox-featured-controls">
+          <button type="button" aria-label="Previous report" onClick={() => move(-1)}>‹</button>
+          <button type="button" className="foxorox-featured-toggle" onClick={() => setPlaying((current) => !current)}>
+            {playing ? "Pause" : "Play"}
+          </button>
+          <button type="button" aria-label="Next report" onClick={() => move(1)}>›</button>
+        </div>
+      )}
     </section>
   );
 }
