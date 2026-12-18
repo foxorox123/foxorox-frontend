@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
+import seoRoutes from "./seo-routes.json";
 import { signOut, onIdTokenChanged } from "firebase/auth";
 import { auth } from "./firebase";
-import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
+import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
 
 import Tips from "./pages/Tips";
 import Login from "./pages/Login";
@@ -24,6 +25,33 @@ import DownloadsForex from "./pages/DownloadsForex"; // ← tylko raz
 function App() {
   const [user, setUser] = useState(undefined);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const seo = seoRoutes[pathname];
+    const setMeta = (key, value, attr = "name") => {
+      let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!tag) { tag = document.createElement("meta"); tag.setAttribute(attr, key); document.head.appendChild(tag); }
+      tag.content = value;
+    };
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!seo) {
+      canonical?.remove();
+      setMeta("robots", "noindex, follow");
+      document.title = "Foxorox";
+      return;
+    }
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
+    canonical.href = `https://foxorox.com${pathname}`;
+    document.title = seo[0];
+    setMeta("description", seo[1]);
+    setMeta("og:url", canonical.href, "property");
+    setMeta("og:title", seo[0], "property");
+    setMeta("og:description", seo[1], "property");
+    setMeta("twitter:title", seo[0]);
+    setMeta("twitter:description", seo[1]);
+    document.head.querySelector('meta[name="robots"]')?.remove();
+  }, [pathname]);
 
   useEffect(() => {
     const unsubscribe = onIdTokenChanged(auth, (usr) => {
