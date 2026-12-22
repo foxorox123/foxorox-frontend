@@ -77,3 +77,30 @@ test("Diamond explains the reversal guard and does not show a holding plan in a 
   await act(async()=>root.unmount());
   host.remove();
 });
+
+
+test("Neutral mode still evaluates and displays conditional strong-trend stocks", async () => {
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const root = createRoot(host);
+  const user = {getIdToken: async () => "test-token"};
+  const events = [
+    {total:503,market:{direction:"neutral",original_direction:"short",candidate_direction:"bearish",selection_mode:"strong_trend",slope:-.181,momentum_block:true,atr_block:true,ts_block:false},asOf:"2026-12-17"},
+    {complete:true,processed:503,failed:1,eligible:40,selectionPool:10,picks:[{symbol:"NVDA",company:"Nvidia",direction:"bearish",probability:80,slope:-1.5,tau:-.7,p:.001,chart:[],holdingPlan:{preferredSessions:6,preferredScore:80,horizons:[{sessions:6,score:80}]}}]}
+  ];
+  global.fetch = jest.fn(async () => ({ok:true,body:{getReader:()=>{
+    let read = false;
+    return {read: async () => read ? {done:true} : (read=true,{done:false,value:new TextEncoder().encode(events.map(e=>JSON.stringify(e)).join("\n")+"\n")})};
+  }}}));
+  await act(async()=>root.render(<BrowserAnalyzer user={user} canUseDiamond />));
+  await act(async()=>host.querySelector('input[type="checkbox"]').click());
+  await act(async()=>[...host.querySelectorAll("button")].find(b=>b.textContent==="Run Diamond scan").click());
+  expect(host.textContent).toContain("503 / 503 stocks evaluated");
+  expect(host.textContent).toContain("10 in strongest-trend pool");
+  expect(host.textContent).toContain("conditional strong-trend candidates");
+  expect(host.textContent).toContain("Nvidia (NVDA)");
+  expect(host.querySelector(".foxorox-holding-panel")).not.toBeNull();
+  expect(host.textContent).not.toContain("No new positions selected");
+  await act(async()=>root.unmount());
+  host.remove();
+});

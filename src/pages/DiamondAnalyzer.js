@@ -95,17 +95,17 @@ export default function DiamondAnalyzer({user, analyzerUrl, Chart}) {
   }
   return <div>
     <h3 style={{color:"#a7e5ef"}}>Foxorox Diamond · S&amp;P 500</h3>
-    <p>Trend-following model: the index determines the direction; individual stocks must pass a 21-session trend test. The six-session forecast ranks stocks; the reversal guard can pause new entries when short-term momentum contradicts the index trend.</p>
+    <p>Trend-following model: the index determines the direction; individual stocks must pass a 21-session trend test. The six-session forecast ranks stocks; when short-term momentum contradicts the index trend, the reversal guard ranks only the strongest trend quartile in the underlying direction.</p>
     <button className="logout-btn" disabled={busy} onClick={run}>{busy?"Scanning S&P 500…":"Run Diamond scan"}</button>
     {busy && <button className="logout-btn" onClick={()=>request.current?.abort()}>Stop waiting</button>}
     {error && <p role="alert">{error}</p>}
     {status.market && <p>Data through {status.asOf} · Market: <strong className={`foxorox-direction-${directionLabel(status.market.direction).toLowerCase()}`}>{directionLabel(status.market.direction)}</strong> · Weighted slope: {status.market.slope.toFixed(3)}% / session</p>}
-    {status.market?.direction === "neutral" && status.market.original_direction && status.market.original_direction !== "neutral" && <p role="status" className="foxorox-reversal-warning">Reversal guard active: the main trend is {directionLabel(status.market.original_direction).toLowerCase()}, but short-term price action contradicts it. No new positions selected. Trigger: {[status.market.momentum_block && "Momentum", status.market.atr_block && "ATR", status.market.ts_block && "Theil–Sen (5 & 10 sessions)"].filter(Boolean).join(", ")}.</p>}
-    {status.total && status.market?.direction !== "neutral" && <p role="status">{status.processed || 0} / {status.total} stocks evaluated · {status.failed || 0} unavailable</p>}
+    {status.market?.direction === "neutral" && status.market.original_direction && status.market.original_direction !== "neutral" && <p role="status" className="foxorox-reversal-warning">Reversal guard active: the main trend is {directionLabel(status.market.original_direction).toLowerCase()}, but short-term price action contradicts it. {status.market.selection_mode === "strong_trend" ? "Higher-risk scenario: screening only the strongest 25% of stocks in the main trend direction (minimum six if available). These are conditional candidates, not a confirmed market signal." : "No new positions selected."} Trigger: {[status.market.momentum_block && "Momentum", status.market.atr_block && "ATR", status.market.ts_block && "Theil–Sen (5 & 10 sessions)"].filter(Boolean).join(", ")}.</p>}
+    {status.total && (status.market?.direction !== "neutral" || status.market?.selection_mode === "strong_trend") && <p role="status">{status.processed || 0} / {status.total} stocks evaluated · {status.failed || 0} unavailable</p>}
     {status.complete && <>
-      <p>{status.eligible} eligible stocks · Top {status.picks.length} ranked by model score.</p>
-      {!status.picks.length ? <p>{status.market?.direction === "neutral" ? "No new entries while the market signal is neutral." : "No qualifying stocks for this scan."}</p> :
-      <div className="foxorox-analyzer-table"><table><caption>Six-session directional forecasts</caption>
+      <p>{status.eligible} eligible stocks · {status.market?.selection_mode === "strong_trend" && Number.isFinite(status.selectionPool) ? `${status.selectionPool} in strongest-trend pool · ` : ""}Top {status.picks.length} ranked by model score.</p>
+      {!status.picks.length ? <p>{status.market?.direction === "neutral" && status.market?.selection_mode !== "strong_trend" ? "No new entries while the market signal is neutral." : "No qualifying stocks for this scan."}</p> :
+      <div className="foxorox-analyzer-table"><table><caption>{status.market?.selection_mode === "strong_trend" ? "Neutral market · conditional strong-trend candidates" : "Six-session directional forecasts"}</caption>
         <thead><tr><th>Company</th><th>Ticker</th><th>Direction</th><th>Model score</th><th>Trend / day</th><th>Kendall τ</th><th>p-value</th></tr></thead>
         <tbody>{status.picks.map(row=><tr key={row.symbol}><th scope="row"><button type="button" aria-pressed={selected?.symbol === row.symbol} onClick={()=>setSelectedSymbol(row.symbol)}>{row.company}</button></th><td>{row.symbol}</td><td className={`foxorox-direction-${directionLabel(row.direction || status.market?.direction).toLowerCase()}`}>{directionLabel(row.direction || status.market?.direction)}</td><td>{row.probability}%</td><td>{row.slope.toFixed(3)}%</td><td>{row.tau.toFixed(3)}</td><td>{row.p.toPrecision(3)}</td></tr>)}</tbody>
       </table></div>}
@@ -119,7 +119,7 @@ export default function DiamondAnalyzer({user, analyzerUrl, Chart}) {
       </label>
       <div className="foxorox-diamond-split">
         <section className="foxorox-diamond-chart-pane" aria-label="Price chart">{selected.chart?.length ? <Chart points={selected.chart} /> : <p>Run a new Diamond scan to load daily candlestick data.</p>}</section>
-        <HoldingStrategy stock={{...selected, direction: selected.direction || status.market?.direction}} />
+        <div>{status.market?.selection_mode === "strong_trend" && <p className="foxorox-reversal-warning">Neutral-market candidate: reversal risk is elevated. The holding-horizon estimates do not confirm continuation of the main trend.</p>}<HoldingStrategy stock={{...selected, direction: selected.direction || status.market?.candidate_direction || status.market?.direction}} /></div>
       </div>
     </div>}
     <h3>Monitor stock trend</h3>
@@ -132,3 +132,4 @@ export default function DiamondAnalyzer({user, analyzerUrl, Chart}) {
     <p>Model scores are not calibrated guarantees of returns. No orders are placed automatically. Re-scan on subsequent completed sessions to monitor trend strength.</p>
   </div>;
 }
+
