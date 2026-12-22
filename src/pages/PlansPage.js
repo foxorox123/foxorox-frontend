@@ -282,6 +282,44 @@ function PlansPage({ user, logout, subscribe }) {
           </div>
 
           <div className="plan-card">
+            <h2>🔵 Basic Yearly</h2>
+            <ul>
+              <li>NASDAQ100 & S&P 500 – yearly access</li>
+              <li>Predicts next candle based on AI prediction</li>
+              <li>Includes all stocks from Nasdaq100 and S&P 500</li>
+              <li>Shows stock highest probability to move up or down</li>
+              <li>Configurable model settings</li>
+              <li>Interactive charts</li>
+              <li>You can resign at any time</li>
+              <li>Charged once per year</li>
+            </ul>
+            <button onClick={() => handleSubscribe("basic_yearly")}>
+              Subscribe to Basic Yearly – $799.00
+            </button>
+          </div>
+
+          <div className="plan-card">
+            <h2>🔴 Global Yearly</h2>
+            <ul>
+              <li>Global index scans in your browser</li>
+              <li>
+                Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
+              </li>
+              <li>Daily candlestick charts with SMA 5 and SMA 21</li>
+              <li>Predicts next candle based on AI prediction</li>
+              <li>Includes all stocks from Nasdaq100 and S&P 500</li>
+              <li>Shows stock highest probability to move up or down</li>
+              <li>Configurable model settings</li>
+              <li>Interactive charts</li>
+              <li>You can resign at any time</li>
+              <li>Charged yearly</li>
+            </ul>
+            <button onClick={() => handleSubscribe("global_yearly")}>
+              Subscribe to Global Yearly – $1290.00
+            </button>
+          </div>
+
+          <div className="plan-card">
             <h2>🟠 Global Monthly</h2>
             <ul>
               <li>Global index scans in your browser</li>
@@ -299,23 +337,6 @@ function PlansPage({ user, logout, subscribe }) {
             </ul>
             <button onClick={() => handleSubscribe("global_monthly")}>
               Subscribe to Global Monthly – $129.00
-            </button>
-          </div>
-
-          <div className="plan-card">
-            <h2>🔵 Basic Yearly</h2>
-            <ul>
-              <li>NASDAQ100 & S&P 500 – yearly access</li>
-              <li>Predicts next candle based on AI prediction</li>
-              <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
-              <li>Configurable model settings</li>
-              <li>Interactive charts</li>
-              <li>You can resign at any time</li>
-              <li>Charged once per year</li>
-            </ul>
-            <button onClick={() => handleSubscribe("basic_yearly")}>
-              Subscribe to Basic Yearly – $799.00
             </button>
           </div>
 
@@ -348,27 +369,6 @@ function PlansPage({ user, logout, subscribe }) {
               <li>Renews monthly until canceled</li>
             </ul>
             <button disabled={loading} onClick={() => handleSubscribe("diamond_monthly")}>Subscribe to Diamond — $1,000/month</button>
-          </div>
-
-          <div className="plan-card">
-            <h2>🔴 Global Yearly</h2>
-            <ul>
-              <li>Global index scans in your browser</li>
-              <li>
-                Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
-              </li>
-              <li>Daily candlestick charts with SMA 5 and SMA 21</li>
-              <li>Predicts next candle based on AI prediction</li>
-              <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
-              <li>Configurable model settings</li>
-              <li>Interactive charts</li>
-              <li>You can resign at any time</li>
-              <li>Charged yearly</li>
-            </ul>
-            <button onClick={() => handleSubscribe("global_yearly")}>
-              Subscribe to Global Yearly – $1290.00
-            </button>
           </div>
         </div>
 
