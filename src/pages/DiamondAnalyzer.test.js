@@ -29,7 +29,7 @@ test("Diamond keeps standard controls visible, displays bearish forecasts and al
     return {read: async () => read ? {done:true} : (read=true,{done:false,value:new TextEncoder().encode(events.map(e=>JSON.stringify(e)).join("\n")+"\n")})};
   }}}));
   await act(async()=>root.render(<BrowserAnalyzer user={user} canUseDiamond />));
-  const checkbox=host.querySelector('input[type="checkbox"]');
+  const checkbox=[...host.querySelectorAll("button")].find(b=>b.textContent==="💎 Diamond");
   const fieldset=host.querySelector("fieldset");
   expect(fieldset.disabled).toBe(false);
   await act(async()=>checkbox.click());
@@ -47,7 +47,7 @@ test("Diamond keeps standard controls visible, displays bearish forecasts and al
   expect(host.querySelector(".foxorox-diamond-chart h3").textContent).toContain("Rollins (ROL)");
   expect(host.querySelector(".foxorox-holding-panel").textContent).toContain("6 sessions");
   expect(host.querySelector(".foxorox-holding-panel").textContent).toContain("79.33%");
-  await act(async()=>checkbox.click());
+  await act(async()=>[...host.querySelectorAll("button")].find(b=>b.textContent==="Standard").click());
   expect(fieldset.disabled).toBe(false);
   await act(async()=>root.unmount());
   host.remove();
@@ -68,7 +68,7 @@ test("Diamond explains the reversal guard and does not show a holding plan in a 
     return {read: async () => read ? {done:true} : (read=true,{done:false,value:new TextEncoder().encode(events.map(e=>JSON.stringify(e)).join("\n")+"\n")})};
   }}}));
   await act(async()=>root.render(<BrowserAnalyzer user={user} canUseDiamond />));
-  await act(async()=>host.querySelector('input[type="checkbox"]').click());
+  await act(async()=>[...host.querySelectorAll("button")].find(b=>b.textContent==="💎 Diamond").click());
   await act(async()=>[...host.querySelectorAll("button")].find(b=>b.textContent==="Run Diamond scan").click());
   expect(host.textContent).toContain("Reversal guard active");
   expect(host.textContent).toContain("Momentum, ATR");
@@ -93,7 +93,7 @@ test("Neutral mode still evaluates and displays conditional strong-trend stocks"
     return {read: async () => read ? {done:true} : (read=true,{done:false,value:new TextEncoder().encode(events.map(e=>JSON.stringify(e)).join("\n")+"\n")})};
   }}}));
   await act(async()=>root.render(<BrowserAnalyzer user={user} canUseDiamond />));
-  await act(async()=>host.querySelector('input[type="checkbox"]').click());
+  await act(async()=>[...host.querySelectorAll("button")].find(b=>b.textContent==="💎 Diamond").click());
   await act(async()=>[...host.querySelectorAll("button")].find(b=>b.textContent==="Run Diamond scan").click());
   expect(host.textContent).toContain("503 / 503 stocks evaluated");
   expect(host.textContent).toContain("10 in strongest-trend pool");

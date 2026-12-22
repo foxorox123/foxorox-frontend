@@ -148,6 +148,14 @@ function FeaturedReports() {
 function PlansPage({ user, logout, subscribe }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [amberBillingReady,setAmberBillingReady]=useState(false);
+  useEffect(()=>{
+    const c=new AbortController();
+    fetch("https://foxorox-backend.onrender.com/amber-billing-status",{signal:c.signal,cache:"no-store"})
+      .then(r=>r.ok?r.json():null).then(x=>{if(!c.signal.aborted)setAmberBillingReady(x?.ready===true&&x?.livemode===true&&x.unit_amount===79900&&x.currency==="usd"&&x.interval==="month");}).catch(()=>{});
+    if(window.location.hash==="#amber")document.getElementById("amber")?.scrollIntoView();
+    return ()=>c.abort();
+  },[]);
 
   const handleSubscribe = async (plan) => {
     if (!user || !user.email) {
@@ -175,6 +183,7 @@ function PlansPage({ user, logout, subscribe }) {
           </a>
           <div className="foxorox-actions">
             <a href="#diamond">Diamond</a>
+            <a href="#amber">Amber Aggressive</a>
             <a href="/blog/index.html">Blog</a>
             {user ? (
               <>
@@ -222,6 +231,21 @@ function PlansPage({ user, logout, subscribe }) {
               <li>Renews monthly until canceled</li>
             </ul>
             <button disabled={loading} onClick={() => handleSubscribe("diamond_monthly")}>Subscribe to Diamond — $1,000/month</button>
+          </div>
+          <div className="plan-card" id="amber" style={{border:"2px solid #ffc66c",scrollMarginTop:20}}>
+            <h2 style={{color:"#ffc66c"}}>🟠 Foxorox Amber Aggressive</h2>
+            <p><strong>$799 USD / month</strong></p>
+            <p>Independent quantitative swing strategy for S&amp;P 500, NASDAQ-100 and WIG20.</p>
+            <ul>
+              <li>Directional logistic models and expected-value ranking across 1–6 sessions</li>
+              <li>Up to six candidates, fractional Kelly model weights and a portfolio-level 3% close-triggered stop</li>
+              <li>Chart, holding-period estimates and portfolio monitor; no automatic orders</li>
+              <li>Aggressive exposure can lead to substantial losses; the stop is not a guaranteed loss limit</li>
+              <li>NASDAQ-100 and WIG20 are new market adaptations, not independently backtested</li>
+              <li>Available independently of Diamond; renews monthly until canceled</li>
+            </ul>
+            <button disabled={loading||!amberBillingReady} onClick={()=>handleSubscribe("amber_monthly")}>{amberBillingReady?"Subscribe to Amber Aggressive — $799/month":"Checking Amber checkout…"}</button>
+            <p><a href="/features#amber">Explore the Amber strategy</a></p>
           </div>
             <div className="plan-card">
               <h2>Basic 3-Day</h2>
