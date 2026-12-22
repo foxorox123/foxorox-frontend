@@ -6,6 +6,35 @@ function directionLabel(direction) {
   return "Neutral";
 }
 
+function HoldingStrategy({ stock }) {
+  const plan = stock.holdingPlan;
+  const direction = directionLabel(stock.direction);
+  const preferred = plan?.preferredSessions;
+  const score = plan?.preferredScore;
+  return <section className="foxorox-holding-panel" aria-label="Holding strategy">
+    <h3>Holding strategy · {stock.symbol}</h3>
+    <p className={`foxorox-direction-${direction.toLowerCase()}`}>{direction}</p>
+    {!plan?.horizons?.length ? <p>Holding-horizon estimates are unavailable. Run a fresh Diamond scan. The six-session forecast is {stock.probability}%.</p> : <>
+      <div className="foxorox-holding-summary">
+        <span>Highest directional model score</span>
+        <strong>{preferred ? `${preferred} session${preferred === 1 ? "" : "s"}` : "No clear horizon"}</strong>
+        {preferred && Number.isFinite(score) && <b>{score.toFixed(2)}%</b>}
+      </div>
+      {preferred ? <p>Simulated entry: next session's open. Hypothetical exit: close of session {preferred}. Check updated trend after each completed session.</p> :
+        <p>No model estimate exceeds 50%. No holding period is highlighted.</p>}
+      <table className="foxorox-holding-table">
+        <caption>Estimated probability of a profitable directional price move, by exit session</caption>
+        <thead><tr><th>Session</th><th>Model estimate</th></tr></thead>
+        <tbody>{plan.horizons.map(({sessions,score: value}) => <tr key={sessions} className={sessions === preferred ? "foxorox-holding-selected" : undefined}>
+          <th scope="row">{sessions}{sessions === preferred ? " · Highlighted" : ""}</th>
+          <td>{Number.isFinite(value) ? <><div className="foxorox-holding-score"><span style={{width: `${Math.max(0,Math.min(100,value))}%`}} /></div><span>{value.toFixed(2)}%</span></> : "Unavailable"}</td>
+        </tr>)}</tbody>
+      </table>
+      <p className="foxorox-holding-note">Estimates are uncalibrated model scores, not probabilities that a position will remain profitable throughout the holding period. The highlighted horizon has the highest score, not necessarily the greatest expected return. The backtested Diamond entry strategy ranks stocks on the six-session forecast; other horizons are experimental and have not yet been backtested. Costs and financing are excluded.</p>
+    </>}
+  </section>;
+}
+
 export default function DiamondAnalyzer({user, analyzerUrl, Chart}) {
   const request = useRef(null);
   const [busy, setBusy] = useState(false);
@@ -66,15 +95,16 @@ export default function DiamondAnalyzer({user, analyzerUrl, Chart}) {
   }
   return <div>
     <h3 style={{color:"#a7e5ef"}}>Foxorox Diamond · S&amp;P 500</h3>
-    <p>Trend-following model: the index determines the direction; individual stocks must pass a 21-session trend test. Forecast horizon: from the next session’s open to the sixth session’s close.</p>
+    <p>Trend-following model: the index determines the direction; individual stocks must pass a 21-session trend test. The six-session forecast ranks stocks; the reversal guard can pause new entries when short-term momentum contradicts the index trend.</p>
     <button className="logout-btn" disabled={busy} onClick={run}>{busy?"Scanning S&P 500…":"Run Diamond scan"}</button>
     {busy && <button className="logout-btn" onClick={()=>request.current?.abort()}>Stop waiting</button>}
     {error && <p role="alert">{error}</p>}
     {status.market && <p>Data through {status.asOf} · Market: <strong className={`foxorox-direction-${directionLabel(status.market.direction).toLowerCase()}`}>{directionLabel(status.market.direction)}</strong> · Weighted slope: {status.market.slope.toFixed(3)}% / session</p>}
-    {status.total && <p role="status">{status.processed || 0} / {status.total} stocks evaluated · {status.failed || 0} unavailable</p>}
+    {status.market?.direction === "neutral" && status.market.original_direction && status.market.original_direction !== "neutral" && <p role="status" className="foxorox-reversal-warning">Reversal guard active: the main trend is {directionLabel(status.market.original_direction).toLowerCase()}, but short-term price action contradicts it. No new positions selected. Trigger: {[status.market.momentum_block && "Momentum", status.market.atr_block && "ATR", status.market.ts_block && "Theil–Sen (5 & 10 sessions)"].filter(Boolean).join(", ")}.</p>}
+    {status.total && status.market?.direction !== "neutral" && <p role="status">{status.processed || 0} / {status.total} stocks evaluated · {status.failed || 0} unavailable</p>}
     {status.complete && <>
       <p>{status.eligible} eligible stocks · Top {status.picks.length} ranked by model score.</p>
-      {!status.picks.length ? <p>No qualifying stocks for this scan.</p> :
+      {!status.picks.length ? <p>{status.market?.direction === "neutral" ? "No new entries while the market signal is neutral." : "No qualifying stocks for this scan."}</p> :
       <div className="foxorox-analyzer-table"><table><caption>Six-session directional forecasts</caption>
         <thead><tr><th>Company</th><th>Ticker</th><th>Direction</th><th>Model score</th><th>Trend / day</th><th>Kendall τ</th><th>p-value</th></tr></thead>
         <tbody>{status.picks.map(row=><tr key={row.symbol}><th scope="row"><button type="button" aria-pressed={selected?.symbol === row.symbol} onClick={()=>setSelectedSymbol(row.symbol)}>{row.company}</button></th><td>{row.symbol}</td><td className={`foxorox-direction-${directionLabel(row.direction || status.market?.direction).toLowerCase()}`}>{directionLabel(row.direction || status.market?.direction)}</td><td>{row.probability}%</td><td>{row.slope.toFixed(3)}%</td><td>{row.tau.toFixed(3)}</td><td>{row.p.toPrecision(3)}</td></tr>)}</tbody>
@@ -87,7 +117,10 @@ export default function DiamondAnalyzer({user, analyzerUrl, Chart}) {
           {status.picks.map(row=><option key={row.symbol} value={row.symbol}>{row.company} ({row.symbol})</option>)}
         </select>
       </label>
-      {selected.chart?.length ? <Chart points={selected.chart} /> : <p>Run a new Diamond scan to load daily candlestick data.</p>}
+      <div className="foxorox-diamond-split">
+        <section className="foxorox-diamond-chart-pane" aria-label="Price chart">{selected.chart?.length ? <Chart points={selected.chart} /> : <p>Run a new Diamond scan to load daily candlestick data.</p>}</section>
+        <HoldingStrategy stock={{...selected, direction: selected.direction || status.market?.direction}} />
+      </div>
     </div>}
     <h3>Monitor stock trend</h3>
     <form onSubmit={checkTrend}>
