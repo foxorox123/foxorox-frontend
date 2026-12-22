@@ -218,35 +218,6 @@ function PlansPage({ user, logout, subscribe }) {
         )}
 
         <div className="foxorox-plan-grid">
-          <div className="plan-card" id="diamond" style={{border:"2px solid #a7e5ef",scrollMarginTop:20}}>
-            <h2 style={{color:"#a7e5ef"}}>💎 Foxorox Diamond</h2>
-            <p><strong>$1,000 USD / month</strong></p>
-            <p>AI-assisted swing strategy for the S&amp;P 500, designed to identify multi-session directional moves rather than single-day candles.</p>
-            <ul>
-              <li>63-session index trend with logarithmic recency weighting, emphasizing the last 10 sessions</li>
-              <li>21-session stock trend confirmed by Theil–Sen and Mann–Kendall</li>
-              <li>CatBoost six-session directional forecast, with up to six qualifying stocks ranked by model score</li>
-              <li>Bullish or bearish forecast direction selected by the market trend; monitor strength with repeat scans</li>
-              <li>Includes Global browser analysis; no automated trading or guaranteed returns</li>
-              <li>Renews monthly until canceled</li>
-            </ul>
-            <button disabled={loading} onClick={() => handleSubscribe("diamond_monthly")}>Subscribe to Diamond — $1,000/month</button>
-          </div>
-          <div className="plan-card" id="amber" style={{border:"2px solid #ffc66c",scrollMarginTop:20}}>
-            <h2 style={{color:"#ffc66c"}}>🟠 Foxorox Amber Aggressive</h2>
-            <p><strong>$799 USD / month</strong></p>
-            <p>Independent quantitative swing strategy for S&amp;P 500, NASDAQ-100 and WIG20.</p>
-            <ul>
-              <li>Directional logistic models and expected-value ranking across 1–6 sessions</li>
-              <li>Up to six candidates, fractional Kelly model weights and a portfolio-level 3% close-triggered stop</li>
-              <li>Chart, holding-period estimates and portfolio monitor; no automatic orders</li>
-              <li>Aggressive exposure can lead to substantial losses; the stop is not a guaranteed loss limit</li>
-              <li>NASDAQ-100 is a new market adaptation, not independently backtested; WIG20 uses the Premium stock universe and, when needed, an equal-weight basket proxy; not independently backtested</li>
-              <li>Available independently of Diamond; renews monthly until canceled</li>
-            </ul>
-            <button disabled={loading||!amberBillingReady} onClick={()=>handleSubscribe("amber_monthly")}>{amberBillingReady?"Subscribe to Amber Aggressive — $799/month":"Checking Amber checkout…"}</button>
-            <p><a href="/features#amber">Explore the Amber strategy</a></p>
-          </div>
             <div className="plan-card">
               <h2>Basic 3-Day</h2>
               <ul>
@@ -259,6 +230,39 @@ function PlansPage({ user, logout, subscribe }) {
                 Subscribe — ${basicThreeDayAmount} USD every 3 days
               </button>
             </div>
+
+          <div className="plan-card">
+            <h2>💹 Foxorox Forex Monthly</h2>
+            <ul>
+              <li>Major & popular FX pairs</li>
+              <li>Live rates + embedded charts</li>
+              <li>AI next-candle prediction</li>
+              <li>Gap probability insights</li>
+              <li>Interactive charts</li>
+              <li>{newThreeDayPrices ? "Daily forecasts for seven major currency pairs in your browser" : "60 minutes interval"}</li>
+              <li>Cancel anytime</li>
+              <li>Charged monthly</li>
+            </ul>
+            <button onClick={() => handleSubscribe("forex_monthly")}>
+              Subscribe to Foxorox Forex Monthly – $8.99
+            </button>
+            {!newThreeDayPrices && <button className="google-btn" onClick={() => window.open(trialUrl, "_blank", "noopener,noreferrer")}>
+              Try Foxorox Forex – 7 days (FREE)
+            </button>}
+
+          </div>
+
+          {newThreeDayPrices && <div className="plan-card">
+            <h2>Premium 3-Day</h2>
+            <ul>
+              <li>Nasdaq-100, S&amp;P 500, DAX 40, WIG20, CAC 40, FTSE 100 and Nikkei 225</li>
+              <li>Next-candle forecasts and opening-gap probabilities in your browser</li>
+              <li>Renews automatically every 3 days for $13 USD until canceled</li>
+            </ul>
+            <button onClick={() => handleSubscribe("premium_three_day")}>
+              Subscribe — $13 USD every 3 days
+            </button>
+          </div>}
 
           <div className="plan-card">
             <h2>🟢 Basic Monthly</h2>
@@ -276,35 +280,6 @@ function PlansPage({ user, logout, subscribe }) {
               Subscribe to Basic Monthly – $79.99
             </button>
           </div>
-
-          <div className="plan-card">
-            <h2>🔵 Basic Yearly</h2>
-            <ul>
-              <li>NASDAQ100 & S&P 500 – yearly access</li>
-              <li>Predicts next candle based on AI prediction</li>
-              <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
-              <li>Configurable model settings</li>
-              <li>Interactive charts</li>
-              <li>You can resign at any time</li>
-              <li>Charged once per year</li>
-            </ul>
-            <button onClick={() => handleSubscribe("basic_yearly")}>
-              Subscribe to Basic Yearly – $799.00
-            </button>
-          </div>
-
-          {newThreeDayPrices && <div className="plan-card">
-            <h2>Premium 3-Day</h2>
-            <ul>
-              <li>Nasdaq-100, S&amp;P 500, DAX 40, WIG20, CAC 40, FTSE 100 and Nikkei 225</li>
-              <li>Next-candle forecasts and opening-gap probabilities in your browser</li>
-              <li>Renews automatically every 3 days for $13 USD until canceled</li>
-            </ul>
-            <button onClick={() => handleSubscribe("premium_three_day")}>
-              Subscribe — $13 USD every 3 days
-            </button>
-          </div>}
 
           <div className="plan-card">
             <h2>🟠 Global Monthly</h2>
@@ -328,6 +303,54 @@ function PlansPage({ user, logout, subscribe }) {
           </div>
 
           <div className="plan-card">
+            <h2>🔵 Basic Yearly</h2>
+            <ul>
+              <li>NASDAQ100 & S&P 500 – yearly access</li>
+              <li>Predicts next candle based on AI prediction</li>
+              <li>Includes all stocks from Nasdaq100 and S&P 500</li>
+              <li>Shows stock highest probability to move up or down</li>
+              <li>Configurable model settings</li>
+              <li>Interactive charts</li>
+              <li>You can resign at any time</li>
+              <li>Charged once per year</li>
+            </ul>
+            <button onClick={() => handleSubscribe("basic_yearly")}>
+              Subscribe to Basic Yearly – $799.00
+            </button>
+          </div>
+
+          <div className="plan-card" id="amber" style={{border:"2px solid #ffc66c",scrollMarginTop:20}}>
+            <h2 style={{color:"#ffc66c"}}>🟠 Foxorox Amber Aggressive</h2>
+            <p><strong>$799 USD / month</strong></p>
+            <p>Independent quantitative swing strategy for S&amp;P 500, NASDAQ-100 and WIG20.</p>
+            <ul>
+              <li>Directional logistic models and expected-value ranking across 1–6 sessions</li>
+              <li>Up to six candidates, fractional Kelly model weights and a portfolio-level 3% close-triggered stop</li>
+              <li>Chart, holding-period estimates and portfolio monitor; no automatic orders</li>
+              <li>Aggressive exposure can lead to substantial losses; the stop is not a guaranteed loss limit</li>
+              <li>NASDAQ-100 is a new market adaptation, not independently backtested; WIG20 uses the Premium stock universe and, when needed, an equal-weight basket proxy; not independently backtested</li>
+              <li>Available independently of Diamond; renews monthly until canceled</li>
+            </ul>
+            <button disabled={loading||!amberBillingReady} onClick={()=>handleSubscribe("amber_monthly")}>{amberBillingReady?"Subscribe to Amber Aggressive — $799/month":"Checking Amber checkout…"}</button>
+            <p><a href="/features#amber">Explore the Amber strategy</a></p>
+          </div>
+
+          <div className="plan-card" id="diamond" style={{border:"2px solid #a7e5ef",scrollMarginTop:20}}>
+            <h2 style={{color:"#a7e5ef"}}>💎 Foxorox Diamond</h2>
+            <p><strong>$1,000 USD / month</strong></p>
+            <p>AI-assisted swing strategy for the S&amp;P 500, designed to identify multi-session directional moves rather than single-day candles.</p>
+            <ul>
+              <li>63-session index trend with logarithmic recency weighting, emphasizing the last 10 sessions</li>
+              <li>21-session stock trend confirmed by Theil–Sen and Mann–Kendall</li>
+              <li>CatBoost six-session directional forecast, with up to six qualifying stocks ranked by model score</li>
+              <li>Bullish or bearish forecast direction selected by the market trend; monitor strength with repeat scans</li>
+              <li>Includes Global browser analysis; no automated trading or guaranteed returns</li>
+              <li>Renews monthly until canceled</li>
+            </ul>
+            <button disabled={loading} onClick={() => handleSubscribe("diamond_monthly")}>Subscribe to Diamond — $1,000/month</button>
+          </div>
+
+          <div className="plan-card">
             <h2>🔴 Global Yearly</h2>
             <ul>
               <li>Global index scans in your browser</li>
@@ -346,27 +369,6 @@ function PlansPage({ user, logout, subscribe }) {
             <button onClick={() => handleSubscribe("global_yearly")}>
               Subscribe to Global Yearly – $1290.00
             </button>
-          </div>
-
-          <div className="plan-card">
-            <h2>💹 Foxorox Forex Monthly</h2>
-            <ul>
-              <li>Major & popular FX pairs</li>
-              <li>Live rates + embedded charts</li>
-              <li>AI next-candle prediction</li>
-              <li>Gap probability insights</li>
-              <li>Interactive charts</li>
-              <li>{newThreeDayPrices ? "Daily forecasts for seven major currency pairs in your browser" : "60 minutes interval"}</li>
-              <li>Cancel anytime</li>
-              <li>Charged monthly</li>
-            </ul>
-            <button onClick={() => handleSubscribe("forex_monthly")}>
-              Subscribe to Foxorox Forex Monthly – $8.99
-            </button>
-            {!newThreeDayPrices && <button className="google-btn" onClick={() => window.open(trialUrl, "_blank", "noopener,noreferrer")}>
-              Try Foxorox Forex – 7 days (FREE)
-            </button>}
-
           </div>
         </div>
 
