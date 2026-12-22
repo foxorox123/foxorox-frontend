@@ -241,7 +241,7 @@ function PlansPage({ user, logout, subscribe }) {
               <li>Up to six candidates, fractional Kelly model weights and a portfolio-level 3% close-triggered stop</li>
               <li>Chart, holding-period estimates and portfolio monitor; no automatic orders</li>
               <li>Aggressive exposure can lead to substantial losses; the stop is not a guaranteed loss limit</li>
-              <li>NASDAQ-100 and WIG20 are new market adaptations, not independently backtested</li>
+              <li>NASDAQ-100 is a new market adaptation, not independently backtested; WIG20 is pending a reliable official historical data feed</li>
               <li>Available independently of Diamond; renews monthly until canceled</li>
             </ul>
             <button disabled={loading||!amberBillingReady} onClick={()=>handleSubscribe("amber_monthly")}>{amberBillingReady?"Subscribe to Amber Aggressive — $799/month":"Checking Amber checkout…"}</button>
