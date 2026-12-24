@@ -169,7 +169,7 @@ export default function Privacy() {
       title: "Introduction",
       content: (
         <p style={styles.paragraph}>
-          Foxorox is committed to protecting your privacy. This Privacy Policy
+          The data controller for Foxorox is Aerga Sp. z o.o., Mieruniszki 44, 16-424 Filipów, Poland (KRS 0000432044, NIP 8442350830, REGON 200721130). This Privacy Policy
           explains what information we collect, how we use it, how it may be
           shared and what rights you have regarding your personal data.
         </p>
@@ -194,6 +194,8 @@ export default function Privacy() {
           <li style={styles.listItem}>
             Website usage and analytics information.
           </li>
+          <li style={styles.listItem}>FoxChat messages and the account email associated with the message in Firebase. Other users can view submitted messages.</li>
+          <li style={styles.listItem}>Amber portfolio-monitor inputs are saved locally in the browser and transmitted to the analysis server when the calculation is requested.</li>
         </ul>
       ),
     },
@@ -311,7 +313,7 @@ export default function Privacy() {
         <ul style={styles.list}>
           <li style={styles.listItem}>Google Authentication</li>
           <li style={styles.listItem}>Stripe Payments</li>
-          <li style={styles.listItem}>Firebase Authentication</li>
+          <li style={styles.listItem}>Firebase Authentication and Cloud Firestore</li>
           <li style={styles.listItem}>Vercel Web Hosting</li>
           <li style={styles.listItem}>Render Cloud Hosting</li>
         </ul>
@@ -339,10 +341,10 @@ export default function Privacy() {
             <strong>Foxorox Privacy Contact</strong>
             <br />
             <a
-              href="mailto:contact@foxorox.com"
+              href="mailto:foxorox.support@gmail.com"
               style={styles.emailLink}
             >
-              contact@foxorox.com
+              foxorox.support@gmail.com
             </a>
           </div>
         </>
@@ -375,7 +377,7 @@ export default function Privacy() {
           </p>
 
           <span style={styles.updated}>
-            Last updated: August 2026
+            Last updated: December 2026
           </span>
         </header>
 

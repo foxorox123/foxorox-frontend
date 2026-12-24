@@ -14,12 +14,12 @@ const reviewedOutlooks = {
   "2026-12-04": {
     title: "HCA Healthcare",
     sentiment: "Bullish",
-    summary: "Foxorox reports a 70.47% probability of a bullish candle. The signal is short-term.",
+    summary: "The historical report gave a 70.47% bullish-candle model score for a short-term horizon; calibration is not established here.",
   },
   "2026-11-23": {
     title: "ExxonMobil",
     sentiment: "Bullish",
-    summary: "Foxorox reports a 75.35% probability of a bullish candle. The longer-term outlook still depends on the oil cycle.",
+    summary: "The historical report gave a 75.35% bullish-candle model score; calibration is not established here. The longer-term outlook depends on the oil cycle.",
   },
   "2026-11-18": {
     title: "KGHM vs. Cyfrowy Polsat",
@@ -101,7 +101,7 @@ export default function TipsNextMonth() {
         </nav>
 
         <h1>Latest Foxorox Market Outlook</h1>
-        <p>Five recent reports and the market view expressed in each one.</p>
+        <p>Five recent research reports. Reported estimates are forecasts, not observed outcomes or personalized investment advice.</p>
 
         {failed && <p role="status">Could not load the latest reports. <a href="/blog/index.html">Open the blog</a>.</p>}
         {!failed && !reports && <p role="status">Loading the latest reports…</p>}

@@ -11,7 +11,7 @@ const features = [
   {
     icon: "↗",
     title: "Next-candle forecasts",
-    description: "Foxorox estimates whether the next candle is more likely to close above or below its opening price. Compare that probability with the opening-gap estimate to see what each signal measures.",
+    description: "Foxorox estimates whether the next candle is more likely to close above or below its opening price. Compare that directional model estimate with the opening-gap estimate to see what each measures.",
   },
   {
     icon: "⌁",
@@ -26,12 +26,12 @@ const features = [
   {
     icon: "☷",
     title: "Analysis workspace",
-    description: "Pick a market, choose a company and set the opening-gap threshold in one place. The desktop workspace puts the resulting probabilities, comparison table and chart alongside each other.",
+    description: "Pick a market, choose a company and set the opening-gap threshold in one place. The desktop workspace puts the model estimates, comparison table and chart alongside each other.",
   },
   {
     icon: "◷",
-    title: "Monthly and yearly plans",
-    description: "Basic focuses on the Nasdaq-100 and S&P 500. Global adds international markets and Markov modeling. Forex is a separate monthly plan focused on currency pairs and 60-minute forecasts.",
+    title: "Subscription plans",
+    description: "Basic focuses on the Nasdaq-100 and S&P 500. Global adds international markets and comparative statistical market-state modeling. Forex is a separate plan focused on statistical analysis of currency-rate time series.",
   },
 ];
 
@@ -50,7 +50,7 @@ export default function ExploreFeatures() {
         <header className="foxorox-features-intro">
           <div>
             <h1>Explore Foxorox Features</h1>
-            <p>Scan a market, read the probability signals and check them against the price chart.</p>
+            <p>Foxorox provides general mathematical and statistical market research, not personalized investment advice. Model estimates are uncertain; percentage scores are not calibrated event probabilities unless calibration is explicitly documented. Forecasts and hypothetical simulations are not realized investment returns.</p>
             <a href="#analysis-tools">Explore the analysis tools ↓</a>
           </div>
           <figure>
@@ -79,17 +79,17 @@ export default function ExploreFeatures() {
         </section>
 
         <section id="strategies" className="foxorox-features-workflow">
-          <h2>Swing strategies</h2>
+          <h2>Multi-session research models</h2>
           <div className="foxorox-feature-grid">
-            <article id="diamond" className="foxorox-feature-card"><h3>💎 Diamond</h3><p>Trend-following S&amp;P 500 model, 21-session stock trend confirmation and six-session directional ranking. Reversal guard selects stronger trend candidates.</p><a className="foxorox-button" href="/#diamond">Diamond · $1,000/month</a></article>
-            <article id="amber" className="foxorox-feature-card"><h3>🟠 Amber Aggressive</h3><p>Independent 1–6 session expected-value strategy for S&amp;P 500, NASDAQ-100 and WIG20. Fractional Kelly weights, chart-based review and a 3% portfolio stop signal after the session closes. No automated execution and no guaranteed loss limit. Performance outside the S&amp;P 500 is not independently validated. WIG20 uses the Premium stock universe and an equal-weight constituent basket proxy when the official index feed is unavailable.</p><a className="foxorox-button" href="/#amber">Amber Aggressive · $799/month</a></article>
+            <article id="diamond" className="foxorox-feature-card"><h3>💎 Diamond</h3><p>Trend-following S&amp;P 500 model, statistical stock trend confirmation and six-session directional ranking. The model accounts for conflicting directional evidence.</p><a className="foxorox-button" href="/#diamond">Diamond · $1,000/month</a></article>
+            <article id="amber" className="foxorox-feature-card"><h3>🟠 Amber Aggressive</h3><p>Independent 1–6 session expected-value model for S&amp;P 500, NASDAQ-100 and WIG20. Quantitative reference weights, chart-based analysis and a 3% closing-price threshold for portfolio calculations. No automated execution and no guaranteed loss limit. Performance outside the S&amp;P 500 is not independently validated. WIG20 uses the Premium stock universe and an equal-weight constituent basket proxy when the official index feed is unavailable.</p><a className="foxorox-button" href="/#amber">Amber Aggressive · $799/month</a></article>
           </div>
         </section>
         <section className="foxorox-features-workflow" aria-labelledby="analysis-workflow-heading">
           <h2 id="analysis-workflow-heading">From market scan to chart</h2>
           <ol>
             <li><strong>Choose a market.</strong> Pick one instrument or scan an index.</li>
-            <li><strong>Read both probabilities.</strong> Check the chance of an opening gap and the estimated direction of the next candle.</li>
+            <li><strong>Read both model estimates.</strong> Check the chance of an opening gap and the estimated direction of the next candle.</li>
             <li><strong>Check the chart.</strong> Review where the latest price sits relative to recent sessions and moving averages.</li>
           </ol>
           <div className="foxorox-actions">

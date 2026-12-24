@@ -268,6 +268,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
   return (
     <section ref={section} id="analyze" tabIndex={-1} className="foxorox-analyzer" aria-labelledby="analyzer-heading">
       <h2 id="analyzer-heading">Foxorox Analyzer</h2>
+      <p>Model estimates describe conditional market scenarios, not personalized investment advice. Percentage scores are not calibrated probabilities unless explicitly documented.</p>
       {canUpgradeToPremium && process.env.REACT_APP_ENABLE_PREMIUM_UPGRADE === "true" && (
         <div>
           <button type="button" className="logout-btn" disabled={upgrading} onClick={upgradePlan}>
@@ -333,14 +334,14 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
                 <tr>
                   <th scope="col">{scannedIndex === indexNames.forex ? "Currency pair" : "Company"}</th>
                   <th scope="col">Ticker</th>
-                  <th scope="col">Gap probability</th>
+                  <th scope="col">Opening-gap estimate</th>
                   <th scope="col">Candle direction</th>
                   <th scope="col" aria-sort={candleSort}>
                     <button
                       type="button"
                       onClick={() => setCandleSort((order) => order === "descending" ? "ascending" : "descending")}
                     >
-                      Candle probability <span aria-hidden="true">{candleSort === "ascending" ? "↑" : candleSort === "descending" ? "↓" : "↕"}</span>
+                      Directional model estimate <span aria-hidden="true">{candleSort === "ascending" ? "↑" : candleSort === "descending" ? "↓" : "↕"}</span>
                     </button>
                   </th>
                 </tr>
@@ -356,7 +357,7 @@ export default function BrowserAnalyzer({ user, focusOnOpen, canUpgradeToPremium
                     {row.error ? <td colSpan={3}>{row.error}</td> : <>
                       <td>{probability(row.gapProbability)}</td>
                       <td>{row.candleProbability == null ? "—" : row.candleProbability > 50
-                        ? row.direction : row.candleProbability < 50 ? `Unlikely ${row.direction}` : "Even odds"}</td>
+                        ? row.direction : row.candleProbability < 50 ? `Below midpoint: ${row.direction}` : "Model midpoint"}</td>
                       <td>{probability(row.candleProbability)}</td>
                     </>}
                   </tr>

@@ -365,8 +365,8 @@ function Dashboard({ user, logout }) {
 
           <div className="ai-tips-wrapper">
             {[
-              { sentiment: "Bullish", heading: "📗 AI Tips for Bulls" },
-              { sentiment: "Bearish", heading: "📕 AI Tips for Bears" },
+              { sentiment: "Bullish", heading: "📗 Bullish model outlook" },
+              { sentiment: "Bearish", heading: "📕 Bearish model outlook" },
             ].map(({ sentiment, heading }) => {
               const reports = blogReports?.filter((report) => report.sentiment === sentiment).slice(0, 3);
               return (

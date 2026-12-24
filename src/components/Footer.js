@@ -38,6 +38,8 @@ function Footer() {
         </a>
       </nav>
 
+      <p style={{fontSize:"0.9rem"}}>Foxorox is operated by Aerga Sp. z o.o. · Mieruniszki 44, 16-424 Filipów, Poland · KRS 0000432044 · NIP 8442350830 · REGON 200721130 · <a href="mailto:foxorox.support@gmail.com" style={{color:"inherit"}}>foxorox.support@gmail.com</a></p>
+      <p style={{fontSize:"0.85rem"}}>General mathematical and statistical market research. No personalized investment advice or guaranteed outcomes.</p>
       <div
         style={{
           display: "flex",

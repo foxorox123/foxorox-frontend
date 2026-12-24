@@ -38,8 +38,8 @@ function Tips({ user }) {
         )}
       </div>
 
-      <h1>📈 Trading Tips</h1>
-      <p>✅ Tip: Always manage your risk!</p>
+      <h1>📈 Research notes</h1>
+      <p>Model estimates are uncertain and are not individualized investment instructions.</p>
     </div>
   );
 }

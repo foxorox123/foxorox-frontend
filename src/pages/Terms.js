@@ -7,11 +7,11 @@ export default function Terms() {
       <h1 className="highlight">Terms of Use</h1>
 
       <div className="subtitle" style={{ textAlign: "left", maxWidth: "800px", margin: "0 auto" }}>
-        <p><strong>Last updated: July 01, 2025</strong></p>
+        <p><strong>Last updated: December 24, 2026</strong></p>
 
         <h2>1. Agreement to Legal Terms</h2>
         <p>
-          These Terms and Conditions ("Legal Terms") constitute a legally binding agreement made between you ("User", "you") and <strong>Foxorox Sp. z o.o.</strong> ("Company", "we", "us", "our"), a limited liability company based in Poland, with registered office in Mieruniszki, operating the desktop application and website <a href="https://foxorox.com" target="_blank" rel="noopener noreferrer">https://foxorox.com</a> (the "Services").
+          These Terms and Conditions ("Legal Terms") constitute a legally binding agreement made between you ("User", "you") and <strong>Aerga Sp. z o.o.</strong> ("Company", "we", "us", "our"), a Polish limited liability company (Mieruniszki 44, 16-424 Filipów; KRS 0000432044; NIP 8442350830; REGON 200721130), operating under the Foxorox brand and providing the desktop application and website <a href="https://foxorox.com" target="_blank" rel="noopener noreferrer">https://foxorox.com</a> (the "Services").
         </p>
         <p>
           By accessing or using any part of the Services, you agree that you have read, understood, and agreed to be bound by these Legal Terms. If you do not agree with all of these Legal Terms, you are expressly prohibited from using the Services and must discontinue use immediately.
@@ -25,10 +25,10 @@ export default function Terms() {
 
         <h2>2. Our Services</h2>
         <p>
-          Foxorox provides users with an AI-powered stock market data analysis platform. The software is available as a desktop application, and users may access certain functionalities via the website. The platform uses publicly available financial data and proprietary machine learning algorithms to deliver statistical analyses.
+          Foxorox provides mathematical and statistical research software for financial time series. The desktop and web applications use market data, statistical methods and machine learning to estimate market states, opening gaps, directional tendencies and multi-session scenarios.
         </p>
         <p>
-          Foxorox <strong>does not</strong> offer or provide investment advice, portfolio management, brokerage services, or securities recommendations. All information is provided for <strong>educational and informational purposes only</strong>.
+          Aerga Sp. z o.o. does not provide personalized investment advice, discretionary portfolio management, brokerage, order execution or custody of client investment assets. General research includes forecasts, rankings and hypothetical model simulations. Applicable legal duties concerning general investment recommendations or information suggesting an investment strategy depend on the substance of the publication, not its label.
         </p>
         <p>
           Due to the scope of data processed (including thousands of stock listings and multiple learning branches), the application may take up to <strong>5 minutes</strong> to complete its analysis after launch.
@@ -47,15 +47,15 @@ export default function Terms() {
 
         <h2>4. No Financial Advice</h2>
         <p>
-          Nothing in the Services constitutes, or is intended to constitute:
+          The Services are intended to provide general quantitative research rather than:
         </p>
         <ul>
-          <li>Investment advice</li>
-          <li>A recommendation to buy, sell, or hold any financial instrument</li>
+          <li>Personalized investment advice or suitability assessment</li>
+          <li>Individual instructions to buy, sell or hold any financial instrument</li>
           <li>A promise of performance or profit</li>
         </ul>
         <p>
-          You acknowledge that Foxorox is <strong>not</strong> a licensed financial advisor or investment firm in any jurisdiction, including Poland, the EU, or the United States. All content and functionality is provided for general informational purposes only and must not be relied upon to make investment decisions.
+          Aerga Sp. z o.o. is not authorized to provide investment advice. Individual professional qualifications do not constitute an authorization of the company. Model estimates are uncertain; percentage scores are not calibrated probabilities unless documented. Forecasts, hypothetical weights, backtests and simulated outcomes are not realized investment returns or guarantees. Market conditions may change and actual losses may exceed modeled thresholds.
         </p>
 
         <h2>5. User Obligations</h2>
@@ -85,7 +85,7 @@ export default function Terms() {
 
         <h2>7. Indemnification</h2>
         <p>
-          You agree to indemnify, defend, and hold harmless Foxorox Sp. z o.o., its affiliates, employees, and licensors from and against any and all claims, losses, damages, liabilities, and expenses (including reasonable attorney fees) arising from your use of the Services, violation of these Legal Terms, or infringement of any rights of third parties.
+          You agree to indemnify, defend, and hold harmless Aerga Sp. z o.o., its affiliates, employees, and licensors from and against any and all claims, losses, damages, liabilities, and expenses (including reasonable attorney fees) arising from your use of the Services, violation of these Legal Terms, or infringement of any rights of third parties.
         </p>
 
         <h2>8. Subscriptions and Payments</h2>
@@ -94,7 +94,7 @@ export default function Terms() {
         </p>
         <ul>
           <li>Provide accurate and current billing information</li>
-          <li>Authorize recurring charges (monthly or annually)</li>
+          <li>Authorize recurring charges at the interval shown at checkout (including three-day, monthly or annual plans where offered)</li>
           <li>Cancel before renewal if you no longer wish to continue</li>
         </ul>
         <p>
@@ -112,7 +112,8 @@ export default function Terms() {
           <strong>Distributor of the program and owner of the site:</strong><br />
           Aerga Sp. z o.o.<br />
           Mieruniszki 44, 16-424 Filipów, Poland<br />
-          Email: <a href="mailto:support.foxorox@gmail.com">support.foxorox@gmail.com</a>
+          KRS: 0000432044 · NIP: 8442350830 · REGON: 200721130<br />
+          Email: <a href="mailto:foxorox.support@gmail.com">foxorox.support@gmail.com</a>
         </p>
 
         <hr />
