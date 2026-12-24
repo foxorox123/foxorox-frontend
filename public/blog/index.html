@@ -7,13 +7,39 @@
 <link rel="stylesheet" href="/foxorox-theme.css">
 <meta name="description" content="Foxorox AI market research, historical stock forecasts, company analysis and interactive financial models.">
 <link rel="canonical" href="https://foxorox.com/blog/index.html">
+<style>
+  .foxorox-blog .blog-top-nav {
+    max-width: 930px; margin: 0 auto 30px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .foxorox-blog .blog-nav-link {
+    display: inline-flex; gap: 10px; align-items: center;
+    border: 1px solid var(--fox-accent); border-radius: 9px;
+    padding: 10px 16px; color: var(--fox-accent); background: var(--fox-surface);
+    text-decoration: none; font-weight: 650; min-height: 44px; box-sizing: border-box;
+  }
+  .foxorox-blog .blog-nav-link:hover { background: #21170f; }
+  .foxorox-blog .blog-nav-link:focus-visible { outline: 2px solid var(--fox-accent); outline-offset: 3px; }
+  .foxorox-blog .blog-nav-link img { width: 42px; height: 34px; object-fit: contain; }
+  .foxorox-blog .blog-dashboard { margin-left: auto; }
+  .foxorox-blog .blog-legal { max-width: 900px; margin: 28px auto 0; padding-top: 20px; border-top: 1px solid var(--fox-border); color: var(--fox-muted); font-size: 0.85rem; line-height: 1.65; }
+  @media(max-width: 420px) {
+    .foxorox-blog .blog-nav-link { padding: 8px 11px; font-size: 0.9rem; gap: 6px; }
+    .foxorox-blog .blog-nav-link img { width: 34px; height: 28px; }
+  }
+</style>
 </head>
 <body class="foxorox-blog">
+  <nav class="blog-top-nav" aria-label="Foxorox navigation">
+    <a class="blog-nav-link" href="/#plans"><img src="/logo-foxorox.png" alt="Foxorox"> Back to plans</a>
+    <a class="blog-nav-link blog-dashboard" href="/dashboard">Dashboard</a>
+  </nav>
 
 
 
 <h1>Foxorox Market Forecasts – Recent Data and Research</h1>
-<p>Published by Aerga Sp. z o.o. This archive contains general statistical research, model estimates and market commentary. Historical model scores are not calibrated probabilities unless documented; forecasts are distinct from observed outcomes. No personalized investment advice is provided.</p>
+
 
 <div class="card blog-entry">
   <img src="/blog/images/2026-12-22_1.png" alt="Broadcom logo" class="thumb">
@@ -620,6 +646,7 @@
     <a href="/us-market-tutorials.html">US Market Tutorials</a> ·
     <a href="/investment-profitability-methods.html">Investment Profitability</a> ·
     <a href="/forecast-performance">Forecast Performance</a>
+    <p class="blog-legal">Published by Aerga Sp. z o.o. This archive contains general statistical research, model estimates and market commentary. Historical model scores are not calibrated probabilities unless documented; forecasts are distinct from observed outcomes. No personalized investment advice is provided.</p>
   </div>
 <script>
 (function () {
