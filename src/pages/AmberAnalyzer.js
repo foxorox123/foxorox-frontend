@@ -39,7 +39,7 @@ export default function AmberAnalyzer({user,analyzerUrl,Chart}){
   const setField=(i,key,value)=>saveHoldings(holdings.map((row,j)=>i===j?{...row,[key]:value}:row));
   return <div>
     <h3 style={{color:"#ffc66c"}}>🟠 Foxorox Amber Aggressive · {names[index]}</h3>
-    <p>Quantitative swing strategy: six logistic direction models, Theil–Sen trend, volatility, expected value and fractional Kelly position weights. Up to six stocks, with 1–6 session holding horizons.</p>
+    <p>Quantitative research model: six logistic direction models, Theil–Sen trend, volatility, expected value and fractional Kelly reference weights. Up to six stocks, with 1–6 session evaluation horizons.</p>
     <p><strong>Portfolio risk rule:</strong> if the combined portfolio return at a completed session close reaches −3% of starting cycle capital, the model signals closing all remaining positions at the next open. No individual stop, no Expected Shortfall, and no automated orders. Gaps can produce greater losses.</p>
     <label>Market <select disabled={busy||monitorBusy} value={index} onChange={e=>setIndex(e.target.value)}>{Object.entries(names).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
     {index!=="sp500"&&<p>New market adaptation: S&P 500 historical validation does not establish performance in this market. WIG20 uses the shared Premium stock universe and PLN liquidity thresholds; when the official index feed is unavailable, the market trend uses an equal-weight constituent basket proxy.</p>}
@@ -50,20 +50,20 @@ export default function AmberAnalyzer({user,analyzerUrl,Chart}){
     {status.complete&&<>
       <p>Market: <strong>{status.marketDirection}</strong> · {status.eligible} eligible stocks · threshold {status.threshold}% · model exposure {status.exposure}%.</p>
       {status.indexSource&&<p>Market reference: {status.indexSource}.</p>}
-      {!status.picks?.length&&<p>No entry signal above the adaptive threshold. The model stays in cash; the ranking below shows watchlist candidates, not recommended entries.</p>}
+      {!status.picks?.length&&<p>No scenario meets the adaptive model threshold. The reference simulation has zero modeled exposure; the ranking shows research candidates.</p>}
       {!!rows.length&&<>
         <div className="foxorox-table-scroll" style={{overflowX:"auto"}}><table>
-          <caption>Expected-value ranked candidates · entries and watchlist</caption>
-          <thead><tr><th>Company / ticker</th><th>Direction</th><th>Sessions</th><th>Direction estimate</th><th>Net EV</th><th>Weight</th><th>Signal</th></tr></thead>
-          <tbody>{rows.map(p=><tr key={p.symbol}><td><button className="logout-btn" onClick={()=>setSymbol(p.symbol)}>{p.symbol}</button> {p.company}</td><td>{p.direction==="bullish"?"Bullish":"Bearish"}</td><td>{p.sessions}</td><td>{money(p.probability)}%</td><td>{money(p.expectedValue)}%</td><td>{money(p.modelWeight)}%</td><td>{p.signal==="watch"?"Watch / no entry":"Entry signal"}</td></tr>)}</tbody>
+          <caption>Expected-value ranking · threshold status</caption>
+          <thead><tr><th>Company / ticker</th><th>Direction</th><th>Sessions</th><th>Direction estimate</th><th>Net EV</th><th>Reference weight</th><th>Model threshold</th></tr></thead>
+          <tbody>{rows.map(p=><tr key={p.symbol}><td><button className="logout-btn" onClick={()=>setSymbol(p.symbol)}>{p.symbol}</button> {p.company}</td><td>{p.direction==="bullish"?"Bullish":"Bearish"}</td><td>{p.sessions}</td><td>{money(p.probability)}%</td><td>{money(p.expectedValue)}%</td><td>{money(p.modelWeight)}%</td><td>{p.signal==="watch"?"Below threshold":"Threshold met"}</td></tr>)}</tbody>
         </table></div>
         {selected&&<div className="foxorox-diamond-detail" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,300px),1fr))",gap:20,marginTop:20}}>
           <div><h3>{selected.company} · {selected.symbol}</h3>{selected.chart?.length>0&&<Chart points={selected.chart}/>}</div>
           <section className="foxorox-holding-panel">
-            <h3>Holding strategy · {selected.symbol}</h3>
+            <h3>Directional horizon analysis · {selected.symbol}</h3>
             <p><strong>{selected.direction==="bullish"?"Bullish":"Bearish"} · {selected.sessions} sessions</strong></p>
-            <p>{selected.signal==="watch"?<>Watch only — no position proposed. {selected.reason}. Hypothetical horizon: {selected.sessions} sessions.</>:<>Simulated entry at the next open; exit at the close of session {selected.sessions}, unless the portfolio stop signals an earlier exit.</>} Direction estimate: {money(selected.probability)}%. Net expected value: {money(selected.expectedValue)}%.</p>
-            <p>Model weight: {money(selected.modelWeight)}% of starting capital (reference portfolio {status.referenceCapital?.toLocaleString()} {status.currency}). Unused capital stays in cash.</p>
+            <p>{selected.signal==="watch"?<>Below the model threshold. {selected.reason}. Hypothetical horizon: {selected.sessions} sessions.</>:<>Simulated entry at the next open; exit at the close of session {selected.sessions}, unless the portfolio stop signals an earlier exit.</>} Direction estimate: {money(selected.probability)}%. Net expected value: {money(selected.expectedValue)}%.</p>
+            <p>Reference model weight: {money(selected.modelWeight)}% of starting capital (reference portfolio {status.referenceCapital?.toLocaleString()} {status.currency}). Unused capital stays in cash.</p>
             <table><thead><tr><th>Session</th><th>Direction estimate</th><th>Net EV</th></tr></thead><tbody>{selected.horizons.map(h=><tr key={h.sessions}><td>{h.sessions}{h.sessions===selected.sessions?" · Selected":""}</td><td>{money(h.score)}%</td><td>{money(h.ev)}%</td></tr>)}</tbody></table>
             <p>Estimates are uncalibrated model scores, not guarantees of profit or of uninterrupted trend. Net EV uses hypothetical spread, fees and borrow costs; actual costs can differ.</p>
           </section>
@@ -91,6 +91,6 @@ export default function AmberAnalyzer({user,analyzerUrl,Chart}){
     {holdings.length<6&&<button type="button" className="logout-btn" onClick={()=>saveHoldings([...holdings,{symbol:"",side:"bullish",entryPrice:"",weight:"",exitPrice:"",costPercent:"0"}])}>Add position</button>}
     {monitorError&&<p role="alert">{monitorError}</p>}
     {monitor&&<p role="status" style={{color:monitor.stopTriggered?"#ff8b8b":"#ffc66c"}}>Portfolio return at {monitor.asOf}: <strong>{money(monitor.returnPercent)}%</strong>. {monitor.stopTriggered?"Portfolio stop triggered — model exit at next open for remaining positions.":"Portfolio stop not triggered."}</p>}
-    <p>Saved portfolio data stays on this browser. No broker connection or orders. Amber Aggressive can experience substantial drawdowns, and a 3% trigger is not a guaranteed maximum loss. Short availability depends on the broker.</p>
+    <p>Portfolio inputs are saved locally and sent to the analysis server when a calculation is requested. No broker connection or orders. Amber Aggressive can experience substantial drawdowns, and a 3% trigger is not a guaranteed maximum loss. Short availability depends on the broker.</p>
   </div>;
 }

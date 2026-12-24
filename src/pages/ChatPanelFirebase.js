@@ -76,6 +76,7 @@ function ChatPanelFirebase({ user }) {
   return (
     <div className="chat-panel">
       <h3>💬 FoxChat</h3>
+      <p>Discuss research methods, data and market observations. Do not post personalized advice, transaction instructions, misleading claims or personal data.</p>
       <div className="chat-messages">
         {messages.map((msg) => (
           <div
@@ -108,11 +109,11 @@ function ChatPanelFirebase({ user }) {
           type="text"
           value={newMsg}
           onChange={(e) => setNewMsg(e.target.value)}
-          placeholder="Write your tip..."
+          placeholder="Discuss market research..."
           onKeyDown={(e) => e.key === "Enter" && handleSend()}
         />
 
-        <button onClick={handleSend}>Wyślij</button>
+        <button onClick={handleSend}>Send</button>
       </div>
 
       {showEmoji && (

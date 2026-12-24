@@ -198,8 +198,9 @@ function PlansPage({ user, logout, subscribe }) {
 
         <header className="foxorox-hero">
           <div className="foxorox-hero-copy">
-            <h1>AI Powered Market Intelligence</h1>
-            <p>Explore market forecasts, next-candle predictions and gap probabilities for stocks, indices and forex.</p>
+            <h1>Mathematical &amp; Statistical Market Analysis</h1>
+            <p>Explore financial time series, machine learning, market-state estimates, opening-gap estimates and probabilistic trend scenarios for stocks, indices and currency rates.</p>
+            <p style={{fontSize:"0.95rem"}}>Foxorox provides general mathematical and statistical market research, not personalized investment advice. Model estimates are uncertain; percentage scores are not calibrated event probabilities unless calibration is explicitly documented. Forecasts and hypothetical simulations are not realized investment returns. <a href="/about">Our research approach</a>.</p>
             <div className="foxorox-actions">
               <a className="foxorox-button" href="#plans">Compare plans</a>
               <button className="foxorox-secondary" onClick={() => navigate("/features")}>Explore features</button>
@@ -222,7 +223,7 @@ function PlansPage({ user, logout, subscribe }) {
               <h2>Basic 3-Day</h2>
               <ul>
                 <li>Nasdaq-100 and S&amp;P 500 access</li>
-                <li>Next-candle forecasts and opening-gap probabilities</li>
+                <li>Next-candle model forecasts and opening-gap estimates</li>
                 <li>Daily candlestick charts with SMA 5 and SMA 21 in your browser</li>
                 <li>Renews automatically every 3 days for ${basicThreeDayAmount} USD until canceled</li>
               </ul>
@@ -236,8 +237,8 @@ function PlansPage({ user, logout, subscribe }) {
             <ul>
               <li>Major & popular FX pairs</li>
               <li>Live rates + embedded charts</li>
-              <li>AI next-candle prediction</li>
-              <li>Gap probability insights</li>
+              <li>Next-candle directional model</li>
+              <li>Opening-gap model estimates</li>
               <li>Interactive charts</li>
               <li>{newThreeDayPrices ? "Daily forecasts for seven major currency pairs in your browser" : "60 minutes interval"}</li>
               <li>Cancel anytime</li>
@@ -256,7 +257,7 @@ function PlansPage({ user, logout, subscribe }) {
             <h2>Premium 3-Day</h2>
             <ul>
               <li>Nasdaq-100, S&amp;P 500, DAX 40, WIG20, CAC 40, FTSE 100 and Nikkei 225</li>
-              <li>Next-candle forecasts and opening-gap probabilities in your browser</li>
+              <li>Next-candle model forecasts and opening-gap estimates in your browser</li>
               <li>Renews automatically every 3 days for $13 USD until canceled</li>
             </ul>
             <button onClick={() => handleSubscribe("premium_three_day")}>
@@ -268,9 +269,9 @@ function PlansPage({ user, logout, subscribe }) {
             <h2>🟢 Basic Monthly</h2>
             <ul>
               <li>NASDAQ100 & S&P 500 – monthly access</li>
-              <li>Predicts next candle based on AI prediction</li>
+              <li>Estimates next-candle direction using machine learning</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
+              <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
@@ -285,9 +286,9 @@ function PlansPage({ user, logout, subscribe }) {
             <h2>🔵 Basic Yearly</h2>
             <ul>
               <li>NASDAQ100 & S&P 500 – yearly access</li>
-              <li>Predicts next candle based on AI prediction</li>
+              <li>Estimates next-candle direction using machine learning</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
+              <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
@@ -306,9 +307,9 @@ function PlansPage({ user, logout, subscribe }) {
                 Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
               </li>
               <li>Daily candlestick charts with SMA 5 and SMA 21</li>
-              <li>Predicts next candle based on AI prediction</li>
+              <li>Estimates next-candle direction using machine learning</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
+              <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
@@ -327,9 +328,9 @@ function PlansPage({ user, logout, subscribe }) {
                 Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
               </li>
               <li>Daily candlestick charts with SMA 5 and SMA 21</li>
-              <li>Predicts next candle based on AI prediction</li>
+              <li>Estimates next-candle direction using machine learning</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
-              <li>Shows stock highest probability to move up or down</li>
+              <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
               <li>Interactive charts</li>
               <li>You can resign at any time</li>
@@ -343,28 +344,28 @@ function PlansPage({ user, logout, subscribe }) {
           <div className="plan-card" id="amber" style={{border:"2px solid #ffc66c",scrollMarginTop:20}}>
             <h2 style={{color:"#ffc66c"}}>🟠 Foxorox Amber Aggressive</h2>
             <p><strong>$799 USD / month</strong></p>
-            <p>Independent quantitative swing strategy for S&amp;P 500, NASDAQ-100 and WIG20.</p>
+            <p>Independent multi-session quantitative research model for S&amp;P 500, NASDAQ-100 and WIG20.</p>
             <ul>
               <li>Directional logistic models and expected-value ranking across 1–6 sessions</li>
-              <li>Up to six candidates, fractional Kelly model weights and a portfolio-level 3% close-triggered stop</li>
-              <li>Chart, holding-period estimates and portfolio monitor; no automatic orders</li>
+              <li>Up to six qualifying scenarios, fractional Kelly reference weights and a hypothetical portfolio-level 3% closing-price threshold</li>
+              <li>Charts, evaluation-horizon estimates and portfolio threshold monitor; no automatic orders</li>
               <li>Aggressive exposure can lead to substantial losses; the stop is not a guaranteed loss limit</li>
               <li>NASDAQ-100 is a new market adaptation, not independently backtested; WIG20 uses the Premium stock universe and, when needed, an equal-weight basket proxy; not independently backtested</li>
               <li>Available independently of Diamond; renews monthly until canceled</li>
             </ul>
             <button disabled={loading||!amberBillingReady} onClick={()=>handleSubscribe("amber_monthly")}>{amberBillingReady?"Subscribe to Amber Aggressive — $799/month":"Checking Amber checkout…"}</button>
-            <p><a href="/features#amber">Explore the Amber strategy</a></p>
+            <p><a href="/features#amber">Explore the Amber research model</a></p>
           </div>
 
           <div className="plan-card" id="diamond" style={{border:"2px solid #a7e5ef",scrollMarginTop:20}}>
             <h2 style={{color:"#a7e5ef"}}>💎 Foxorox Diamond</h2>
             <p><strong>$1,000 USD / month</strong></p>
-            <p>AI-assisted swing strategy for the S&amp;P 500, designed to identify multi-session directional moves rather than single-day candles.</p>
+            <p>Machine-learning research model for multi-session directional tendencies in the S&amp;P 500.</p>
             <ul>
               <li>63-session index trend with logarithmic recency weighting, emphasizing the last 10 sessions</li>
               <li>21-session stock trend confirmed by Theil–Sen and Mann–Kendall</li>
               <li>CatBoost six-session directional forecast, with up to six qualifying stocks ranked by model score</li>
-              <li>Bullish or bearish forecast direction selected by the market trend; monitor strength with repeat scans</li>
+              <li>Bullish or bearish model scenario based on market trend; repeated scans estimate trend strength</li>
               <li>Includes Global browser analysis; no automated trading or guaranteed returns</li>
               <li>Renews monthly until canceled</li>
             </ul>
@@ -420,16 +421,14 @@ function PlansPage({ user, logout, subscribe }) {
           <div style={{ marginBottom: 24 }}>
             <h3>What is Foxorox?</h3>
             <p style={{ color: "#ccc", lineHeight: 1.7 }}>
-              Foxorox is an AI-powered platform for market prediction and trading insights
-              across stocks, indices and selected crypto markets.
+              Foxorox is a mathematical and statistical research platform operated by Aerga Sp. z o.o. It models financial time series and market tendencies.
             </p>
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <h3>How does AI prediction work?</h3>
+            <h3>How do the statistical models work?</h3>
             <p style={{ color: "#ccc", lineHeight: 1.7 }}>
-              The platform analyzes historical market behavior and current market data
-              to identify probability-based trading opportunities and forecast patterns.
+              The platform uses historical and recent market observations to estimate market states, directional tendencies and opening-gap scenarios using statistical methods and machine learning. Estimates depend on the data, model assumptions and forecast horizon.
             </p>
           </div>
 
@@ -437,28 +436,21 @@ function PlansPage({ user, logout, subscribe }) {
             <h3>Which markets does Foxorox cover?</h3>
             <p style={{ color: "#ccc", lineHeight: 1.7 }}>
               Foxorox covers markets such as NASDAQ, S&amp;P 500, DAX, selected global
-              indices and forex instruments.
+              indices and currency rates.
             </p>
           </div>
 
           <div style={{ marginBottom: 24 }}>
             <h3>Who is Foxorox for?</h3>
             <p style={{ color: "#ccc", lineHeight: 1.7 }}>
-              Foxorox is designed for traders and investors looking for data-driven market
-              insights and AI-assisted forecasting tools.
+              Foxorox is designed for researchers, market observers and users interested in quantitative analysis. The research does not assess an individual’s suitability, circumstances or investment objectives.
             </p>
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <h4>Our best picks you can find in blog</h4>
+            <h4>Research publications and validation</h4>
             <p style={{ color: "#ccc", lineHeight: 1.7 }}>
-              Under the address {" "}
-              <a href="/blog/index.html" style={{ color: "#f58220" }}>
-              https://foxorox.com/blog/index.html
-              </a>{" "} you can find our best picks
-              that give extraordinary returns and good accuracy. Our probability model
-              is based on Markowitz optimization and on recent AI tools that use
-              large models and CUDA matrix.
+              Read our <a href="/blog/index.html" style={{ color: "#f58220" }}>research blog</a> and <a href="/forecast-performance" style={{ color: "#f58220" }}>historical forecast comparisons</a>. A model forecast is distinct from a subsequent market observation. Past observations and backtests do not establish future accuracy or returns.
             </p>
           </div>
         </section>
