@@ -210,7 +210,8 @@ function PlansPage({ user, logout, subscribe }) {
           <FeaturedReports />
         </header>
 
-        <h2 id="plans" className="foxorox-section-title">Choose your plan</h2>
+        <h2 id="plans" className="foxorox-section-title">Choose your research plan</h2>
+        <p>Every plan uses proprietary mathematical and statistical techniques for financial time-series analysis. The plans differ in market coverage, forecast horizons and analytical scope.</p>
 
         {loading && (
           <div style={{ color: "white", fontWeight: "bold", marginTop: "20px" }}>
@@ -223,8 +224,9 @@ function PlansPage({ user, logout, subscribe }) {
               <h2>Basic 3-Day</h2>
               <ul>
                 <li>Nasdaq-100 and S&amp;P 500 access</li>
+                <li>Statistical time-series analysis and machine-learning directional forecasts</li>
                 <li>Next-candle model forecasts and opening-gap estimates</li>
-                <li>Daily candlestick charts with SMA 5 and SMA 21 in your browser</li>
+                <li>Daily candlestick charts with short- and medium-term trend references in your browser</li>
                 <li>Renews automatically every 3 days for ${basicThreeDayAmount} USD until canceled</li>
               </ul>
               <button onClick={() => handleSubscribe("basic_three_day")}>
@@ -237,7 +239,7 @@ function PlansPage({ user, logout, subscribe }) {
             <ul>
               <li>Major & popular FX pairs</li>
               <li>Live rates + embedded charts</li>
-              <li>Next-candle directional model</li>
+              <li>Currency-rate time-series modeling and statistical estimation of directional changes</li>
               <li>Opening-gap model estimates</li>
               <li>Interactive charts</li>
               <li>{newThreeDayPrices ? "Daily forecasts for seven major currency pairs in your browser" : "60 minutes interval"}</li>
@@ -257,6 +259,7 @@ function PlansPage({ user, logout, subscribe }) {
             <h2>Premium 3-Day</h2>
             <ul>
               <li>Nasdaq-100, S&amp;P 500, DAX 40, WIG20, CAC 40, FTSE 100 and Nikkei 225</li>
+              <li>Multi-market statistical analysis, machine learning and comparative directional model scoring</li>
               <li>Next-candle model forecasts and opening-gap estimates in your browser</li>
               <li>Renews automatically every 3 days for $13 USD until canceled</li>
             </ul>
@@ -269,7 +272,7 @@ function PlansPage({ user, logout, subscribe }) {
             <h2>🟢 Basic Monthly</h2>
             <ul>
               <li>NASDAQ100 & S&P 500 – monthly access</li>
-              <li>Estimates next-candle direction using machine learning</li>
+              <li>Statistical time-series analysis and machine-learning estimates of next-candle direction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
@@ -286,7 +289,7 @@ function PlansPage({ user, logout, subscribe }) {
             <h2>🔵 Basic Yearly</h2>
             <ul>
               <li>NASDAQ100 & S&P 500 – yearly access</li>
-              <li>Estimates next-candle direction using machine learning</li>
+              <li>Statistical time-series analysis and machine-learning estimates of next-candle direction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
@@ -302,12 +305,12 @@ function PlansPage({ user, logout, subscribe }) {
           <div className="plan-card">
             <h2>🔴 Global Yearly</h2>
             <ul>
-              <li>Global index scans in your browser</li>
+              <li>Global index scans and comparative market-state analysis in your browser</li>
               <li>
                 Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
               </li>
-              <li>Daily candlestick charts with SMA 5 and SMA 21</li>
-              <li>Estimates next-candle direction using machine learning</li>
+              <li>Daily candlestick charts with short- and medium-term trend references</li>
+              <li>Statistical time-series analysis and machine-learning estimates of next-candle direction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
@@ -323,12 +326,12 @@ function PlansPage({ user, logout, subscribe }) {
           <div className="plan-card">
             <h2>🟠 Global Monthly</h2>
             <ul>
-              <li>Global index scans in your browser</li>
+              <li>Global index scans and comparative market-state analysis in your browser</li>
               <li>
                 Includes Nasdaq100, S&P500, NIKKEI225, CAC40, DAX40, FTSE100, WIG20
               </li>
-              <li>Daily candlestick charts with SMA 5 and SMA 21</li>
-              <li>Estimates next-candle direction using machine learning</li>
+              <li>Daily candlestick charts with short- and medium-term trend references</li>
+              <li>Statistical time-series analysis and machine-learning estimates of next-candle direction</li>
               <li>Includes all stocks from Nasdaq100 and S&P 500</li>
               <li>Ranks instruments by directional model score</li>
               <li>Configurable model settings</li>
@@ -346,8 +349,8 @@ function PlansPage({ user, logout, subscribe }) {
             <p><strong>$799 USD / month</strong></p>
             <p>Independent multi-session quantitative research model for S&amp;P 500, NASDAQ-100 and WIG20.</p>
             <ul>
-              <li>Directional logistic models and expected-value ranking across 1–6 sessions</li>
-              <li>Up to six qualifying scenarios, fractional Kelly reference weights and a hypothetical portfolio-level 3% closing-price threshold</li>
+              <li>Multi-horizon statistical direction estimates, volatility assessment and expected-value ranking across 1–6 sessions</li>
+              <li>Up to six qualifying scenarios, quantitative reference weights and a 3% closing-price threshold for portfolio analysis</li>
               <li>Charts, evaluation-horizon estimates and portfolio threshold monitor; no automatic orders</li>
               <li>Aggressive exposure can lead to substantial losses; the stop is not a guaranteed loss limit</li>
               <li>NASDAQ-100 is a new market adaptation, not independently backtested; WIG20 uses the Premium stock universe and, when needed, an equal-weight basket proxy; not independently backtested</li>
@@ -362,9 +365,9 @@ function PlansPage({ user, logout, subscribe }) {
             <p><strong>$1,000 USD / month</strong></p>
             <p>Machine-learning research model for multi-session directional tendencies in the S&amp;P 500.</p>
             <ul>
-              <li>63-session index trend with logarithmic recency weighting, emphasizing the last 10 sessions</li>
-              <li>21-session stock trend confirmed by Theil–Sen and Mann–Kendall</li>
-              <li>CatBoost six-session directional forecast, with up to six qualifying stocks ranked by model score</li>
+              <li>Statistical estimation of prevailing index trends and changes in market state</li>
+              <li>Trend robustness and statistical significance assessment for individual stocks</li>
+              <li>Proprietary machine-learning forecasts of six-session directional tendencies, with up to six qualifying stocks ranked by model score</li>
               <li>Bullish or bearish model scenario based on market trend; repeated scans estimate trend strength</li>
               <li>Includes Global browser analysis; no automated trading or guaranteed returns</li>
               <li>Renews monthly until canceled</li>

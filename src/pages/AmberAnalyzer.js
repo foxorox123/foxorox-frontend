@@ -39,8 +39,8 @@ export default function AmberAnalyzer({user,analyzerUrl,Chart}){
   const setField=(i,key,value)=>saveHoldings(holdings.map((row,j)=>i===j?{...row,[key]:value}:row));
   return <div>
     <h3 style={{color:"#ffc66c"}}>🟠 Foxorox Amber Aggressive · {names[index]}</h3>
-    <p>Quantitative research model: six logistic direction models, Theil–Sen trend, volatility, expected value and fractional Kelly reference weights. Up to six stocks, with 1–6 session evaluation horizons.</p>
-    <p><strong>Portfolio risk rule:</strong> if the combined portfolio return at a completed session close reaches −3% of starting cycle capital, the model signals closing all remaining positions at the next open. No individual stop, no Expected Shortfall, and no automated orders. Gaps can produce greater losses.</p>
+    <p>Quantitative research model: multi-horizon statistical direction estimates, trend and volatility analysis, expected value and quantitative reference weights. Up to six stocks, with 1–6 session evaluation horizons.</p>
+    <p><strong>Portfolio risk rule:</strong> if the combined portfolio return at a completed session close reaches −3% of starting cycle capital, the portfolio calculation records a threshold breach; in hypothetical simulations the next open is the evaluation reference. No individual stop, no Expected Shortfall, and no automated orders. Gaps can produce greater losses.</p>
     <label>Market <select disabled={busy||monitorBusy} value={index} onChange={e=>setIndex(e.target.value)}>{Object.entries(names).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
     {index!=="sp500"&&<p>New market adaptation: S&P 500 historical validation does not establish performance in this market. WIG20 uses the shared Premium stock universe and PLN liquidity thresholds; when the official index feed is unavailable, the market trend uses an equal-weight constituent basket proxy.</p>}
     <button className="logout-btn" disabled={busy} onClick={run}>{busy?"Scanning…":"Run Amber Aggressive scan"}</button>
@@ -72,7 +72,7 @@ export default function AmberAnalyzer({user,analyzerUrl,Chart}){
       </>}
     </>}
     <h3>Monitor an existing Amber portfolio</h3>
-    {triggeredAt&&<p role="alert" style={{color:"#ff8b8b"}}>Portfolio stop triggered on {triggeredAt}. The exit signal remains active for this cycle even if prices recover.</p>}
+    {triggeredAt&&<p role="alert" style={{color:"#ff8b8b"}}>Portfolio stop triggered on {triggeredAt}. The historical threshold breach remains recorded for this cycle even if prices recover.</p>}
     {holdings.length>0&&<button type="button" className="logout-btn" onClick={()=>{if(window.confirm("Clear all saved holdings and start a new cycle?")){resetCycle();saveHoldings([])}}}>Clear portfolio / new cycle</button>}
     <p>Enter actual entry prices and original capital weights. Leave exit blank for open positions; enter the actual closing fill for exited positions. Enter estimated or actual costs as a percent of each position. The monitor uses latest completed close, not intraday prices. Keep the same cycle until all positions are closed.</p>
     {holdings.length>0?<form onSubmit={checkPortfolio}>
@@ -86,11 +86,11 @@ export default function AmberAnalyzer({user,analyzerUrl,Chart}){
         <label>Costs (%)<input required type="number" step="any" min="0" max="100" value={p.costPercent} onChange={e=>setField(i,"costPercent",e.target.value)}/></label>
         <button type="button" onClick={()=>saveHoldings(holdings.filter((_,k)=>k!==i))}>Remove</button>
       </fieldset>)}
-      <button className="logout-btn" disabled={monitorBusy}>{monitorBusy?"Checking…":"Check portfolio stop"}</button>
+      <button className="logout-btn" disabled={monitorBusy}>{monitorBusy?"Checking…":"Check portfolio threshold"}</button>
     </form>:<p>No portfolio saved on this browser.</p>}
     {holdings.length<6&&<button type="button" className="logout-btn" onClick={()=>saveHoldings([...holdings,{symbol:"",side:"bullish",entryPrice:"",weight:"",exitPrice:"",costPercent:"0"}])}>Add position</button>}
     {monitorError&&<p role="alert">{monitorError}</p>}
-    {monitor&&<p role="status" style={{color:monitor.stopTriggered?"#ff8b8b":"#ffc66c"}}>Portfolio return at {monitor.asOf}: <strong>{money(monitor.returnPercent)}%</strong>. {monitor.stopTriggered?"Portfolio stop triggered — model exit at next open for remaining positions.":"Portfolio stop not triggered."}</p>}
+    {monitor&&<p role="status" style={{color:monitor.stopTriggered?"#ff8b8b":"#ffc66c"}}>Portfolio return at {monitor.asOf}: <strong>{money(monitor.returnPercent)}%</strong>. {monitor.stopTriggered?"Portfolio threshold breached — a statistical observation, not an instruction to transact.":"Portfolio threshold not breached."}</p>}
     <p>Portfolio inputs are saved locally and sent to the analysis server when a calculation is requested. No broker connection or orders. Amber Aggressive can experience substantial drawdowns, and a 3% trigger is not a guaranteed maximum loss. Short availability depends on the broker.</p>
   </div>;
 }

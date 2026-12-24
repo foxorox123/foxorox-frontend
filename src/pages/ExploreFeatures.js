@@ -31,7 +31,7 @@ const features = [
   {
     icon: "◷",
     title: "Subscription plans",
-    description: "Basic focuses on the Nasdaq-100 and S&P 500. Global adds international markets and Markov modeling. Forex is a separate plan focused on statistical analysis of currency-rate time series.",
+    description: "Basic focuses on the Nasdaq-100 and S&P 500. Global adds international markets and comparative statistical market-state modeling. Forex is a separate plan focused on statistical analysis of currency-rate time series.",
   },
 ];
 
@@ -81,8 +81,8 @@ export default function ExploreFeatures() {
         <section id="strategies" className="foxorox-features-workflow">
           <h2>Multi-session research models</h2>
           <div className="foxorox-feature-grid">
-            <article id="diamond" className="foxorox-feature-card"><h3>💎 Diamond</h3><p>Trend-following S&amp;P 500 model, 21-session stock trend confirmation and six-session directional ranking. Reversal guard selects stronger trend candidates.</p><a className="foxorox-button" href="/#diamond">Diamond · $1,000/month</a></article>
-            <article id="amber" className="foxorox-feature-card"><h3>🟠 Amber Aggressive</h3><p>Independent 1–6 session expected-value model for S&amp;P 500, NASDAQ-100 and WIG20. Fractional Kelly reference weights, chart-based analysis and a 3% closing-price threshold for portfolio calculations. No automated execution and no guaranteed loss limit. Performance outside the S&amp;P 500 is not independently validated. WIG20 uses the Premium stock universe and an equal-weight constituent basket proxy when the official index feed is unavailable.</p><a className="foxorox-button" href="/#amber">Amber Aggressive · $799/month</a></article>
+            <article id="diamond" className="foxorox-feature-card"><h3>💎 Diamond</h3><p>Trend-following S&amp;P 500 model, statistical stock trend confirmation and six-session directional ranking. The model accounts for conflicting directional evidence.</p><a className="foxorox-button" href="/#diamond">Diamond · $1,000/month</a></article>
+            <article id="amber" className="foxorox-feature-card"><h3>🟠 Amber Aggressive</h3><p>Independent 1–6 session expected-value model for S&amp;P 500, NASDAQ-100 and WIG20. Quantitative reference weights, chart-based analysis and a 3% closing-price threshold for portfolio calculations. No automated execution and no guaranteed loss limit. Performance outside the S&amp;P 500 is not independently validated. WIG20 uses the Premium stock universe and an equal-weight constituent basket proxy when the official index feed is unavailable.</p><a className="foxorox-button" href="/#amber">Amber Aggressive · $799/month</a></article>
           </div>
         </section>
         <section className="foxorox-features-workflow" aria-labelledby="analysis-workflow-heading">
