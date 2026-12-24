@@ -649,3 +649,52 @@ button {
 @media (max-width: 460px) {
   .foxorox-outlook-list li { align-items: flex-start; gap: 10px; }
 }
+
+
+/* Fixed social links on the Foxorox home page. */
+.foxorox-plans > .foxorox-shell {
+  width: min(calc(100% - 144px), 1180px);
+}
+.foxorox-social-dock {
+  position: fixed;
+  top: 50%;
+  right: max(14px, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.foxorox-social-dock a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 16px #0007;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+.foxorox-social-dock .foxorox-social-instagram {
+  background: linear-gradient(145deg, #7148cc, #d62976 55%, #f77737);
+}
+.foxorox-social-dock .foxorox-social-x { background: #101010; border-color: #777; }
+.foxorox-social-dock a:hover { filter: brightness(1.2); transform: translateX(-3px); }
+@media (max-width: 700px) {
+  .foxorox-plans > .foxorox-shell { width: min(100% - 32px, 1180px); }
+  .foxorox-plans { padding-bottom: 68px; }
+  .foxorox-social-dock {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: max(12px, env(safe-area-inset-right));
+    transform: none;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .foxorox-social-dock a { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foxorox-social-dock a { transition: none; }
+}
