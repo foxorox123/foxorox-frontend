@@ -177,14 +177,14 @@ function PlansPage({ user, logout, subscribe }) {
 
       <div className="foxorox-shell">
         <nav className="foxorox-nav" aria-label="Main navigation">
-          <a href="/" className="foxorox-brand">
-            <img src="/logo-foxorox.png" alt="" />
+          <a href="/" className="foxorox-brand" style={{fontSize:"1.5rem",gap:"14px"}}>
+            <img src="/logo-foxorox.png" alt="" style={{width:60,height:60}} />
             Foxorox
           </a>
           <div className="foxorox-actions">
-            <a href="#diamond">Diamond</a>
-            <a href="#amber">Amber Aggressive</a>
-            <a href="/blog/index.html">Blog</a>
+            <a className="foxorox-button" href="#diamond" style={{background:"#a7e5ef",color:"#101820"}}>Diamond</a>
+            <a className="foxorox-button" href="#amber" style={{background:"#ffc66c",color:"#1e1608"}}>Amber Aggressive</a>
+            <a className="foxorox-button" href="/blog/index.html">Blog</a>
             {user ? (
               <>
                 <button onClick={() => navigate("/dashboard")}>Dashboard</button>
@@ -198,7 +198,7 @@ function PlansPage({ user, logout, subscribe }) {
 
         <header className="foxorox-hero">
           <div className="foxorox-hero-copy">
-            <h1>Mathematical &amp; Statistical Market Analysis</h1>
+            <h1 style={{fontSize:"clamp(2rem, 5vw, 3.9rem)",maxWidth:"18ch",lineHeight:1.1}}>Mathematical &amp; Statistical Market Analysis</h1>
             <p>Explore financial time series, machine learning, market-state estimates, opening-gap estimates and probabilistic trend scenarios for stocks, indices and currency rates.</p>
             <p style={{fontSize:"0.95rem"}}>Foxorox provides general mathematical and statistical market research, not personalized investment advice. Model estimates are uncertain; percentage scores are not calibrated event probabilities unless calibration is explicitly documented. Forecasts and hypothetical simulations are not realized investment returns. <a href="/about">Our research approach</a>.</p>
             <div className="foxorox-actions">
