@@ -341,10 +341,10 @@ export default function Privacy() {
             <strong>Foxorox Privacy Contact</strong>
             <br />
             <a
-              href="mailto:contact@foxorox.com"
+              href="mailto:foxorox.support@gmail.com"
               style={styles.emailLink}
             >
-              contact@foxorox.com
+              foxorox.support@gmail.com
             </a>
           </div>
         </>

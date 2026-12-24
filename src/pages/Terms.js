@@ -113,7 +113,7 @@ export default function Terms() {
           Aerga Sp. z o.o.<br />
           Mieruniszki 44, 16-424 Filipów, Poland<br />
           KRS: 0000432044 · NIP: 8442350830 · REGON: 200721130<br />
-          Email: <a href="mailto:support.foxorox@gmail.com">support.foxorox@gmail.com</a>
+          Email: <a href="mailto:foxorox.support@gmail.com">foxorox.support@gmail.com</a>
         </p>
 
         <hr />
