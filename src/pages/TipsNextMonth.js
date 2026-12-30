@@ -46,8 +46,8 @@ export function readLatestReports(html) {
       : distinct.has("bearish") ? "Bearish"
       : "No directional call";
     const source = card.querySelector("img")?.getAttribute("src") || "";
-    const image = /^\/blog\/images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? source
-      : /^images\/[\w.-]+\.(?:png|webp|jpe?g)$/i.test(source) ? `/blog/${source}` : null;
+    const image = /^\/blog\/images\/[\w.-]+\.(?:png|webp|jpe?g|svg)$/i.test(source) ? source
+      : /^images\/[\w.-]+\.(?:png|webp|jpe?g|svg)$/i.test(source) ? `/blog/${source}` : null;
 
     reports.set(path, {
       date,
