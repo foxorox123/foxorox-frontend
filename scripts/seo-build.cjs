@@ -56,7 +56,7 @@ for (const m of blog.matchAll(/<div class="card blog-entry">[\s\S]*?<\/div>\s*<\
   const p = (m[0].match(/<p>([\s\S]*?)<\/p>/)||[])[1];
   if(href && p) cards.set(href,plain(p));
 }
-const articles = fs.readdirSync(path.join(root,'blog')).filter(n=>/^ai-report-\d{4}-\d{2}-\d{2}\.html$/.test(n)).sort().reverse();
+const articles = fs.readdirSync(path.join(root,'blog')).filter(n=>/^ai-report-\d{4}-\d{2}-\d{2}(?:-[\w-]+)?\.html$/.test(n)).sort().reverse();
 const files = [
   ['blog/index.html','/blog/index.html'],
   ['ai-stock-prediction.html','/ai-stock-prediction.html'],
@@ -74,7 +74,7 @@ for (const [file,url] of files) {
     h=canonical(h,base+url);
     if(existingOg)h=meta(h,'og:url',base+url,'property');
     if (!/^blog\/ai-report-/.test(file)) return h;
-    const filename=path.basename(file), date=filename.slice(10,-5);
+    const filename=path.basename(file), date=filename.slice(10,20);
     const originalTitle=plain((h.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]||'');
     const card=cards.get(filename)||'';
     const meaningfulCard=card && !/^AI-generated market summary\.?$/i.test(card);
